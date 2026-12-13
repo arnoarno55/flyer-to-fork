@@ -82,7 +82,7 @@ function summary(r){
 function condition(r){
  const deadlines=r.deals.map(l=>l.d.to).sort();
  const card=r.deals.some(l=>l.d.note?.includes('Clubcard'))?' · Clubcard required':'';
- return (deadlines.length?' · Ends '+when(deadlines[0]):'')+card;
+ return (deadlines.length?' · Ends '+when(deadlines[0]).replace(' ','\u00a0'):'')+card;
 }
 function storeLine(r){
  let names=[...new Set(r.deals.map(l=>l.d.store))];
@@ -98,7 +98,7 @@ function render(){
  $('count').textContent=plan.length;
  if(!$('checked').textContent){
  const expiries=offers.filter(d=>!d.mine).map(d=>d.to).sort();
- $('checked').textContent=expiries.length?market.country+' · '+expiries.length+' offers · Next expiry '+when(expiries[0]):city==='custom'?'Your local flyer prices':'No dated offers available';
+ $('checked').textContent=expiries.length?expiries.length+(expiries.length===1?' offer':' offers')+' · Next expiry '+when(expiries[0]).replace(' ','\u00a0'):city==='custom'?'Your local flyer prices':'No dated offers available';
  }
  $('notice').innerHTML=(loadFailed?'Could not load the advertised prices. '+action('retry','Try again')+' ':'')+
  (!has?(city==='custom'?'Add a price from a flyer near you to find matching meals. ':'No current offers here. Add a local deal or choose another city. ')+(priceColumns.includes(market.currency)?'The recipes below use planning estimates.':'Enter local prices to see totals.'):'');
@@ -181,7 +181,7 @@ function about(){
  show('<div class="pad"><h2 id="dtitle">How it works</h2><p>Pick your city and servings. Each match uses at least one active offer. Select a single shop to avoid extra stops, or add prices from any flyer.</p>'+
  '<h3>Two kinds of savings</h3><p>Serving cost counts the amount you eat. Multiplying that by your servings gives the meal cost. The full grocery bill rounds up to whole packs, except where a product is priced by weight. A shared list combines ingredients before rounding.</p>'+
  '<p>We compare the same quantities at the regular or published reference price and the sale price. References are benchmarks, not necessarily that store’s previous price. Missing comparisons display a dash. Totals use unrounded amounts before local currency rounding.</p>'+
- '<h3>How current are prices?</h3><p>Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Refresh flyers reloads the published list and checks selected product pages for your city. Source results can be cached for one hour. If no matching price is confirmed, the app keeps unexpired published deals. Other locations use manually entered prices. Where a start date is unknown, the date first observed is used. Store addresses are examples in each market. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.</p>'+
+ '<h3>How current are prices?</h3><p>Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Refresh flyers reloads the published list and checks selected sources for Montréal, New York and Paris. London and Sydney use the latest published list only. Source results can be cached for one hour. If no matching price is confirmed, the app keeps unexpired published deals. Other locations use manually entered prices. Where a start date is unknown, the date first observed is used. Store addresses are examples in each market. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.</p>'+
  '<p>Other ingredients use editable package estimates for five currencies. They are planning assumptions, not quotes from the featured retailer. Add your own prices to refine them. We do not convert currencies. No tax, travel, cookware, salt, pepper or water is included.</p>'+
  '<h3>Nutrition and cooking</h3><p>Calories and protein are rough estimates per serving based on typical ingredient values. Brands, trimming and cooking affect the result. Check labels for allergens and dietary restrictions. See '+ext('https://fdc.nal.usda.gov/','USDA FoodData Central')+' and '+ext('https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html','Health Canada cooking temperatures')+'.</p>'+
  '<p>Lists and entered prices stay in this browser. Refresh sends only the selected market code and a timestamp to this site. Recipe links share the city, recipe and servings only. No account required.</p>'+action('close','Back to recipes','','aj-button')+'</div>');
@@ -221,9 +221,9 @@ function mergeQuotes(m,quotes){
  let count=0;
  for(const q of quotes){
   const store=m.stores[q.shop],offer=store?.offers.find(x=>x.key===q.key);
-  if(!offer||!(q.sale>0)||!Number.isFinite(q.sale)||!(q.regular===null||Number.isFinite(q.regular)&&q.regular>q.sale)||!inDate(q,localDate(m.zone)))continue;
-  Object.assign(offer,{sale:q.sale,regular:q.regular,from:q.from,to:q.to});
-  if(m.id==='nyc')offer.note=offer.note.replace(/Observed Dec 11. /,'');
+  if(!offer||q.to<(offer.to||store.to)||!(q.sale>0)||!Number.isFinite(q.sale)||!(q.regular===null||Number.isFinite(q.regular)&&q.regular>q.sale)||!inDate(q,localDate(m.zone)))continue;
+  if(offer.sale!==q.sale||offer.regular!==q.regular||q.to!==(offer.to||store.to))Object.assign(offer,{sale:q.sale,regular:q.regular,from:q.from,to:q.to});
+  if(m.id==='nyc'&&offer.note&&q.from!=='2026-12-11')offer.note=offer.note.replace(/Observed Dec 11. /,'');
   count++;
  }
  return count;
@@ -253,7 +253,7 @@ $('reload').onclick=async()=>{
   refreshDeals();render();
   const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   const published=file.status==='fulfilled'?'Published list checked.':'Could not reload the list. Keeping current prices.';
-  const feedback=city==='custom'?'Local dates checked. Add prices from your flyer.':count?count+' flyer '+(count===1?'price':'prices')+' confirmed · '+(before===JSON.stringify(offers)?'No changes':'List updated'):published+' No live matches confirmed.';
+  const feedback=city==='custom'?'Local dates checked. Add prices from your flyer.':['syd','lon'].includes(city)?published+' Verify local offers at the store.':count?count+' flyer '+(count===1?'price':'prices')+' confirmed · '+(before===JSON.stringify(offers)?'No changes':'List updated'):published+' No live matches confirmed.';
   status.textContent=time+' · '+feedback;
  }finally{btn.disabled=false;$('city').disabled=false}
 };
