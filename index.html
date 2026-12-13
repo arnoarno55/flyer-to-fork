@@ -38,13 +38,14 @@
 </div>
 </section>
 <noscript>Enable JavaScript to compare local prices and scale your shopping list.</noscript>
+<div class="update"><button id="reload" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>Refresh flyers</button><span id="checked" role="status" aria-live="polite"></span></div>
 <p id="notice" role="status"></p>
 <section id="featured" aria-label="Recipe pick"></section>
 <section id="meals">
 <div class="sectiontop"><div><h2 id="sectionName">This week’s recipes</h2><p id="status" role="status">Checking flyer dates…</p></div>
 <div class="filters"><label><span class="sr">Store</span><select id="store" aria-label="Filter by store"><option>All stores</option></select></label>
 <label><span class="sr">Meal type</span><select id="diet" aria-label="Meal type"><option value="">All meals</option><option value="veg">Vegetarian</option><option>Vegan</option><option>Chicken</option><option>Seafood</option><option>Beef</option><option value="fast">25 min or less</option></select></label>
-<label><span class="sr">Sort by</span><select id="sort" aria-label="Sort recipes"><option value="low">Lowest cost</option><option value="save">Most savings</option><option value="quick">Quickest</option><option value="protein">Most protein</option></select></label></div></div>
+<label><span class="sr">Sort by</span><select id="sort" aria-label="Sort recipes"><option value="low">Lowest cost</option><option value="bill">Lowest checkout</option><option value="save">Most savings</option><option value="quick">Quickest</option><option value="protein">Most protein</option></select></label></div></div>
 <div id="cards"></div>
 </section>
 <section id="sources"></section>

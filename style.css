@@ -82,3 +82,11 @@ dialog .error{color:#9a2431;font-weight:700}.tip{padding:16px;background:#fff0ce
 @media(max-width:600px){#cards{grid-template-columns:1fr}.card .photo{aspect-ratio:1.65}.card .arrow{display:block}.card .desc{padding:18px}}
 @media(max-width:370px){.top{gap:4px}.listbtn svg{display:none}.listbtn{font-size:13px}.aj-app h1{font-size:40px}.intro p{font-size:15px}.pitch h2{font-size:30px}.controls{flex-wrap:wrap}.controls .city{flex:1 0 55%}.add{width:100%;min-height:44px}.pitch .actions button{flex:1}.pitch .per{font-size:14px}}
 @media print{body:has(dialog[open])>*:not(dialog),dialog button,dialog .photo,#toast{display:none!important}body:has(dialog[open]){overflow:visible}dialog[open]{width:100%;max-height:none;position:static;overflow:visible;box-shadow:none}dialog::backdrop{background:none}.line,.row{break-inside:avoid}}
+
+.intro{margin-bottom:0}.update{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:4px 0 16px;flex-wrap:wrap-reverse}
+.update button{display:inline-flex;align-items:center;gap:6px;font-size:15px;order:2}
+.update button svg{width:18px;height:18px}.update span{color:var(--dim);font-size:14px}
+.update button:disabled svg{animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.controls .city{width:168px}
+@media(max-width:760px){.update{justify-content:space-between;gap:4px;margin-bottom:10px}.update span{font-size:13px;flex:1;line-height:1.3}.update button{font-size:14px}.controls .city{width:auto}.pitch .deal{font-size:14px}}

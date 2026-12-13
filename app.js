@@ -48,7 +48,7 @@ const dbTime=icon('M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M12 7v5l3 2'),dbFire=icon
 function meta(r){return '<div class="meta"><span>'+dbTime+r.time+' min</span><span>'+dbFire+'~'+r.cal+' kcal</span><span>'+r.protein+' g protein</span></div>'}
 function applyCity(id){
  market=markets.find(m=>m.id===id)||markets[0];city=market.id;today=localDate(market.zone);
- $('city').value=city;const saved=cache[city]||{};plan=(saved.plan||[]).filter(i=>recipes[i]);mine=(saved.mine||[]).filter(m=>inDate(m,today));pantry=saved.pantry||[];
+ $('checked').textContent='';$('city').value=city;const saved=cache[city]||{};plan=(saved.plan||[]).filter(i=>recipes[i]);mine=(saved.mine||[]).filter(m=>inDate(m,today));pantry=saved.pantry||[];
  $('store').value='';$('diet').value='';refreshDeals();storeCache();render();
 }
 function refreshDeals(){
@@ -77,7 +77,12 @@ function badge(r){return r.deals.length?tag(r.saved==null?'Flyer price':saveText
 const selected=i=>plan.includes(i);
 const listAction=i=>action('toggle',selected(i)?'✓ On my list':'+ My list',i,'ghost');
 function summary(r){
- return (r.usual!=null&&r.saved>.004?'Was '+money(r.usual)+' · ':'')+(r.used==null?'Complete prices below':money(r.used)+' for '+people)+(r.deals.some(l=>l.d.benchmark)?' · vs reference':'');
+ return (r.usual!=null&&r.saved>.004?(r.deals.some(l=>l.d.benchmark)?'Reference ':'Regular ')+money(r.usual)+' · ':'')+(r.used==null?'Complete prices below':money(r.used)+' for '+people);
+}
+function condition(r){
+ const deadlines=r.deals.map(l=>l.d.to).sort();
+ const card=r.deals.some(l=>l.d.note?.includes('Clubcard'))?' · Clubcard required':'';
+ return (deadlines.length?' · Ends '+when(deadlines[0]):'')+card;
 }
 function storeLine(r){
  let names=[...new Set(r.deals.map(l=>l.d.store))];
@@ -88,15 +93,19 @@ function render(){
  all=recipes.map((_,i)=>details(i,filter));
  const has=offers.length>0;
  let rows=all.filter(r=>(!has||r.deals.length)&&(!diet||(diet==='veg'?['Vegetarian','Vegan'].includes(r.type):diet==='fast'?r.time<=25:r.type===diet)));
- const score=r=>sort==='save'?-(r.saved??-1):sort==='quick'?r.time:sort==='protein'?-r.protein:r.used??Infinity;
+ const score=r=>sort==='bill'?r.checkout??Infinity:sort==='save'?-(r.saved??-1):sort==='quick'?r.time:sort==='protein'?-r.protein:r.used??Infinity;
  rows.sort((a,b)=>score(a)-score(b));
  $('count').textContent=plan.length;
+ if(!$('checked').textContent){
+ const expiries=offers.filter(d=>!d.mine).map(d=>d.to).sort();
+ $('checked').textContent=expiries.length?market.country+' · '+expiries.length+' offers · Next expiry '+when(expiries[0]):city==='custom'?'Your local flyer prices':'No dated offers available';
+ }
  $('notice').innerHTML=(loadFailed?'Could not load the advertised prices. '+action('retry','Try again')+' ':'')+
  (!has?(city==='custom'?'Add a price from a flyer near you to find matching meals. ':'No current offers here. Add a local deal or choose another city. ')+(priceColumns.includes(market.currency)?'The recipes below use planning estimates.':'Enter local prices to see totals.'):'');
  $('sectionName').textContent=has?'This week’s recipes':'Recipe ideas';
- $('status').textContent=rows.length+' matches · '+market.currency+' · '+(has?'Estimated savings for '+people+(people===1?' person':' people'):'No active flyer');
- const top=rows.find(r=>r.i===1)||rows[0];
- $('featured').innerHTML=top&&has?'<article class="hero">'+drawPic(top.i)+'<div class="pitch"><span class="pick">✦ &nbsp; '+(top.time<=25?'Quick pick':'Dinner pick')+'</span><h2>'+esc(top.name)+'</h2>'+meta(top)+'<p class="deal">'+storeLine(top)+' · '+esc(top.deals[0].name)+' on sale</p><div class="cost">'+price(top)+badge(top)+'</div><p class="fine">'+summary(top)+'</p><div class="actions">'+action('recipe','View recipe &nbsp; →',top.i,'aj-button')+listAction(top.i)+'</div></div></article>':'';
+ $('status').textContent=rows.length+(rows.length===1?' match · ':' matches · ')+market.currency+' · '+(has?'Savings for '+people+(people===1?' person':' people'):'No active flyer');
+ const top=(sort==='low'&&rows.find(r=>r.i===1))||rows[0];
+ $('featured').innerHTML=top&&has?'<article class="hero">'+drawPic(top.i)+'<div class="pitch"><span class="pick">✦ &nbsp; '+(top.time<=25?'Quick pick':'Dinner pick')+'</span><h2>'+esc(top.name)+'</h2>'+meta(top)+'<p class="deal">'+storeLine(top)+' · '+esc(top.deals[0].name)+condition(top)+'</p><div class="cost">'+price(top)+badge(top)+'</div><p class="fine">'+summary(top)+(top.checkout==null?'':' · '+money(top.checkout)+' at checkout')+'</p><div class="actions">'+action('recipe','View recipe &nbsp; →',top.i,'aj-button')+listAction(top.i)+'</div></div></article>':'';
  $('cards').innerHTML=rows.map(r=>'<article class="card"><div class="photo" style="--x:'+(r.i%3)*50+'%;--y:'+Math.floor(r.i/3)*50+'%">'+badge(r)+'</div><button class="plus" aria-pressed="'+selected(r.i)+'" aria-label="'+(selected(r.i)?'Remove ':'Add ')+esc(r.name)+(selected(r.i)?' from list':' to list')+'" data-act="toggle" data-i="'+r.i+'">'+(selected(r.i)?'✓':'+')+'</button><div class="desc"><div class="dealbar">'+storeLine(r)+'</div><h3>'+action('recipe',esc(r.name),r.i)+'</h3>'+meta(r)+'<div class="cost"><div>'+price(r)+'<p class="fine">'+summary(r)+'</p></div><span class="arrow">→</span></div></div></article>').join('')||'<div class="empty"><h3>No matching meal yet</h3><p>Choose another store or try a different meal type.</p>'+action('reset','Show all recipes')+'</div>';
  $('sources').innerHTML='<details><summary>Current offers & store addresses ('+offers.length+')</summary><p class="fine">Dates use local store time. These are selected offers, not an inventory feed. Confirm stock and eligibility at the store.</p>'+offers.map((d,i)=>'<div class="source"><b>'+esc(d.product)+'</b> · '+money(d.sale)+' / '+esc(d.qty+' '+d.unit)+(d.regular!=null?' · '+(d.benchmark?'reference ':'regular ')+money(d.regular):'')+'<p>'+esc(d.store)+' · '+when(d.from)+' – '+when(d.to)+'</p>'+address(d)+'<p class="fine">'+esc(d.note)+'</p>'+(d.mine?action('remove','Remove my price',i):ext(d.source,'View source'))+'</div>').join('')+action('edit','+ Add a flyer deal')+'</details>';
 }
@@ -164,7 +173,7 @@ function edit(key,back=null){
   }
   const news={key:k,product:ingredients[k][0],qty:+$('qty').value,unit:$('unit').value,sale,regular,store:shop,address:$('address').value.trim(),from:today,to:$('end').value,mine:true,loose:$('loose').checked};
   mine=mine.filter(d=>!(d.key===k&&d.store===shop));mine.unshift(news);
-  $('store').value='';$('diet').value='';refreshDeals();$('store').value=shop;storeCache();render();
+  const prior=$('store').value;$('store').value='';$('diet').value='';refreshDeals();$('store').value=back!==null&&!prior?'':shop;storeCache();render();
   if(back!==null&&recipes[back][3][k])recipe(back);else{panel.close();notify('Saved · showing '+shop)}
  };
 }
@@ -172,10 +181,10 @@ function about(){
  show('<div class="pad"><h2 id="dtitle">How it works</h2><p>Pick your city and servings. Each match uses at least one active offer. Select a single shop to avoid extra stops, or add prices from any flyer.</p>'+
  '<h3>Two kinds of savings</h3><p>Serving cost counts the amount you eat. Multiplying that by your servings gives the meal cost. The full grocery bill rounds up to whole packs, except where a product is priced by weight. A shared list combines ingredients before rounding.</p>'+
  '<p>We compare the same quantities at the regular or published reference price and the sale price. References are benchmarks, not necessarily that store’s previous price. Missing comparisons display a dash. Totals use unrounded amounts before local currency rounding.</p>'+
- '<h3>How current are prices?</h3><p>Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Where a start date is unknown, the date first observed is used. Store addresses are examples in each market. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.</p>'+
+ '<h3>How current are prices?</h3><p>Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Refresh flyers reloads the published list and checks selected product pages for your city. Source results can be cached for one hour. If no matching price is confirmed, the app keeps unexpired published deals. Other locations use manually entered prices. Where a start date is unknown, the date first observed is used. Store addresses are examples in each market. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.</p>'+
  '<p>Other ingredients use editable package estimates for five currencies. They are planning assumptions, not quotes from the featured retailer. Add your own prices to refine them. We do not convert currencies. No tax, travel, cookware, salt, pepper or water is included.</p>'+
  '<h3>Nutrition and cooking</h3><p>Calories and protein are rough estimates per serving based on typical ingredient values. Brands, trimming and cooking affect the result. Check labels for allergens and dietary restrictions. See '+ext('https://fdc.nal.usda.gov/','USDA FoodData Central')+' and '+ext('https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html','Health Canada cooking temperatures')+'.</p>'+
- '<p>Lists, stores and entered prices stay in this browser. Recipe links share the city, recipe and servings only. No account required.</p>'+action('close','Back to recipes','','aj-button')+'</div>');
+ '<p>Lists and entered prices stay in this browser. Refresh sends only the selected market code and a timestamp to this site. Recipe links share the city, recipe and servings only. No account required.</p>'+action('close','Back to recipes','','aj-button')+'</div>');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
@@ -208,19 +217,59 @@ $('city').onchange=()=>applyCity($('city').value);
 $('servings').onchange=()=>{people=+$('servings').value;storeCache();render();};
 for(const id of ['store','diet','sort'])$(id).onchange=render;
 const params=new URLSearchParams(location.search);
+function mergeQuotes(m,quotes){
+ let count=0;
+ for(const q of quotes){
+  const store=m.stores[q.shop],offer=store?.offers.find(x=>x.key===q.key);
+  if(!offer||!(q.sale>0)||!Number.isFinite(q.sale)||!(q.regular===null||Number.isFinite(q.regular)&&q.regular>q.sale)||!inDate(q,localDate(m.zone)))continue;
+  Object.assign(offer,{sale:q.sale,regular:q.regular,from:q.from,to:q.to});
+  if(m.id==='nyc')offer.note=offer.note.replace(/Observed Dec 11. /,'');
+  count++;
+ }
+ return count;
+}
+async function fetchJSON(path,ms=16000){
+ const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),ms);
+ try{const res=await fetch(path,{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('No response');return await res.json()}finally{clearTimeout(stop)}
+}
+$('reload').onclick=async()=>{
+ const btn=$('reload'),status=$('checked'),before=JSON.stringify(offers),startCity=city;
+ btn.disabled=true;$('city').disabled=true;status.textContent='Checking current offers…';
+ try{
+  const [file,feed]=await Promise.allSettled([fetchJSON('offers.json?check='+Date.now(),10000),city==='custom'?Promise.resolve(null):fetchJSON('refresh.php?city='+encodeURIComponent(city)+'&check='+Date.now())]);
+  if(startCity!==city)return;
+  if(file.status==='fulfilled'&&Array.isArray(file.value.markets)){
+    const fresh=file.value.markets.find(m=>m.id===city);
+    if(fresh){market=fresh;markets[markets.findIndex(m=>m.id===city)]=fresh}
+    if(loadFailed){location.reload();return}
+  }
+  const result=feed.value;
+  let count=0;
+  if(result?.quotes&&Array.isArray(result.quotes)){
+   count=mergeQuotes(market,result.quotes);
+   if(count){cache['latest-'+city]=result.quotes;storeCache()}
+  }
+  if(!count&&city!=='custom')mergeQuotes(market,cache['latest-'+city]||[]);
+  refreshDeals();render();
+  const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const published=file.status==='fulfilled'?'Published list checked.':'Could not reload the list. Keeping current prices.';
+  const feedback=city==='custom'?'Local dates checked. Add prices from your flyer.':count?count+' flyer '+(count===1?'price':'prices')+' confirmed · '+(before===JSON.stringify(offers)?'No changes':'List updated'):published+' No live matches confirmed.';
+  status.textContent=time+' · '+feedback;
+ }finally{btn.disabled=false;$('city').disabled=false}
+};
 async function init(){
  try{
   const res=await fetch('offers.json',{cache:'no-store'});
   if(!res.ok&&res.status!==0)throw Error('Unavailable');
-  markets=(await res.json()).markets;
+  markets=(await res.json()).markets;for(const m of markets)mergeQuotes(m,cache['latest-'+m.id]||[]);
  }catch{loadFailed=true;markets=[]}
  markets.push({id:'custom',city:'Other location',country:'Add deals',currency:cache.customCurrency||'USD',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,stores:[]});
- $('city').innerHTML=markets.map(m=>opt(m.id,m.city+' · '+m.country)).join('');
+ $('city').innerHTML=markets.map(m=>opt(m.id,m.city)).join('');
  let p=Number(params.get('servings')||cache.people||4);people=Number.isInteger(p)&&p>=1&&p<=12?p:4;
  $('servings').innerHTML=Array.from({length:12},(_,i)=>opt(i+1,i+1,people)).join('');
  applyCity(params.get('city')||cache.city||'mtl');
  if(params.has('recipe')&&recipes[Number(params.get('recipe'))])recipe(Number(params.get('recipe')));
- document.body.dataset.ready='yes';
+ document.body.dataset.ready='yes';$('reload').disabled=false;
  setInterval(()=>{if(localDate(market.zone)!==today){panel.close();refreshDeals();render()}},60000);
 }
 init();

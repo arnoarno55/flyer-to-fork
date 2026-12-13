@@ -16,6 +16,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def check(release, get, base):
+    subprocess.run(['php','-l',str(Path(__file__).with_name('refresh.php'))],check=True)
     chrome=shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
         raise SystemExit('Install Chrome to run the layout checks')
@@ -53,6 +54,10 @@ def check(release, get, base):
             test(d.documentElement.scrollWidth<=w.innerWidth+1,'page overflow '+d.documentElement.scrollWidth+' vs '+w.innerWidth);
             test(d.querySelectorAll('#city option').length>=6,'city list');
             test(d.querySelector('.card'),'recipe cards');
+            by('reload').click();
+            for(let i=0;i<80&&by('reload').disabled;i++)await new Promise(r=>setTimeout(r,35));
+            test(!by('reload').disabled && by('checked').textContent.includes('Published list checked'),'refresh fallback');
+            test(d.querySelector('.card'),'refresh cleared meals');
             const pick=d.querySelector('.card button[data-act=recipe]');
             pick.click();
             test(by('panel').open && by('panel').scrollWidth<=by('panel').clientWidth+1,'recipe layout');
