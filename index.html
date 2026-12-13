@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flyer to Fork | Arnaud Joakim</title>
+<meta name="description" content="Find a recipe that uses this week’s grocery deals. Compare estimated cost per serving, calories, savings and what you’ll actually spend at checkout.">
+<link rel="canonical" href="https://arnaudjoakim.com/flyer-to-fork/">
+<meta property="og:title" content="Flyer to Fork | Arnaud Joakim">
+<meta property="og:description" content="Plan dinner from your local grocery deals. Compare meal costs and how much you could save.">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png">
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" href="../brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" sizes="32x32" href="../brand/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/icons/apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="../brand/icons/app-192.png">
+<link rel="icon" sizes="512x512" href="../brand/icons/app-512.png">
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="stylesheet" href="../brand/site.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="meals.webp">
+<script src="recipes.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body class="aj-app">
+<a class="skip" href="#meals">Skip to recipes</a>
+<header class="wrap top">
+<a class="aj-sign" href="../" aria-label="Arnaud Joakim home"><img src="../brand/pilot-light.svg" width="42" height="42" alt="">Arnaud Joakim</a>
+<nav><button data-act="about" class="how">How it works</button><button data-act="list" class="listbtn"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5L3 9Zm3 0 4-6m8 6-4-6M10 13v3m4-3v3"/></svg>My list <span id="count">0</span></button></nav>
+</header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Flyer to <em>Fork<svg aria-hidden="true" viewBox="0 0 25 27"><path d="m4 11 4-8m4 12 9-7m-7 14 8-1"/></svg></em></h1>
+<p>Cook what’s on sale. See what you’ll save.</p></div>
+<div class="controls">
+<label class="city"><span>Shopping in</span><select id="city" aria-label="Shopping location"><option>Loading…</option></select></label>
+<label><span>Servings</span><select id="servings"></select></label>
+<button data-act="edit" class="add">+ Add deal</button>
+</div>
+</section>
+<noscript>Enable JavaScript to compare local prices and scale your shopping list.</noscript>
+<p id="notice" role="status"></p>
+<section id="featured" aria-label="Recipe pick"></section>
+<section id="meals">
+<div class="sectiontop"><div><h2 id="sectionName">This week’s recipes</h2><p id="status" role="status">Checking flyer dates…</p></div>
+<div class="filters"><label><span class="sr">Store</span><select id="store" aria-label="Filter by store"><option>All stores</option></select></label>
+<label><span class="sr">Meal type</span><select id="diet" aria-label="Meal type"><option value="">All meals</option><option value="veg">Vegetarian</option><option>Vegan</option><option>Chicken</option><option>Seafood</option><option>Beef</option><option value="fast">25 min or less</option></select></label>
+<label><span class="sr">Sort by</span><select id="sort" aria-label="Sort recipes"><option value="low">Lowest cost</option><option value="save">Most savings</option><option value="quick">Quickest</option><option value="protein">Most protein</option></select></label></div></div>
+<div id="cards"></div>
+</section>
+<section id="sources"></section>
+<footer><p>Estimates include food used, before taxes and fees. Check local stock and conditions. Food images are AI illustrations.</p><div><button data-act="about">Pricing & sources</button><a href="../#tools">More tools ↗</a><a href="https://github.com/arnoarno55/flyer-to-fork">GitHub ↗</a></div></footer>
+</main>
+<dialog id="panel" aria-labelledby="dtitle"><button data-act="close" aria-label="Close" class="close">×</button><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
