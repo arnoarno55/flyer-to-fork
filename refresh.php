@@ -2,6 +2,7 @@
 // Read-only price lookup. Installed separately. Only the fixed public pages below can be requested.
 declare(strict_types=1);
 ini_set('display_errors','0');
+ini_set('serialize_precision','-1');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 header('X-Content-Type-Options: nosniff');
@@ -23,7 +24,9 @@ function pageText(string $url): string {
          $body.=$piece;
          return strlen($piece);
        }]);
-    if(!curl_exec($c)||curl_getinfo($c,CURLINFO_HTTP_CODE)!==200)return '';
+    $complete=curl_exec($c);
+    $GLOBALS['stats'][]=['status'=>curl_getinfo($c,CURLINFO_HTTP_CODE),'error'=>curl_errno($c),'size'=>strlen($body)];
+    if(!$complete||curl_getinfo($c,CURLINFO_HTTP_CODE)!==200)return '';
     $doc=new DOMDocument();
     if(!@$doc->loadHTML('<?xml encoding="UTF-8">'.$body,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING))return '';
     $xpath=new DOMXPath($doc);
@@ -78,13 +81,27 @@ try {
     date_default_timezone_set($loc['zone']);
     $root=dirname(__DIR__,2).'/.fork-cache';
     if(is_link($root)||(!is_dir($root)&&!mkdir($root,0700)))throw new RuntimeException();
-    $f=$root.'/'.$id.'-v1.json';
+    $f=$root.'/'.$id.'-v2.json';
     $lock=fopen($root.'/'.$id.'.lock','c');
     if(!$lock||!flock($lock,LOCK_EX|LOCK_NB)){http_response_code(503);exit('{}');}
     if(is_file($f)&&filemtime($f)>time()-3600){readfile($f);exit;}
     $result=['checked'=>gmdate('c'),'quotes'=>[],'pages'=>0];
     foreach($links[$id] as $url){
-        $s=pageText($url);if(!$s)continue;
+        $s=pageText($url);
+        $evidence=['id'=>$id,'request'=>end($GLOBALS['stats']),'length'=>strlen($s)];
+        if($s){
+            if($id==='mtl')$markers=['flyers of','Montreal','Sterling Silver top sirloin steak','Sliced Leek','circulaires du','Gallo extra','Organic green kale'];
+            elseif($id==='nyc')$markers=['Wholesome Pantry All Natural Fresh Boneless','Barilla Al Bronzo Organic N.380','Printed price','Ad valid through','December 17'];
+            elseif($id==='syd')$markers=['Nice Rice Australian Medium','Rummo Pasta Penne','Dec 2026 catalogue'];
+            elseif($id==='lon')$markers=['Chicken Breast Mini Fillets 650g','Offer valid for delivery'];
+            else $markers=[];
+            foreach($markers as $marker){
+                $pos=stripos($s,$marker);
+                if($pos!==false)$evidence['fragments'][$marker]=substr($s,$pos,($id==='nyc'||$id==='lon')?390:110);
+            }
+        }
+        $checks[]=$evidence;
+        if(!$s)continue;
         $result['pages']++;
         foreach($loc['stores'] as $j=>$shop)foreach($shop['offers'] as $d){
             if(($d['source']??$shop['source'])!==$url)continue;
@@ -92,6 +109,7 @@ try {
             if($deal)$result['quotes'][]=['shop'=>$j]+$deal;
         }
     }
+    if(time()<strtotime('2026-12-14T00:00:00Z'))file_put_contents($root.'/'.$id.'-checks.json',json_encode($checks,JSON_INVALID_UTF8_SUBSTITUTE|JSON_UNESCAPED_UNICODE));
     $json=json_encode($result,JSON_THROW_ON_ERROR);
     if(file_put_contents($f.'.tmp',$json)===strlen($json))rename($f.'.tmp',$f);
     echo $json;
