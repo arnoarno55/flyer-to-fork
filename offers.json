@@ -1,42 +1,2366 @@
 {
   "markets": [
-    {"id":"mtl","city":"Montréal","country":"Canada","zone":"America/Toronto","currency":"CAD","stores":[
-      {"name":"IGA Place Dupuis","address":"865 rue Sainte-Catherine E, Montréal, QC H2L 0E3","from":"2026-12-10","to":"2026-12-16","source":"https://www.circulairesquebec.com/iga?lang=en","offers":[
-        {"key":"chicken","product":"Boneless chicken breasts","unit":"lb","qty":1,"sale":5.99,"regular":12.24,"loose":true},
-        {"key":"pasta","product":"Catelli pasta","unit":"g","qty":375,"sale":1.25,"regular":2.29,"note":"Selected 375–454 g packs. Calculated using the smaller pack."},
-        {"key":"berries","product":"Blackberries","unit":"g","qty":170,"sale":1.92,"regular":3.49},
-        {"key":"steak","product":"Sterling Silver top sirloin steak","unit":"lb","qty":1,"sale":9.88,"regular":23.58,"loose":true,"source":"https://www.nutriprix.ca/en/deals","benchmark":true},
-        {"key":"oil","product":"Gallo extra virgin olive oil","unit":"ml","qty":1000,"sale":6.77,"regular":15.79,"source":"https://www.nutriprix.ca/en/deals","benchmark":true}
-      ]},
-      {"name":"Metro Beaulieu Mont-Royal","address":"2275 avenue du Mont-Royal E, Montréal, QC H2H 1K7","from":"2026-12-10","to":"2026-12-16","source":"https://www.nutriprix.ca/en/deals","offers":[
-        {"key":"leek","product":"Sliced leeks","unit":"g","qty":250,"sale":1.50,"regular":3.99,"benchmark":true},
-        {"key":"shrimp","product":"Cooked peeled northern shrimp","unit":"lb","qty":1,"sale":18.99,"regular":44.90,"loose":true,"benchmark":true}
-      ]},
-      {"name":"Avril Humaniti","address":"375 avenue Viger O, Montréal, QC H2Z 0C1","from":"2026-12-10","to":"2026-12-16","source":"https://www.nutriprix.ca/en/deals","offers":[
-        {"key":"kale","product":"Organic green kale","unit":"g","qty":200,"sale":0.99,"regular":2.59,"note":"Per bunch. Assumes 200 g of usable leaves.","benchmark":true}
-      ]}
-    ]},
-    {"id":"nyc","city":"New York","country":"United States","zone":"America/New_York","currency":"USD","stores":[
-      {"name":"Fairway Market Broadway","address":"2131 Broadway, New York, NY 10023","from":"2026-12-11","to":"2026-12-17","source":"https://sbnyc.app/guides/chicken-breast-prices-manhattan","offers":[
-        {"key":"chicken","product":"Wholesome Pantry boneless, skinless chicken breast","unit":"lb","qty":1,"sale":4.11,"regular":null,"loose":true,"note":"Observed Dec 11. Regular price unavailable. Enter yours to see savings."},
-        {"key":"pasta","product":"Barilla Al Bronzo organic fusilloni","unit":"lb","qty":1,"sale":2.49,"regular":null,"limit":4,"note":"Limit 4. Observed Dec 11. Use fusilloni in place of penne.","source":"https://sbnyc.app/guides/pasta-prices-manhattan"}
-      ]}
-    ]},
-    {"id":"lon","city":"London","country":"United Kingdom","zone":"Europe/London","currency":"GBP","stores":[
-      {"name":"Tesco Kennington","address":"Kennington Lane, London SE11 5QU","from":"2026-12-09","to":"2026-12-31","source":"https://www.tesco.com/shop/en-GB/buylists/best-of-british/british-fish-meat-and-poultry/british-poultry?page=1","offers":[
-        {"key":"chicken","product":"Chicken breast mini fillets","unit":"g","qty":650,"sale":4.50,"regular":5.40,"note":"Clubcard required. Tesco delivery promotion. Check in-store price before travelling."}
-      ]}
-    ]},
-    {"id":"par","city":"Paris","country":"France","zone":"Europe/Paris","currency":"EUR","stores":[
-      {"name":"ALDI Saint-Maur","address":"142–150 rue Saint-Maur, 75011 Paris","from":"2026-12-08","to":"2026-12-14","source":"https://flipini.com/promotions/paves-de-saumon-5017044-aldi","offers":[
-        {"key":"salmon","product":"Golden Seafood pavés de saumon","unit":"g","qty":250,"sale":4.29,"regular":5.99}
-      ]}
-    ]},
-    {"id":"syd","city":"Sydney","country":"Australia","zone":"Australia/Sydney","currency":"AUD","stores":[
-      {"name":"Coles World Square","address":"650 George St, Sydney NSW 2000","from":"2026-12-09","to":"2026-12-15","source":"https://www.grocerywise.com.au/coles/specials/pasta-rice-legumes-grains","offers":[
-        {"key":"pasta","product":"Rummo Penne Rigate No. 66","unit":"g","qty":500,"sale":3.00,"regular":4.50},
-        {"key":"rice","product":"Nice Rice medium grain white rice","unit":"g","qty":1000,"sale":3.50,"regular":4.00}
-      ]}
-    ]}
+    {
+      "id": "mtl",
+      "city": "Montréal",
+      "country": "Canada",
+      "zone": "America/Toronto",
+      "currency": "CAD",
+      "stores": [
+        {
+          "name": "IGA",
+          "address": "865 rue Sainte-Catherine E, Montréal, QC H2L 0E3",
+          "from": "2026-12-10",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/iga?lang=en",
+          "offers": [
+            {
+              "key": "chicken",
+              "product": "Boneless chicken breasts",
+              "unit": "lb",
+              "qty": 1,
+              "sale": 5.99,
+              "regular": 12.24,
+              "loose": true
+            },
+            {
+              "key": "pasta",
+              "product": "Catelli pasta",
+              "unit": "g",
+              "qty": 375,
+              "sale": 1.25,
+              "regular": 2.29,
+              "note": "Selected 375–454 g packs. Calculated using the smaller pack."
+            },
+            {
+              "key": "berries",
+              "product": "Blackberries",
+              "unit": "g",
+              "qty": 170,
+              "sale": 1.92,
+              "regular": 3.49
+            },
+            {
+              "key": "steak",
+              "product": "Sterling Silver top sirloin steak",
+              "unit": "lb",
+              "qty": 1,
+              "sale": 9.88,
+              "regular": 23.58,
+              "loose": true,
+              "source": "https://www.nutriprix.ca/en/deals",
+              "benchmark": true,
+              "note": "Per lb. The comparison uses a published reference, not a verified shelf price."
+            },
+            {
+              "key": "oil",
+              "product": "Gallo olive oil",
+              "qty": 1,
+              "unit": "L",
+              "sale": 6.77,
+              "regular": 8.26,
+              "benchmark": true,
+              "source": "https://panieriq.ca/special/cmxh9pu5m018imd3u997g9x5o",
+              "note": "Reference inferred from the advertised discount. Choose an eligible variety."
+            },
+            {
+              "key": "potato",
+              "product": "Compliments russet potatoes",
+              "qty": 10,
+              "unit": "lb",
+              "sale": 1.97,
+              "regular": 6.99
+            },
+            {
+              "key": "yogurt",
+              "product": "Oikos Greek yogurt",
+              "qty": 650,
+              "unit": "g",
+              "sale": 6.97,
+              "regular": 8.49,
+              "source": "https://panieriq.ca/special/cmxh9pu6501nomd3uy61ykfga",
+              "note": "Selected 650–750 g varieties. Check for plain yogurt. Cost uses 650 g."
+            }
+          ]
+        },
+        {
+          "name": "Metro",
+          "address": "2275 avenue du Mont-Royal E, Montréal, QC H2H 1K7",
+          "from": "2026-12-10",
+          "to": "2026-12-16",
+          "source": "https://www.nutriprix.ca/en/deals",
+          "offers": [
+            {
+              "key": "leek",
+              "product": "Sliced leeks · 2 × 250 g",
+              "qty": 500,
+              "unit": "g",
+              "sale": 3,
+              "regular": 7.98,
+              "source": "https://panieriq.ca/special/cmxh9pu0k006qmd3uli9ih3jk",
+              "note": "Two packs required for the advertised price. Check single-pack price."
+            },
+            {
+              "key": "shrimp",
+              "product": "Cooked peeled northern shrimp",
+              "unit": "lb",
+              "qty": 1,
+              "sale": 18.99,
+              "regular": 44.9,
+              "loose": true,
+              "benchmark": true
+            },
+            {
+              "key": "broccoli",
+              "product": "Broccoli crowns",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 1.44,
+              "regular": 2.99,
+              "loose": true,
+              "source": "https://panieriq.ca/special/cmxh9pu0j0060md3ua01j1nuz"
+            },
+            {
+              "key": "pasta",
+              "product": "Favuzzi pasta",
+              "qty": 500,
+              "unit": "g",
+              "sale": 5.49,
+              "regular": 5.99,
+              "source": "https://panieriq.ca/special/cmxh9pu1000kqmd3uds4tb61z"
+            },
+            {
+              "key": "yogurt",
+              "product": "Liberté Greek yogurt",
+              "qty": 650,
+              "unit": "g",
+              "sale": 6.99,
+              "regular": 8.99,
+              "source": "https://panieriq.ca/special/cmxh9pu0x00hymd3u0tr4hpjk",
+              "note": "Selected 650–750 g varieties. Check for plain yogurt. Cost uses 650 g."
+            }
+          ]
+        },
+        {
+          "name": "Avril",
+          "address": "375 avenue Viger O, Montréal, QC H2Z 0C1",
+          "from": "2026-12-10",
+          "to": "2026-12-16",
+          "source": "https://www.nutriprix.ca/en/deals",
+          "offers": [
+            {
+              "key": "kale",
+              "product": "Organic green kale",
+              "unit": "g",
+              "qty": 200,
+              "sale": 0.99,
+              "regular": 2.59,
+              "note": "Per bunch. Assumes 200 g of usable leaves.",
+              "benchmark": true
+            }
+          ]
+        },
+        {
+          "name": "Super C",
+          "address": "1295 Avenue De Lorimier, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/super-c?lang=en",
+          "offers": [
+            {
+              "key": "chicken",
+              "product": "Boneless skinless chicken breasts",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 4.86,
+              "regular": 7.49,
+              "loose": true,
+              "source": "https://panieriq.ca/special/cmxh9pu2k00nemd3u6vg44csg",
+              "note": "Family pack. Actual weight may be higher."
+            },
+            {
+              "key": "salmon",
+              "product": "Atlantic or coho salmon fillet",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 9.85,
+              "regular": 16.49,
+              "loose": true,
+              "source": "https://panieriq.ca/special/cmxh9pu2k00nwmd3u35vrux9f",
+              "note": "Family pack. Actual weight may be higher."
+            },
+            {
+              "key": "berries",
+              "product": "Blackberries",
+              "qty": 170,
+              "unit": "g",
+              "sale": 1.67,
+              "regular": 4.99,
+              "source": "https://panieriq.ca/special/cmxh9pu2k00ngmd3u732duf6t"
+            },
+            {
+              "key": "pasta",
+              "product": "Barilla pasta",
+              "qty": 340,
+              "unit": "g",
+              "sale": 1.65,
+              "regular": 2.49,
+              "source": "https://panieriq.ca/special/cmxh9pu2l00oimd3ubhyf7oax",
+              "note": "Selected 340–410 g packs. Uses 340 g."
+            },
+            {
+              "key": "potato",
+              "product": "Russet potatoes",
+              "qty": 10,
+              "unit": "lb",
+              "sale": 3.99,
+              "regular": 4.99,
+              "source": "https://panieriq.ca/special/cmxh9pu2p00t0md3ufw9e49d1"
+            },
+            {
+              "key": "yogurt",
+              "product": "Oikos Greek yogurt",
+              "qty": 650,
+              "unit": "g",
+              "sale": 6.47,
+              "regular": 7.49,
+              "source": "https://panieriq.ca/special/cmxh9pu2l00p2md3u6h1sym03",
+              "note": "Selected 650–750 g varieties. Check for plain yogurt. Cost uses 650 g."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Maxi",
+          "address": "2925 Rue Sherbrooke Est, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/maxi?lang=en",
+          "offers": [
+            {
+              "key": "potato",
+              "product": "Délices du Marché russet potatoes",
+              "qty": 10,
+              "unit": "lb",
+              "sale": 1.99,
+              "regular": null,
+              "source": "https://panieriq.ca/special/cmxh9puab021imd3ujp2ct6yo"
+            },
+            {
+              "key": "yogurt",
+              "product": "Liberté Greek yogurt",
+              "qty": 400,
+              "unit": "g",
+              "sale": 3.5,
+              "regular": null,
+              "source": "https://panieriq.ca/special/cmxh9pua701y6md3ujygw1wim",
+              "note": "4 × 100 g. Selected varieties. Check for plain yogurt."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Marché Tradition",
+          "address": "3795 Rue Saint-André, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/tradition?lang=en",
+          "offers": [
+            {
+              "key": "potato",
+              "product": "Russet potatoes",
+              "qty": 4540,
+              "unit": "g",
+              "sale": 1.97,
+              "regular": 6.99,
+              "source": "https://panieriq.ca/special/cmxh9pugf034umd3uxblesc12"
+            },
+            {
+              "key": "pasta",
+              "product": "Catelli pasta",
+              "qty": 325,
+              "unit": "g",
+              "sale": 1.25,
+              "regular": 2.79,
+              "source": "https://panieriq.ca/special/cmxh9pugg0356md3ume9eqp5z",
+              "note": "Selected 325–454 g packs. Uses 325 g."
+            },
+            {
+              "key": "oil",
+              "product": "Compliments extra virgin olive oil",
+              "qty": 1,
+              "unit": "L",
+              "sale": 12.99,
+              "regular": 15.79,
+              "source": "https://panieriq.ca/special/cmxh9pugg035omd3ur1xpmrkn"
+            },
+            {
+              "key": "yogurt",
+              "product": "Liberté Greek yogurt",
+              "qty": 650,
+              "unit": "g",
+              "sale": 7.49,
+              "regular": 9.29,
+              "source": "https://panieriq.ca/special/cmxh9pugi0386md3ups3ahppg",
+              "note": "Selected 650–750 g varieties. Check for plain yogurt. Cost uses 650 g."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Walmart",
+          "address": "951 Rue Marché-Central, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/walmart?lang=en",
+          "offers": [
+            {
+              "key": "oil",
+              "product": "Saporito extra virgin olive oil",
+              "qty": 1,
+              "unit": "L",
+              "sale": 8.44,
+              "regular": 12.79,
+              "benchmark": true,
+              "source": "https://panieriq.ca/special/cmxh9pucq027emd3ugg1bfwae",
+              "note": "Reference inferred from the advertised discount."
+            },
+            {
+              "key": "yogurt",
+              "product": "Oikos plain Greek yogurt",
+              "qty": 1500,
+              "unit": "g",
+              "sale": 11.97,
+              "regular": null,
+              "source": "https://panieriq.ca/special/cmxh9pucp026kmd3u2rcsh0sp"
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Tigre Géant",
+          "address": "2115 Boulevard Marcel-Laurin, St-Laurent, QC",
+          "to": "2026-12-16",
+          "source": "https://www.journaldemontreal.com/2026/12/10/le-combat-des-circulaires---du-10-au-16-decembre-2026",
+          "offers": [
+            {
+              "key": "potato",
+              "product": "Russet potatoes",
+              "qty": 5,
+              "unit": "lb",
+              "sale": 0.97,
+              "regular": null
+            },
+            {
+              "key": "chicken",
+              "product": "Maple Leaf Prime chicken breasts",
+              "qty": 450,
+              "unit": "g",
+              "sale": 7.97,
+              "regular": null,
+              "note": "Selected packs of 450–800 g. Uses 450 g."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Adonis",
+          "address": "225 Rue Peel, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.journaldemontreal.com/2026/12/10/le-combat-des-circulaires---du-10-au-16-decembre-2026",
+          "offers": [
+            {
+              "key": "chicken",
+              "product": "Halal boneless chicken breasts",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 4.99,
+              "regular": null,
+              "loose": true,
+              "note": "Economy pack. Check final weight."
+            },
+            {
+              "key": "rice",
+              "product": "Phoenicia 777 basmati rice",
+              "qty": 10,
+              "unit": "lb",
+              "sale": 9.99,
+              "regular": null
+            },
+            {
+              "key": "oil",
+              "product": "Cedar extra virgin olive oil",
+              "qty": 2800,
+              "unit": "ml",
+              "sale": 24.99,
+              "regular": null
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Provigo",
+          "address": "2386 Chemin Lucerne, Mont-Royal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/provigo?lang=en",
+          "offers": [
+            {
+              "key": "pasta",
+              "product": "Italpasta dry pasta",
+              "qty": 900,
+              "unit": "g",
+              "sale": 3,
+              "regular": null
+            },
+            {
+              "key": "berries",
+              "product": "Blackberries",
+              "qty": 170,
+              "unit": "g",
+              "sale": 3,
+              "regular": null
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "L’Intermarché",
+          "address": "1000 Avenue Mont-Royal Est, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/intermarche?lang=en",
+          "offers": [
+            {
+              "key": "broccoli",
+              "product": "Broccoli crowns",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 1.49,
+              "regular": null,
+              "loose": true
+            },
+            {
+              "key": "pasta",
+              "product": "Catelli pasta",
+              "qty": 300,
+              "unit": "g",
+              "sale": 2.79,
+              "regular": null,
+              "note": "Selected packs of 300–340 g. Uses 300 g."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Kim Phat",
+          "address": "3733 Rue Jarry Est, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/kim-phat?lang=en",
+          "offers": [
+            {
+              "key": "broccoli",
+              "product": "Broccoli crowns",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 0.98,
+              "regular": null,
+              "loose": true,
+              "source": "https://www.circulairesquebec.com/intermarche?lang=en",
+              "note": "Québec comparison for broccoli crowns. Confirm at your branch."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Marché C&T",
+          "address": "12200 Boulevard Laurentien, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/c-et-t?lang=en",
+          "offers": [
+            {
+              "key": "broccoli",
+              "product": "Broccoli crowns",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 1.39,
+              "regular": null,
+              "loose": true,
+              "source": "https://www.circulairesquebec.com/intermarche?lang=en",
+              "note": "Québec comparison for broccoli crowns. Confirm at your branch."
+            }
+          ],
+          "from": "2026-12-10"
+        },
+        {
+          "name": "Val-Mont",
+          "address": "1495 Avenue Mont-Royal Est, Montréal, QC",
+          "to": "2026-12-16",
+          "source": "https://www.circulairesquebec.com/val-mont?lang=en",
+          "offers": [
+            {
+              "key": "broccoli",
+              "product": "Broccoli crowns",
+              "qty": 1,
+              "unit": "lb",
+              "sale": 2.99,
+              "regular": null,
+              "loose": true,
+              "source": "https://www.circulairesquebec.com/intermarche?lang=en",
+              "note": "Québec comparison for broccoli crowns. Confirm at your branch."
+            }
+          ],
+          "from": "2026-12-10"
+        }
+      ],
+      "flyers": {
+        "IGA": "https://www.circulairesquebec.com/iga?lang=en",
+        "Metro": "https://www.circulairesquebec.com/metro?lang=en",
+        "Super C": "https://www.circulairesquebec.com/super-c?lang=en",
+        "Maxi": "https://www.circulairesquebec.com/maxi?lang=en",
+        "Provigo": "https://www.circulairesquebec.com/provigo?lang=en",
+        "Walmart": "https://www.circulairesquebec.com/walmart?lang=en",
+        "Adonis": "https://www.circulairesquebec.com/adonis?lang=en",
+        "Costco": "https://www.circulairesquebec.com/costco?lang=en",
+        "Avril": "https://www.circulairesquebec.com/avril?lang=en",
+        "Tigre Géant": "https://www.circulairesquebec.com/tigre-geant?lang=en",
+        "Marché Tradition": "https://www.circulairesquebec.com/tradition?lang=en",
+        "L’Intermarché": "https://www.circulairesquebec.com/intermarche?lang=en",
+        "Kim Phat": "https://www.circulairesquebec.com/kim-phat?lang=en",
+        "Supermarché PA": "https://www.circulairesquebec.com/supermarche-pa?lang=en",
+        "Marché C&T": "https://www.circulairesquebec.com/c-et-t?lang=en",
+        "Val-Mont": "https://www.circulairesquebec.com/val-mont?lang=en",
+        "T&T": "https://www.circulairesquebec.com/t-et-t?lang=en",
+        "Marchés TAU": "https://www.circulairesquebec.com/tau?lang=en",
+        "Marché Sheng Tai": "https://www.circulairesquebec.com/sheng-tai?lang=en",
+        "Rachelle Béry": "https://www.circulairesquebec.com/rachelle-bery?lang=en",
+        "M&M": "https://www.circulairesquebec.com/m-et-m?lang=en",
+        "Euro Marché": "https://www.circulairesquebec.com/euro-marche?lang=en",
+        "Marché Fu Tai": "https://www.circulairesquebec.com/fu-tai?lang=en",
+        "Bonanza": "https://www.circulairesquebec.com/bonanza?lang=en",
+        "Marché Nuvo": "https://www.circulairesquebec.com/nuvo-market?lang=en",
+        "Marché Richelieu": "https://www.circulairesquebec.com/richelieu?lang=en",
+        "Marché Salaberry": "https://www.circulairesquebec.com/salaberry?lang=en",
+        "La Vie en Vert": "https://www.circulairesquebec.com/vie-en-vert?lang=en",
+        "Axep": "https://www.circulairesquebec.com/axep?lang=en",
+        "Btrust": "https://www.circulairesquebec.com/btrust?lang=en",
+        "Marché Ami": "https://www.circulairesquebec.com/marche-ami?lang=en",
+        "Mayrand": "https://www.circulairesquebec.com/mayrand?lang=en",
+        "Le Marché Végétarien": "https://www.circulairesquebec.com/marche-vegetarien?lang=en",
+        "Wholesale Club": "https://www.circulairesquebec.com/wholesale-club?lang=en",
+        "Marché Bonichoix": "https://www.circulairesquebec.com/bonichoix?lang=en",
+        "Marché Ocean Plus": "https://www.circulairesquebec.com/ocean-plus?lang=en",
+        "Supermarché Aures": "https://www.circulairesquebec.com/aures?lang=en",
+        "Supermarché Atlantis": "https://www.circulairesquebec.com/atlantis?lang=en",
+        "Grand Marché Col-Fax": "https://www.circulairesquebec.com/col-fax?lang=en",
+        "Pasquier": "https://www.circulairesquebec.com/pasquier?lang=en"
+      },
+      "prefixes": {
+        "H1A": [
+          45.6753,
+          -73.5016
+        ],
+        "H1B": [
+          45.632,
+          -73.5075
+        ],
+        "H1C": [
+          45.6656,
+          -73.5367
+        ],
+        "H1E": [
+          45.6342,
+          -73.5842
+        ],
+        "H1G": [
+          45.6109,
+          -73.6211
+        ],
+        "H1H": [
+          45.5899,
+          -73.6389
+        ],
+        "H1J": [
+          45.6097,
+          -73.5794
+        ],
+        "H1K": [
+          45.6097,
+          -73.5472
+        ],
+        "H1L": [
+          45.6043,
+          -73.5178
+        ],
+        "H1M": [
+          45.5883,
+          -73.5572
+        ],
+        "H1N": [
+          45.5779,
+          -73.5304
+        ],
+        "H1P": [
+          45.5966,
+          -73.5928
+        ],
+        "H1R": [
+          45.5864,
+          -73.6082
+        ],
+        "H1S": [
+          45.5808,
+          -73.5825
+        ],
+        "H1T": [
+          45.573,
+          -73.5701
+        ],
+        "H1V": [
+          45.5585,
+          -73.5386
+        ],
+        "H1W": [
+          45.5442,
+          -73.5468
+        ],
+        "H1X": [
+          45.5583,
+          -73.5701
+        ],
+        "H1Y": [
+          45.5486,
+          -73.5788
+        ],
+        "H1Z": [
+          45.5694,
+          -73.6221
+        ],
+        "H2A": [
+          45.5618,
+          -73.599
+        ],
+        "H2B": [
+          45.5741,
+          -73.6507
+        ],
+        "H2C": [
+          45.5606,
+          -73.6584
+        ],
+        "H2E": [
+          45.5514,
+          -73.6116
+        ],
+        "H2G": [
+          45.5438,
+          -73.5927
+        ],
+        "H2H": [
+          45.5374,
+          -73.5735
+        ],
+        "H2J": [
+          45.5302,
+          -73.5831
+        ],
+        "H2K": [
+          45.5307,
+          -73.5547
+        ],
+        "H2L": [
+          45.5186,
+          -73.5545
+        ],
+        "H2M": [
+          45.5528,
+          -73.6411
+        ],
+        "H2N": [
+          45.5394,
+          -73.6513
+        ],
+        "H2P": [
+          45.5435,
+          -73.6339
+        ],
+        "H2R": [
+          45.5401,
+          -73.6225
+        ],
+        "H2S": [
+          45.5354,
+          -73.6061
+        ],
+        "H2T": [
+          45.5247,
+          -73.5953
+        ],
+        "H2V": [
+          45.5168,
+          -73.6072
+        ],
+        "H2W": [
+          45.5176,
+          -73.5804
+        ],
+        "H2X": [
+          45.5115,
+          -73.5683
+        ],
+        "H2Y": [
+          45.5057,
+          -73.555
+        ],
+        "H2Z": [
+          45.5052,
+          -73.5622
+        ],
+        "H3A": [
+          45.504,
+          -73.5747
+        ],
+        "H3B": [
+          45.5005,
+          -73.5684
+        ],
+        "H3C": [
+          45.498,
+          -73.5472
+        ],
+        "H3E": [
+          45.4594,
+          -73.5501
+        ],
+        "H3G": [
+          45.4987,
+          -73.5793
+        ],
+        "H3H": [
+          45.5009,
+          -73.5877
+        ],
+        "H3J": [
+          45.4861,
+          -73.5732
+        ],
+        "H3K": [
+          45.4805,
+          -73.5554
+        ],
+        "H3L": [
+          45.5467,
+          -73.6718
+        ],
+        "H3M": [
+          45.5383,
+          -73.6932
+        ],
+        "H3N": [
+          45.5302,
+          -73.6327
+        ],
+        "H3P": [
+          45.5217,
+          -73.6393
+        ],
+        "H3R": [
+          45.5101,
+          -73.6478
+        ],
+        "H3S": [
+          45.5063,
+          -73.6297
+        ],
+        "H3T": [
+          45.5018,
+          -73.6191
+        ],
+        "H3V": [
+          45.499,
+          -73.6089
+        ],
+        "H3W": [
+          45.4897,
+          -73.6312
+        ],
+        "H3X": [
+          45.4819,
+          -73.6421
+        ],
+        "H3Y": [
+          45.4876,
+          -73.6045
+        ],
+        "H3Z": [
+          45.4825,
+          -73.5933
+        ],
+        "H4A": [
+          45.4717,
+          -73.6149
+        ],
+        "H4B": [
+          45.4604,
+          -73.6303
+        ],
+        "H4C": [
+          45.4737,
+          -73.5882
+        ],
+        "H4E": [
+          45.4546,
+          -73.5985
+        ],
+        "H4G": [
+          45.4643,
+          -73.5698
+        ],
+        "H4H": [
+          45.4459,
+          -73.5815
+        ],
+        "H4J": [
+          45.5313,
+          -73.7091
+        ],
+        "H4K": [
+          45.5171,
+          -73.7363
+        ],
+        "H4L": [
+          45.517,
+          -73.6831
+        ],
+        "H4M": [
+          45.4979,
+          -73.6886
+        ],
+        "H4N": [
+          45.5263,
+          -73.6649
+        ],
+        "H4P": [
+          45.4964,
+          -73.6647
+        ],
+        "H4R": [
+          45.5049,
+          -73.7142
+        ],
+        "H4S": [
+          45.4858,
+          -73.7433
+        ],
+        "H4T": [
+          45.4752,
+          -73.6961
+        ],
+        "H4V": [
+          45.4671,
+          -73.6487
+        ],
+        "H4W": [
+          45.4649,
+          -73.6828
+        ],
+        "H4X": [
+          45.4529,
+          -73.6492
+        ],
+        "H4Z": [
+          45.5061,
+          -73.5573
+        ],
+        "H8N": [
+          45.438,
+          -73.6215
+        ],
+        "H8P": [
+          45.4152,
+          -73.6107
+        ],
+        "H8R": [
+          45.4163,
+          -73.6558
+        ],
+        "H8S": [
+          45.4402,
+          -73.6747
+        ],
+        "H8T": [
+          45.4419,
+          -73.7057
+        ],
+        "H8Y": [
+          45.5084,
+          -73.8075
+        ],
+        "H8Z": [
+          45.5069,
+          -73.8407
+        ],
+        "H9A": [
+          45.4948,
+          -73.8317
+        ],
+        "H9B": [
+          45.4897,
+          -73.7958
+        ],
+        "H9C": [
+          45.5055,
+          -73.8789
+        ],
+        "H9E": [
+          45.4865,
+          -73.9092
+        ],
+        "H9G": [
+          45.4756,
+          -73.8367
+        ],
+        "H9H": [
+          45.4683,
+          -73.8565
+        ],
+        "H9J": [
+          45.4501,
+          -73.8659
+        ],
+        "H9K": [
+          45.4577,
+          -73.9162
+        ],
+        "H9P": [
+          45.4639,
+          -73.7543
+        ],
+        "H9R": [
+          45.4487,
+          -73.8167
+        ],
+        "H9S": [
+          45.4414,
+          -73.7749
+        ],
+        "H9W": [
+          45.4334,
+          -73.8659
+        ],
+        "H9X": [
+          45.4062,
+          -73.9456
+        ]
+      },
+      "branches": [
+        [
+          "Adonis",
+          "2001 Rue Sauvé Ouest, Montréal, QC",
+          45.53398,
+          -73.66607
+        ],
+        [
+          "Adonis",
+          "2173 Rue Sainte-Catherine Ouest, Montréal, QC",
+          45.49067,
+          -73.58295
+        ],
+        [
+          "Adonis",
+          "225 Rue Peel, Montréal, QC",
+          45.4938,
+          -73.55876
+        ],
+        [
+          "Adonis",
+          "3100 Boulevard Thimens, St-Laurent, QC",
+          45.49973,
+          -73.70952
+        ],
+        [
+          "Adonis",
+          "3291 Boulevard Sources, Dollard-des-Ormeaux, QC",
+          45.48301,
+          -73.7957
+        ],
+        [
+          "Adonis",
+          "7250 Boulevard Roseraies, Anjou, QC",
+          45.59947,
+          -73.55847
+        ],
+        [
+          "Avril",
+          "1100 Rue Ottawa, Montréal, QC",
+          45.49371,
+          -73.55964
+        ],
+        [
+          "Avril",
+          "1300 Rue Sherbrooke Ouest, Montréal, QC",
+          45.49954,
+          -73.57881
+        ],
+        [
+          "Avril",
+          "375 Avenue Viger Ouest, Montréal, QC",
+          45.50345,
+          -73.56203
+        ],
+        [
+          "Bonanza",
+          "6852 Rue Jean-Talon Est, St-Léonard, QC",
+          45.59589,
+          -73.57169
+        ],
+        [
+          "Costco",
+          "1015 Rue Marché-Central, Montréal, QC",
+          45.53511,
+          -73.65882
+        ],
+        [
+          "Costco",
+          "300 Rue Bridge, Montréal, QC",
+          45.48676,
+          -73.55129
+        ],
+        [
+          "Costco",
+          "9401 Boulevard Sciences, Anjou, QC",
+          45.62184,
+          -73.55562
+        ],
+        [
+          "Euro Marché",
+          "1125 Rue Hyman, Dollard-des-Ormeaux, QC",
+          45.49808,
+          -73.7846
+        ],
+        [
+          "Euro Marché",
+          "224 Rue Fleury Ouest, Montréal, QC",
+          45.54524,
+          -73.66685
+        ],
+        [
+          "IGA",
+          "10760 Avenue Millen, Montréal, QC",
+          45.55693,
+          -73.66863
+        ],
+        [
+          "IGA",
+          "11130 Rue Meighen, Pierrefonds, QC",
+          45.5122,
+          -73.81588
+        ],
+        [
+          "IGA",
+          "1155 Rue Jarry Est, Montréal, QC",
+          45.54846,
+          -73.62421
+        ],
+        [
+          "IGA",
+          "11800 Boulevard De Salaberry, Dollard-des-Ormeaux, QC",
+          45.48438,
+          -73.80536
+        ],
+        [
+          "IGA",
+          "12 Place Triade, Pointe-Claire, QC",
+          45.46323,
+          -73.82197
+        ],
+        [
+          "IGA",
+          "12285 Boulevard Rodolphe-Forget, Montréal, QC",
+          45.64783,
+          -73.57725
+        ],
+        [
+          "IGA",
+          "13155 Rue Sherbrooke Est, Montréal, QC",
+          45.65813,
+          -73.50902
+        ],
+        [
+          "IGA",
+          "1401 Boulevard Crémazie Est, Montréal, QC",
+          45.55225,
+          -73.62656
+        ],
+        [
+          "IGA",
+          "1500 Avenue Atwater, Montréal, QC",
+          45.48961,
+          -73.58509
+        ],
+        [
+          "IGA",
+          "175 Boulevard René-Lévesque Ouest, Montréal, QC",
+          45.50638,
+          -73.56388
+        ],
+        [
+          "IGA",
+          "2305 Chemin Rockland, Mont-Royal, QC",
+          45.52633,
+          -73.64762
+        ],
+        [
+          "IGA",
+          "2600 Rue Mullins, Montréal, QC",
+          45.47704,
+          -73.56735
+        ],
+        [
+          "IGA",
+          "2600 Rue Ontario Est, Montréal, QC",
+          45.53375,
+          -73.55205
+        ],
+        [
+          "IGA",
+          "30 Place Commerce, Verdun, QC",
+          45.46846,
+          -73.5401
+        ],
+        [
+          "IGA",
+          "315 Boulevard Robert-Bourassa, Montréal, QC",
+          45.49732,
+          -73.55859
+        ],
+        [
+          "IGA",
+          "3553 Rue De Contrecoeur, Montréal, QC",
+          45.61193,
+          -73.52648
+        ],
+        [
+          "IGA",
+          "3701 Boulevard Saint-Charles, Kirkland, QC",
+          45.45916,
+          -73.86506
+        ],
+        [
+          "IGA",
+          "3964 Rue Notre-Dame Ouest, Montréal, QC",
+          45.47809,
+          -73.58375
+        ],
+        [
+          "IGA",
+          "4500 Rue Wellington, Verdun, QC",
+          45.45915,
+          -73.56734
+        ],
+        [
+          "IGA",
+          "4885 Avenue Van Horne, Montréal, QC",
+          45.49287,
+          -73.63896
+        ],
+        [
+          "IGA",
+          "490 Avenue 28e, Lachine, QC",
+          45.43757,
+          -73.68876
+        ],
+        [
+          "IGA",
+          "5000 Rue Beaubien Est, Montréal, QC",
+          45.57185,
+          -73.57164
+        ],
+        [
+          "IGA",
+          "5000 Rue Jean-Talon Est, St-Léonard, QC",
+          45.57546,
+          -73.58419
+        ],
+        [
+          "IGA",
+          "5144 Rue Bannantyne, Verdun, QC",
+          45.45508,
+          -73.5764
+        ],
+        [
+          "IGA",
+          "5290 Rue Molson, Montréal, QC",
+          45.54388,
+          -73.57652
+        ],
+        [
+          "IGA",
+          "5501 Chemin Côte-Saint-Luc, Montréal, QC",
+          45.47892,
+          -73.62635
+        ],
+        [
+          "IGA",
+          "5800 Boulevard Cavendish, Côte Saint-Luc, QC",
+          45.47703,
+          -73.66403
+        ],
+        [
+          "IGA",
+          "640 Boulevard Jacques-Bizard, L'Ile Bizard, QC",
+          45.49509,
+          -73.8767
+        ],
+        [
+          "IGA",
+          "7150 Boulevard Langelier, St-Léonard, QC",
+          45.59046,
+          -73.56842
+        ],
+        [
+          "IGA",
+          "7151 Chemin Côte-Saint-Luc, Côte Saint-Luc, QC",
+          45.46549,
+          -73.65382
+        ],
+        [
+          "IGA",
+          "8130 Boulevard Champlain, LaSalle, QC",
+          45.42668,
+          -73.61251
+        ],
+        [
+          "IGA",
+          "865 Rue Sainte-Catherine Est, Montréal, QC",
+          45.51632,
+          -73.55814
+        ],
+        [
+          "IGA",
+          "9450 Boulevard Lacordaire, St-Léonard, QC",
+          45.60021,
+          -73.61299
+        ],
+        [
+          "Kim Phat",
+          "1935 Boulevard Keller, St-Laurent, QC",
+          45.52391,
+          -73.71328
+        ],
+        [
+          "Kim Phat",
+          "3588 Rue Goyer, Montréal, QC",
+          45.50339,
+          -73.63645
+        ],
+        [
+          "Kim Phat",
+          "3733 Rue Jarry Est, Montréal, QC",
+          45.56842,
+          -73.60541
+        ],
+        [
+          "La Vie en Vert",
+          "7700 Rue Fabre, Montréal, QC",
+          45.55013,
+          -73.61582
+        ],
+        [
+          "L’Intermarché",
+          "1000 Avenue Mont-Royal Est, Montréal, QC",
+          45.52743,
+          -73.57975
+        ],
+        [
+          "L’Intermarché",
+          "265 Boulevard Côte-Vertu, St-Laurent, QC",
+          45.52754,
+          -73.66976
+        ],
+        [
+          "L’Intermarché",
+          "4957 Boulevard Saint-Jean, Pierrefonds, QC",
+          45.49181,
+          -73.85176
+        ],
+        [
+          "L’Intermarché",
+          "5001 Rue Jarry Est, St-Léonard, QC",
+          45.58008,
+          -73.59505
+        ],
+        [
+          "L’Intermarché",
+          "5915 Rue Bélanger, St-Léonard, QC",
+          45.58357,
+          -73.5719
+        ],
+        [
+          "L’Intermarché",
+          "8530 Boulevard Viau, St-Léonard, QC",
+          45.58232,
+          -73.60312
+        ],
+        [
+          "L’Intermarché",
+          "8700 Boulevard Langelier, St-Léonard, QC",
+          45.5995,
+          -73.59316
+        ],
+        [
+          "L’Intermarché",
+          "89 Avenue Mont-Royal Est, Montréal, QC",
+          45.52104,
+          -73.58553
+        ],
+        [
+          "L’Intermarché",
+          "9025 Boulevard Maurice-Duplessis, Montréal, QC",
+          45.64408,
+          -73.57302
+        ],
+        [
+          "M&M",
+          "2750 Rue Victoria, Lachine, QC",
+          45.43606,
+          -73.6881
+        ],
+        [
+          "M&M",
+          "3478 Boulevard Sources, Dollard-des-Ormeaux, QC",
+          45.48564,
+          -73.79852
+        ],
+        [
+          "M&M",
+          "3547 Boulevard Saint-Charles, Kirkland, QC",
+          45.45662,
+          -73.86274
+        ],
+        [
+          "Marché C&T",
+          "12200 Boulevard Laurentien, Montréal, QC",
+          45.52822,
+          -73.72079
+        ],
+        [
+          "Marché C&T",
+          "13057 Boulevard Gouin Ouest, Pierrefonds, QC",
+          45.50288,
+          -73.84058
+        ],
+        [
+          "Marché Fu Tai",
+          "6700 Chemin Côte-des-Neiges, Montréal, QC",
+          45.50279,
+          -73.6365
+        ],
+        [
+          "Marché Nuvo",
+          "1263 Rue Jean-Talon Est, Montréal, QC",
+          45.54415,
+          -73.61051
+        ],
+        [
+          "Marché Nuvo",
+          "5055 Rue Jean-Talon Ouest, Montréal, QC",
+          45.49627,
+          -73.65076
+        ],
+        [
+          "Marché Richelieu",
+          "2914 Rue Lacordaire, Montréal, QC",
+          45.57304,
+          -73.54306
+        ],
+        [
+          "Marché Richelieu",
+          "3824 Boulevard Décarie, Montréal, QC",
+          45.47688,
+          -73.61453
+        ],
+        [
+          "Marché Richelieu",
+          "5051 Rue Perras, Montréal-Nord, QC",
+          45.60603,
+          -73.63458
+        ],
+        [
+          "Marché Richelieu",
+          "7890 Rue Saint-Denis, Montréal, QC",
+          45.54163,
+          -73.62579
+        ],
+        [
+          "Marché Salaberry",
+          "11847 Boulevard Laurentien, Montréal, QC",
+          45.52442,
+          -73.71104
+        ],
+        [
+          "Marché Sheng Tai",
+          "4850 Boulevard Sources, Dollard-des-Ormeaux, QC",
+          45.50264,
+          -73.81603
+        ],
+        [
+          "Marché Tradition",
+          "2340 Boulevard Rosemont, Montréal, QC",
+          45.54506,
+          -73.5875
+        ],
+        [
+          "Marché Tradition",
+          "2535 Rue Jean-Talon Est, Montréal, QC",
+          45.5542,
+          -73.60152
+        ],
+        [
+          "Marché Tradition",
+          "3795 Rue Saint-André, Montréal, QC",
+          45.52157,
+          -73.56996
+        ],
+        [
+          "Marchés TAU",
+          "4238 Rue Saint-Denis, Montréal, QC",
+          45.52204,
+          -73.57869
+        ],
+        [
+          "Marchés TAU",
+          "7373 Boulevard Langelier, St-Léonard, QC",
+          45.59149,
+          -73.57244
+        ],
+        [
+          "Maxi",
+          "10200 Boulevard Pie-IX, Montréal-Nord, QC",
+          45.58476,
+          -73.63097
+        ],
+        [
+          "Maxi",
+          "10455 Boulevard Saint-Laurent, Montréal, QC",
+          45.54921,
+          -73.66718
+        ],
+        [
+          "Maxi",
+          "1180 Avenue Bernard, Outremont, QC",
+          45.52061,
+          -73.60827
+        ],
+        [
+          "Maxi",
+          "12780 Rue Sherbrooke Est, Montréal, QC",
+          45.65356,
+          -73.51041
+        ],
+        [
+          "Maxi",
+          "1470 Boulevard René-Lévesque Ouest, Montréal, QC",
+          45.49442,
+          -73.57433
+        ],
+        [
+          "Maxi",
+          "14875 Boulevard Pierrefonds, Pierrefonds, QC",
+          45.48359,
+          -73.86017
+        ],
+        [
+          "Maxi",
+          "1757 Boulevard Marcel-Laurin, St-Laurent, QC",
+          45.51674,
+          -73.69854
+        ],
+        [
+          "Maxi",
+          "1835 Rue Sainte-Catherine Est, Montréal, QC",
+          45.52299,
+          -73.552
+        ],
+        [
+          "Maxi",
+          "2101 Avenue Dollard, LaSalle, QC",
+          45.43122,
+          -73.63545
+        ],
+        [
+          "Maxi",
+          "2323 Boulevard Henri-Bourassa Est, Montréal, QC",
+          45.57618,
+          -73.65506
+        ],
+        [
+          "Maxi",
+          "2535 Rue Masson, Montréal, QC",
+          45.54408,
+          -73.57734
+        ],
+        [
+          "Maxi",
+          "2925 Rue Sherbrooke Est, Montréal, QC",
+          45.54052,
+          -73.55891
+        ],
+        [
+          "Maxi",
+          "3000 Rue Wellington, Verdun, QC",
+          45.47204,
+          -73.56316
+        ],
+        [
+          "Maxi",
+          "310 Avenue Dorval, Dorval, QC",
+          45.44388,
+          -73.74084
+        ],
+        [
+          "Maxi",
+          "3150 Rue Remembrance, Lachine, QC",
+          45.43754,
+          -73.69145
+        ],
+        [
+          "Maxi",
+          "3185 Rue Beaubien Est, Montréal, QC",
+          45.55427,
+          -73.58696
+        ],
+        [
+          "Maxi",
+          "375 Rue Jean-Talon Ouest, Montréal, QC",
+          45.53064,
+          -73.62194
+        ],
+        [
+          "Maxi",
+          "4325 Rue Jean-Talon Est, St-Léonard, QC",
+          45.56909,
+          -73.58912
+        ],
+        [
+          "Maxi",
+          "4465 Rue Saint-Urbain, Montréal, QC",
+          45.51869,
+          -73.58695
+        ],
+        [
+          "Maxi",
+          "4500 Rue Hochelaga, Montréal, QC",
+          45.55674,
+          -73.5454
+        ],
+        [
+          "Maxi",
+          "4849 Boulevard Saint-Jean, Pierrefonds, QC",
+          45.49072,
+          -73.85104
+        ],
+        [
+          "Maxi",
+          "50 Avenue Mont-Royal Ouest, Montréal, QC",
+          45.51951,
+          -73.58691
+        ],
+        [
+          "Maxi",
+          "5647 Avenue Parc, Montréal, QC",
+          45.52281,
+          -73.60358
+        ],
+        [
+          "Maxi",
+          "6000 Rue Laurendeau, Montréal, QC",
+          45.45858,
+          -73.58832
+        ],
+        [
+          "Maxi",
+          "6304 Rue Saint-Hubert, Montréal, QC",
+          45.53536,
+          -73.6014
+        ],
+        [
+          "Maxi",
+          "6600 Rue Saint-Jacques, Montréal, QC",
+          45.46017,
+          -73.62633
+        ],
+        [
+          "Maxi",
+          "6750 Rue Jean-Talon Est, St-Léonard, QC",
+          45.59496,
+          -73.5725
+        ],
+        [
+          "Maxi",
+          "6767 Boulevard Newman, LaSalle, QC",
+          45.45098,
+          -73.60658
+        ],
+        [
+          "Maxi",
+          "6825 Chemin Côte-des-Neiges, Montréal, QC",
+          45.50344,
+          -73.63781
+        ],
+        [
+          "Maxi",
+          "740 Boulevard Côte-Vertu, St-Laurent, QC",
+          45.52073,
+          -73.67416
+        ],
+        [
+          "Maxi",
+          "7455 Rue Sherbrooke Est, Montréal, QC",
+          45.59042,
+          -73.53873
+        ],
+        [
+          "Maxi",
+          "7600 Rue Sherbrooke Est, Montréal, QC",
+          45.59182,
+          -73.53767
+        ],
+        [
+          "Maxi",
+          "7605 Boulevard Maurice-Duplessis, Montréal, QC",
+          45.6271,
+          -73.59581
+        ],
+        [
+          "Maxi",
+          "800 Rue Ottawa, Montréal, QC",
+          45.49738,
+          -73.55685
+        ],
+        [
+          "Maxi",
+          "8305 Avenue Papineau, Montréal, QC",
+          45.55512,
+          -73.6229
+        ],
+        [
+          "Maxi",
+          "8570 Boulevard Saint-Laurent, Montréal, QC",
+          45.54122,
+          -73.63945
+        ],
+        [
+          "Metro",
+          "1230 Rue Notre-Dame Ouest, Montréal, QC",
+          45.49361,
+          -73.56426
+        ],
+        [
+          "Metro",
+          "1280 Avenue Beaumont, Mont-Royal, QC",
+          45.52158,
+          -73.62496
+        ],
+        [
+          "Metro",
+          "1293 Avenue Laurier Est, Montréal, QC",
+          45.5329,
+          -73.58429
+        ],
+        [
+          "Metro",
+          "1400 Boulevard Saint-Jean-Baptiste, Montréal, QC",
+          45.64219,
+          -73.50413
+        ],
+        [
+          "Metro",
+          "1490 Avenue Mont-Royal Est, Montréal, QC",
+          45.53134,
+          -73.57606
+        ],
+        [
+          "Metro",
+          "1550 Rue Bélanger, Montréal, QC",
+          45.54562,
+          -73.60423
+        ],
+        [
+          "Metro",
+          "1745 Rue Fleury Est, Montréal, QC",
+          45.56668,
+          -73.6542
+        ],
+        [
+          "Metro",
+          "1880 Avenue Dollard, LaSalle, QC",
+          45.43007,
+          -73.63392
+        ],
+        [
+          "Metro",
+          "1955 Rue Sainte-Catherine Est, Montréal, QC",
+          45.52377,
+          -73.5513
+        ],
+        [
+          "Metro",
+          "2008 Rue Gauthier, Montréal, QC",
+          45.53137,
+          -73.56567
+        ],
+        [
+          "Metro",
+          "2275 Avenue Mont-Royal Est, Montréal, QC",
+          45.53704,
+          -73.57066
+        ],
+        [
+          "Metro",
+          "2425 Rue Remembrance, Lachine, QC",
+          45.43788,
+          -73.68591
+        ],
+        [
+          "Metro",
+          "2875 Avenue Van Horne, Montréal, QC",
+          45.50799,
+          -73.62545
+        ],
+        [
+          "Metro",
+          "3000 Boulevard De La Rousselière, Montréal, QC",
+          45.66955,
+          -73.50643
+        ],
+        [
+          "Metro",
+          "325 Boulevard Saint-Jean, Pointe-Claire, QC",
+          45.44531,
+          -73.81624
+        ],
+        [
+          "Metro",
+          "349 Rue Église, Verdun, QC",
+          45.46283,
+          -73.56821
+        ],
+        [
+          "Metro",
+          "3575 Avenue Parc, Montréal, QC",
+          45.51034,
+          -73.57549
+        ],
+        [
+          "Metro",
+          "3600 Boulevard Saint-Joseph Est, Montréal, QC",
+          45.55217,
+          -73.56613
+        ],
+        [
+          "Metro",
+          "3801 Boulevard Saint-Charles, Kirkland, QC",
+          45.46091,
+          -73.86665
+        ],
+        [
+          "Metro",
+          "4290 Rue Jean-Talon Est, St-Léonard, QC",
+          45.56875,
+          -73.58939
+        ],
+        [
+          "Metro",
+          "4405 Rue Sainte-Catherine Est, Montréal, QC",
+          45.55172,
+          -73.53349
+        ],
+        [
+          "Metro",
+          "50 Boulevard Saint-Charles, Beaconsfield, QC",
+          45.43256,
+          -73.8466
+        ],
+        [
+          "Metro",
+          "5150 Chemin Côte-des-Neiges, Montréal, QC",
+          45.49534,
+          -73.6201
+        ],
+        [
+          "Metro",
+          "5201 Chemin Queen-Mary, Montréal, QC",
+          45.48482,
+          -73.62824
+        ],
+        [
+          "Metro",
+          "6333 Rue Beaubien Est, Montréal, QC",
+          45.58498,
+          -73.56252
+        ],
+        [
+          "Metro",
+          "6500 Boulevard Joseph-Renaud, Anjou, QC",
+          45.60513,
+          -73.55126
+        ],
+        [
+          "Metro",
+          "6550 Rue Sherbrooke Est, Montréal, QC",
+          45.58137,
+          -73.54388
+        ],
+        [
+          "Metro",
+          "7172 Rue Bombardier, Anjou, QC",
+          45.60834,
+          -73.58371
+        ],
+        [
+          "Metro",
+          "760 Rue Jean-Talon Est, Montréal, QC",
+          45.53995,
+          -73.61343
+        ],
+        [
+          "Metro",
+          "8355 Rue Notre-Dame Est, Montréal, QC",
+          45.59453,
+          -73.51128
+        ],
+        [
+          "Metro",
+          "8935 Avenue André-Grasset, Montréal, QC",
+          45.55771,
+          -73.63575
+        ],
+        [
+          "Provigo",
+          "1275 Avenue Canadiens-de-Montréal, Montréal, QC",
+          45.49625,
+          -73.57046
+        ],
+        [
+          "Provigo",
+          "2386 Chemin Lucerne, Mont-Royal, QC",
+          45.5075,
+          -73.66182
+        ],
+        [
+          "Provigo",
+          "3421 Avenue Parc, Montréal, QC",
+          45.50869,
+          -73.57196
+        ],
+        [
+          "Provigo",
+          "42 Place Commerce, Verdun, QC",
+          45.46715,
+          -73.54415
+        ],
+        [
+          "Provigo",
+          "5595 Avenue Monkland, Montréal, QC",
+          45.47573,
+          -73.62269
+        ],
+        [
+          "Rachelle Béry",
+          "1289 Boulevard Laird, Mont-Royal, QC",
+          45.51755,
+          -73.64397
+        ],
+        [
+          "Rachelle Béry",
+          "2346 Rue Beaubien Est, Montréal, QC",
+          45.54754,
+          -73.59281
+        ],
+        [
+          "Rachelle Béry",
+          "4201 Rue Saint-Denis, Montréal, QC",
+          45.52184,
+          -73.57826
+        ],
+        [
+          "Rachelle Béry",
+          "4810 Boulevard Saint-Laurent, Montréal, QC",
+          45.52162,
+          -73.58968
+        ],
+        [
+          "Rachelle Béry",
+          "7055 Boulevard Saint-Laurent, Montréal, QC",
+          45.53381,
+          -73.6164
+        ],
+        [
+          "Rachelle Béry",
+          "905 Rue Fleury Est, Montréal, QC",
+          45.55711,
+          -73.65975
+        ],
+        [
+          "Super C",
+          "11851 Boulevard Pierrefonds, Pierrefonds, QC",
+          45.50562,
+          -73.82249
+        ],
+        [
+          "Super C",
+          "12695 Rue Sherbrooke Est, Montréal, QC",
+          45.65468,
+          -73.51021
+        ],
+        [
+          "Super C",
+          "1295 Avenue De Lorimier, Montréal, QC",
+          45.52476,
+          -73.55027
+        ],
+        [
+          "Super C",
+          "147 Avenue Atwater, Montréal, QC",
+          45.48011,
+          -73.57664
+        ],
+        [
+          "Super C",
+          "1515 Boulevard Marcel-Laurin, St-Laurent, QC",
+          45.51473,
+          -73.69531
+        ],
+        [
+          "Super C",
+          "2035 Rue Atateken, Montréal, QC",
+          45.52054,
+          -73.56376
+        ],
+        [
+          "Super C",
+          "2050 Boulevard Pie-IX, Montréal, QC",
+          45.55069,
+          -73.54268
+        ],
+        [
+          "Super C",
+          "3700 Boulevard Saint-Charles, Kirkland, QC",
+          45.45927,
+          -73.8654
+        ],
+        [
+          "Super C",
+          "4399 Rue Notre-Dame Ouest, Montréal, QC",
+          45.47487,
+          -73.58687
+        ],
+        [
+          "Super C",
+          "5300 Rue Saint-Hubert, Montréal, QC",
+          45.53003,
+          -73.59028
+        ],
+        [
+          "Super C",
+          "6775 Rue Jean-Talon Est, St-Léonard, QC",
+          45.59496,
+          -73.5725
+        ],
+        [
+          "Super C",
+          "6900 Rue Saint-Jacques, Montréal, QC",
+          45.45791,
+          -73.6282
+        ],
+        [
+          "Super C",
+          "7401 Boulevard Newman, LaSalle, QC",
+          45.44063,
+          -73.62046
+        ],
+        [
+          "Super C",
+          "7800 Boulevard Champlain, LaSalle, QC",
+          45.42886,
+          -73.60908
+        ],
+        [
+          "Super C",
+          "8115 Boulevard Maurice-Duplessis, Montréal, QC",
+          45.63383,
+          -73.5865
+        ],
+        [
+          "Super C",
+          "8200 Boulevard Pie-IX, Montréal, QC",
+          45.57235,
+          -73.60464
+        ],
+        [
+          "Supermarché PA",
+          "1420 Rue Fort, Montréal, QC",
+          45.49208,
+          -73.58187
+        ],
+        [
+          "Supermarché PA",
+          "5029 Avenue Parc, Montréal, QC",
+          45.51927,
+          -73.59501
+        ],
+        [
+          "Supermarché PA",
+          "5157 Avenue Courtrai, Montréal, QC",
+          45.49451,
+          -73.64817
+        ],
+        [
+          "Supermarché PA",
+          "5242 Avenue Parc, Montréal, QC",
+          45.52063,
+          -73.59845
+        ],
+        [
+          "T&T",
+          "300 Avenue Sainte-Croix, St-Laurent, QC",
+          45.50877,
+          -73.66578
+        ],
+        [
+          "Tigre Géant",
+          "2115 Boulevard Marcel-Laurin, St-Laurent, QC",
+          45.51946,
+          -73.70295
+        ],
+        [
+          "Tigre Géant",
+          "6475 Boulevard Léger, Montréal-Nord, QC",
+          45.62354,
+          -73.62184
+        ],
+        [
+          "Tigre Géant",
+          "6877 Boulevard Newman, LaSalle, QC",
+          45.44854,
+          -73.60882
+        ],
+        [
+          "Tigre Géant",
+          "7560 Rue Béclard, Anjou, QC",
+          45.61002,
+          -73.58397
+        ],
+        [
+          "Val-Mont",
+          "1495 Avenue Mont-Royal Est, Montréal, QC",
+          45.53145,
+          -73.57596
+        ],
+        [
+          "Val-Mont",
+          "2018 Avenue Mont-Royal Est, Montréal, QC",
+          45.53481,
+          -73.57279
+        ],
+        [
+          "Val-Mont",
+          "205 Avenue Mont-Royal Est, Montréal, QC",
+          45.52232,
+          -73.58435
+        ],
+        [
+          "Val-Mont",
+          "2625 Boulevard Rosemont, Montréal, QC",
+          45.54821,
+          -73.58475
+        ],
+        [
+          "Walmart",
+          "195 Boulevard Hymus, Pointe-Claire, QC",
+          45.46037,
+          -73.8196
+        ],
+        [
+          "Walmart",
+          "3121 Avenue Granby, Montréal, QC",
+          45.58022,
+          -73.54094
+        ],
+        [
+          "Walmart",
+          "3820 Boulevard Côte-Vertu, St-Laurent, QC",
+          45.4925,
+          -73.70993
+        ],
+        [
+          "Walmart",
+          "400 Avenue Dorval, Dorval, QC",
+          45.4442,
+          -73.74092
+        ],
+        [
+          "Walmart",
+          "5400 Rue Jean-Talon Ouest, Montréal, QC",
+          45.49314,
+          -73.65441
+        ],
+        [
+          "Walmart",
+          "6797 Boulevard Newman, LaSalle, QC",
+          45.45067,
+          -73.60685
+        ],
+        [
+          "Walmart",
+          "7445 Boulevard Langelier, St-Léonard, QC",
+          45.59159,
+          -73.57291
+        ],
+        [
+          "Walmart",
+          "7600 Boulevard Viau, St-Léonard, QC",
+          45.57493,
+          -73.59095
+        ],
+        [
+          "Walmart",
+          "951 Rue Marché-Central, Montréal, QC",
+          45.53265,
+          -73.65048
+        ]
+      ]
+    },
+    {
+      "id": "nyc",
+      "city": "New York",
+      "country": "United States",
+      "zone": "America/New_York",
+      "currency": "USD",
+      "stores": [
+        {
+          "name": "Fairway Market Broadway",
+          "address": "2131 Broadway, New York, NY 10023",
+          "from": "2026-12-11",
+          "to": "2026-12-17",
+          "source": "https://sbnyc.app/guides/chicken-breast-prices-manhattan",
+          "offers": [
+            {
+              "key": "chicken",
+              "product": "Wholesome Pantry boneless, skinless chicken breast",
+              "unit": "lb",
+              "qty": 1,
+              "sale": 4.11,
+              "regular": null,
+              "loose": true,
+              "note": "Observed Dec 11. Regular price unavailable. Enter yours to see savings."
+            },
+            {
+              "key": "pasta",
+              "product": "Barilla Al Bronzo organic fusilloni",
+              "unit": "lb",
+              "qty": 1,
+              "sale": 2.49,
+              "regular": null,
+              "limit": 4,
+              "note": "Limit 4. Observed Dec 11. Use fusilloni in place of penne.",
+              "source": "https://sbnyc.app/guides/pasta-prices-manhattan"
+            }
+          ],
+          "brand": "Fairway Market"
+        }
+      ],
+      "flyers": {
+        "Fairway Market": "https://www.fairwaymarket.com/circulars",
+        "ShopRite": "https://www.shoprite.com/circulars",
+        "Whole Foods Market": "https://www.wholefoodsmarket.com/sales-flyer",
+        "Flipp · local weekly ads": "https://flipp.com/en-us/"
+      },
+      "branches": [
+        [
+          "Fairway Market",
+          "2131 Broadway, New York, NY 10023",
+          40.78116,
+          -73.98182
+        ],
+        [
+          "Fairway Market",
+          "550 2nd Avenue, New York, NY 10016",
+          40.74269,
+          -73.97677
+        ],
+        [
+          "Fairway Market",
+          "240 E 86th St, New York, NY 10028",
+          40.77787,
+          -73.95244
+        ],
+        [
+          "Fairway Market",
+          "766 6th Avenue, New York, NY 10010",
+          40.7503,
+          -74.0014
+        ]
+      ]
+    },
+    {
+      "id": "lon",
+      "city": "London",
+      "country": "United Kingdom",
+      "zone": "Europe/London",
+      "currency": "GBP",
+      "stores": [
+        {
+          "name": "Tesco Kennington",
+          "address": "Kennington Lane, London SE11 5QU",
+          "from": "2026-12-09",
+          "to": "2026-12-31",
+          "source": "https://www.tesco.com/shop/en-GB/buylists/best-of-british/british-fish-meat-and-poultry/british-poultry?page=1",
+          "offers": [
+            {
+              "key": "chicken",
+              "product": "Chicken breast mini fillets",
+              "unit": "g",
+              "qty": 650,
+              "sale": 4.5,
+              "regular": 5.4,
+              "note": "Clubcard required. Tesco delivery promotion. Check in-store price before travelling."
+            },
+            {
+              "key": "salmon",
+              "product": "Mowi Scottish salmon fillets",
+              "qty": 230,
+              "unit": "g",
+              "sale": 4.85,
+              "regular": 6.75,
+              "from": "2026-11-26",
+              "to": "2026-12-31",
+              "source": "https://www.tesco.com/shop/en-GB/search?query=salmon+fillets",
+              "note": "Clubcard required. Delivery offer. Check your store."
+            }
+          ],
+          "brand": "Tesco"
+        }
+      ],
+      "flyers": {
+        "Tesco": "https://www.tesco.com/shop/en-GB/promotions",
+        "ASDA": "https://www.asda.com/groceries/special-offers/all-offers",
+        "Lidl": "https://www.lidl.co.uk/c/lidl-plus-offers/"
+      },
+      "branches": [
+        [
+          "Tesco",
+          "Kennington Lane, London SE11 5QU",
+          51.48654,
+          -0.11542
+        ],
+        [
+          "Tesco",
+          "107 Dunton Road, London SE1 5HG",
+          51.48889,
+          -0.07625
+        ],
+        [
+          "Tesco",
+          "1–4 Charing Cross Road, London",
+          51.50723,
+          -0.12719
+        ]
+      ]
+    },
+    {
+      "id": "par",
+      "city": "Paris",
+      "country": "France",
+      "zone": "Europe/Paris",
+      "currency": "EUR",
+      "stores": [
+        {
+          "name": "ALDI Saint-Maur",
+          "address": "142–150 rue Saint-Maur, 75011 Paris",
+          "from": "2026-12-08",
+          "to": "2026-12-14",
+          "source": "https://flipini.com/promotions/paves-de-saumon-5017044-aldi",
+          "offers": [
+            {
+              "key": "salmon",
+              "product": "Golden Seafood pavés de saumon",
+              "unit": "g",
+              "qty": 250,
+              "sale": 4.29,
+              "regular": 5.99
+            }
+          ],
+          "brand": "ALDI"
+        }
+      ],
+      "flyers": {
+        "ALDI": "https://www.aldi.fr/catalogues.html",
+        "Lidl": "https://www.lidl.fr/c/catalogues-en-ligne/s10017753"
+      },
+      "branches": [
+        [
+          "ALDI",
+          "142–150 rue Saint-Maur, 75011 Paris",
+          48.86899,
+          2.37478
+        ],
+        [
+          "ALDI",
+          "88 boulevard de Ménilmontant, 75020 Paris",
+          48.86478,
+          2.38584
+        ]
+      ]
+    },
+    {
+      "id": "syd",
+      "city": "Sydney",
+      "country": "Australia",
+      "zone": "Australia/Sydney",
+      "currency": "AUD",
+      "stores": [
+        {
+          "name": "Coles World Square",
+          "address": "650 George St, Sydney NSW 2000",
+          "from": "2026-12-09",
+          "to": "2026-12-15",
+          "source": "https://www.grocerywise.com.au/coles/specials/pasta-rice-legumes-grains",
+          "offers": [
+            {
+              "key": "pasta",
+              "product": "Rummo Penne Rigate No. 66",
+              "unit": "g",
+              "qty": 500,
+              "sale": 3.0,
+              "regular": 4.5
+            },
+            {
+              "key": "rice",
+              "product": "Nice Rice medium grain white rice",
+              "unit": "g",
+              "qty": 1000,
+              "sale": 3.5,
+              "regular": 4.0
+            }
+          ],
+          "brand": "Coles"
+        }
+      ],
+      "flyers": {
+        "Coles": "https://www.coles.com.au/catalogues",
+        "ALDI": "https://catalogues.aldi.com.au/",
+        "Woolworths": "https://www.grocerywise.com.au/woolworths/specials/pantry"
+      },
+      "branches": [
+        [
+          "Coles",
+          "650 George St, Sydney NSW 2000",
+          -33.8775,
+          151.20667
+        ],
+        [
+          "Coles",
+          "Wynyard Railway Concourse, Carrington St, Sydney NSW 2000",
+          -33.86573,
+          151.20615
+        ]
+      ]
+    }
   ]
 }

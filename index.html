@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyer to Fork | Arnaud Joakim</title>
-<meta name="description" content="Find a recipe that uses this week’s grocery deals. Compare estimated cost per serving, calories, savings and what you’ll actually spend at checkout.">
+<meta name="description" content="Find nearby stores, compare weekly flyer deals and cook for less. Compare estimated cost per serving, calories, savings and what you’ll actually spend at checkout.">
 <link rel="canonical" href="https://arnaudjoakim.com/flyer-to-fork/">
 <meta property="og:title" content="Flyer to Fork | Arnaud Joakim">
 <meta property="og:description" content="Plan dinner from your local grocery deals. Compare meal costs and how much you could save.">
@@ -16,10 +16,10 @@
 <link rel="icon" sizes="512x512" href="../brand/icons/app-512.png">
 <link rel="stylesheet" href="../brand/brand.css">
 <link rel="stylesheet" href="../brand/site.css">
-<link rel="stylesheet" href="style.css?v=7b71c04a">
+<link rel="stylesheet" href="style.css?v=5a7f76bd">
 <link rel="preload" as="image" href="meals.webp">
 <script src="recipes.js?v=a3779095" defer></script>
-<script src="app.js?v=79fc0307" defer></script>
+<script src="app.js?v=93819bac" defer></script>
 <!-- Pilot Light analytics via Tag Manager -->
 <script>
 (() => {
@@ -123,7 +123,8 @@
 </div>
 </section>
 <noscript>Enable JavaScript to compare local prices and scale your shopping list.</noscript>
-<div class="update"><button id="reload" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>Refresh flyers</button><span id="checked" role="status" aria-live="polite"></span></div>
+<div class="update"><div id="tools" aria-label="Store tools"></div><button id="reload" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>Refresh flyers</button><span id="checked" role="status" aria-live="polite"></span></div>
+<div id="scope"></div>
 <p id="notice" role="status"></p>
 <section id="featured" aria-label="Recipe pick"></section>
 <section id="meals">

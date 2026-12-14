@@ -45,3 +45,33 @@ for(const m of markets){
  }
 }
 console.log('Passed package rounding, portion costs, missing comparisons, dates and limits.',count,'active offers in the file.');
+const {distanceKm,branchesNear,prefixFor,bestLine,matchedSavings,readDeal}=require('./app.js');
+const mtl=markets.find(m=>m.id==='mtl');
+assert.equal(distanceKm([45,-73],[45,-73]),0);
+assert(Math.abs(distanceKm([0,0],[0,1])-111.195)<.01);
+const a=prefixFor(mtl,'h2j 1y9');
+assert.equal(a.label,'H2J');
+assert.deepEqual(a.point,prefixFor(mtl,'H2J').point);
+assert(!prefixFor(mtl,'Z9Z')&&!prefixFor(mtl,'H2Jabc'));
+const ordered=branchesNear(mtl,a.point);
+assert(ordered.length>150&&ordered[0].km<1);
+assert(ordered.every((b,j)=>!j||b.km>=ordered[j-1].km));
+for(const m of markets){
+ const seen=new Set();
+ for(const [name,address,lat,lon] of m.branches){
+  assert(m.flyers[name]&&address&&Math.abs(lat)<=90&&Math.abs(lon)<=180);
+  assert(!seen.has(address));seen.add(address);
+ }
+ for(const url of Object.values(m.flyers))assert.equal(new URL(url).protocol,'https:');
+ for(const s of m.stores)assert(m.flyers[s.brand||s.name]);
+}
+const offersForTest=[{...coffee,key:'pasta',sale:2,qty:500},{...coffee,key:'pasta',sale:3,qty:1000}];
+assert.equal(bestLine('pasta',400,offersForTest,mtl,ingredients).d.qty,1000);
+assert.equal(bestLine('pasta',400,offersForTest,mtl,ingredients,true).d.qty,500);
+assert.equal(bestLine('pasta',800,offersForTest,mtl,ingredients,true).d.qty,1000);
+assert.equal(matchedSavings([cost(500),cost(500,{...coffee,regular:null})]),2);
+assert.deepEqual(readDeal('Pâtes 500 g 1,99 $'),{key:'pasta',qty:500,unit:'g',sale:1.99,loose:false});
+assert.equal(readDeal('Broccoli $1.44/lb').loose,true);
+assert.equal(readDeal('Chicken breast $4.86/lb').sale,4.86);
+for(const row of ['Pasta 2 x 500g $5','Salmon $5','Pasta sauce 500g $5','Pasta 200-500g $3','Broccoli $1/lb $2/lb','Pasta 500 ml $3','Pasta $2 500g clubcard'])assert(!readDeal(row));
+console.log('Passed branch coverage, offer links, distance, postal prefixes, checkout choices and pasted flyer tests.');
