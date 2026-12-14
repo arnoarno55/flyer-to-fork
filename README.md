@@ -2,7 +2,7 @@
 
 [Open the app](https://arnaudjoakim.com/flyer-to-fork/)
 
-A browser-based recipe planner for weekly grocery deals. Compare estimated ingredient costs with the cash needed for full packages. Add recipes to one shopping list, combine quantities, exclude pantry stock and check local stores. No sign-in, GPS or uploads. Manual prices, servings and lists use browser storage. The food photography is AI-generated.
+A browser-based recipe planner for weekly grocery deals. Compare estimated ingredient costs with the cash needed for full packages. Add recipes to one shopping list, combine quantities, exclude pantry stock and check local stores. No sign-in or uploads required. Device location is optional. Manual prices, servings and lists use browser storage. The food photography is AI-generated.
 
 ## Coverage and calculations
 
@@ -24,7 +24,7 @@ The button reloads current published prices and requests a read-only check for t
 
 ## Stores and weekly flyers
 
-The store finder and the pricing engine have different coverage. Each market in offers.json has independent flyer links, a small branch directory and dated items. Montréal covers a regional set of chains. Other cities have selected locations only. A directory entry has no effect on prices. Links lead to the latest page from the provider, which can roll over, require a postal code or lag behind the retailer. The comparison view normalizes prices to 100 g or 100 ml. Prices without enough information for a reliable package comparison should stay out of the feed.
+The store finder and the pricing engine have different coverage. Each market in offers.json has independent flyer links, a branch directory and dated items. Montréal covers a regional set of chains. Other cities have selected locations only. A directory entry has no effect on prices. Links lead to the latest page from the provider, which can roll over, require a postal code or lag behind the retailer. The comparison view normalizes prices to 100 g or 100 ml. Prices without enough information for a reliable package comparison should stay out of the feed.
 
 - Montréal branch locations are adapted from [Ville de Montréal, Établissements alimentaires](https://donnees.montreal.ca/dataset/etablissements-alimentaires), December 7, 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain open retail establishments with coordinates, normalize chain names, remove concessions and duplicates, and verify addresses. Exclude missing or suspect coordinates.
 - Selected Montréal postal prefixes and centre points are adapted from the Canadian [GeoNames postal file](https://www.geonames.org/export/zip/) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). A prefix locates an approximate area, never a household. Device location requires an explicit tap. The point and the prefix are held only in memory and can be cleared. Directions send the store destination to Maps when the link is opened.

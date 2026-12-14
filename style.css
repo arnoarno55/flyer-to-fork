@@ -106,8 +106,8 @@ dialog .error{color:#9a2431;font-weight:700}.tip{padding:16px;background:#fff0ce
 .switch .chosen{background:var(--ink);color:var(--milk)}
 .locate,.browsebar{flex-wrap:wrap}.locate>.aj-button{flex:1 1 176px}.locate #postal{flex:1 1 225px}
 #postal button,.linkbtn{background:var(--sky);color:var(--ink);border-radius:12px;padding:8px 13px}
-#postal input{min-width:0}
-.browsebar input{flex:1 1 140px}.browsebar #radius{flex:1 1 105px}
+#postal input{min-width:0;flex:1 1 0}#postal button{flex:none;white-space:nowrap}
+.browsebar input{flex:2 1 212px}.browsebar #radius{flex:1 1 155px}
 .browse #geoState:not(:empty),.nearNow{background:#fff0d8;border-radius:14px;padding:10px 14px;font-size:15px;margin:12px 0}
 .nearNow,.pair{justify-content:space-between}.nearNow{padding-block:2px}
 .pair{flex-wrap:wrap;line-height:1.2;gap:8px}
