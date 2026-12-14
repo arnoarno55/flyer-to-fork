@@ -57,6 +57,7 @@ function readDeal(text){
  if(keys.length!==1)return null;
  const ms=[...name.matchAll(/(\d+(?:\.\d+)?)\s*(kg|ml|lb|lbs|oz|g|l)\b/g)];
  const by=name.match(/\/\s*(lb|kg|lbs)\b/);
+ if(/\d[.]\d{3}|\b(?:or|ou|chacun|each|reg|produit membre)\b/.test(name))return null;
  const prices=[...name.matchAll(/(?:[$£€]\s*(\d+(?:\.\d{1,2})?)|(\d+(?:\.\d{1,2})?)\s*[$£€])/g)];
  if(prices.length!==1||ms.length+Number(!!by)!==1)return null;
  const key=keys[0],unit=(ms[0]?.[2]||by[1]).replace('lbs','lb').replace(/^l$/,'L');
@@ -140,7 +141,7 @@ function locate(){
  if(!navigator.geolocation){output.textContent='Location unavailable. '+fallback;return}
  const btn=$('gps');
  btn.disabled=true;output.textContent='Waiting for your device…';
- const active=()=>token===geoRequest&&requested===market&&panel.open&&btn===$('gps');
+ const active=()=>token===geoRequest&&requested.id===city&&panel.open&&btn===$('gps');
  const unavailable=err=>{
   if(!active())return;
   btn.disabled=false;
@@ -189,15 +190,15 @@ function directory(view){
  function list(){
   const term=fold($('term')?.value||''),km=Number($('radius')?.value)||0;
   const btn=(name,b)=>{
-   const store=brandStore(name,b),num=offers.filter(d=>d.store===store).length;
+   const store=brandStore(name,b),num=offers.filter(d=>d.store===store&&(!b||!d.mine||d.address===b.address)).length;
    return (num?action('shopMeals','Recipes · '+num+' deal'+(num>1?'s':''),b?'#'+b.id:name,'linkbtn'):'')+
     action('newHere','+ Deal',b?'#'+b.id:name);
   };
   let results=[];
   if(near){
    results=byDistance.filter(b=>(!km||b.km<=km)&&fold(b.name+' '+b.address).includes(term));
-   const has=results.some(b=>offers.some(d=>d.store===brandStore(b.name,b)));
-   $('nearFilter').innerHTML=km?(has?action('useRadius','Show recipes within '+km+' km',km,'linkbtn'):'No priced recipes in this view. Try a wider radius.'):'';
+   const has=byDistance.some(b=>b.km<=km&&offers.some(d=>!d.mine&&d.store===brandStore(b.name,b)));
+   $('nearFilter').innerHTML=km?(has?action('useRadius','All recipes within '+km+' km',km,'linkbtn'):'No priced recipes in this view. Try a wider radius.'):'';
    $('resultCount').textContent=results.length+' of '+byDistance.length+' locations'+(origin?' · Closest first':' · A–Z');
   }else if(fly){
    results=Object.keys(market.flyers||{}).filter(n=>fold(n).includes(term)).sort((a,b)=>Number(!activeNames().includes(brandStore(a)))-Number(!activeNames().includes(brandStore(b)))||a.localeCompare(b));
@@ -279,7 +280,7 @@ function applyCity(id){
 }
 function refreshDeals(){
  byDistance=branchesNear(market,origin?.point);
- const pick=$('store').value;today=localDate(market.zone);
+ const pick=$('store').value;today=localDate(market.zone);$('checked').textContent='';
  mine=mine.filter(m=>inDate(m,today));
  const official=market.stores.flatMap(s=>{
   const b=city==='mtl'?(origin||pinned?.name===s.name?closest(s.name):null):byDistance.find(b=>b.address===s.address);
@@ -316,6 +317,32 @@ function storeLine(r){
  let names=[...new Set(r.deals.map(l=>l.d.store))];
  return names.length===0?'Pantry estimate':names.length===1?esc(names[0])+(r.deals[0].d.km!=null?' · '+dist(r.deals[0].d):''):names.length+' stores';
 }
+function competing(i){
+ const keys=Object.keys(recipes[i][3]);
+ return unique(scoped().filter(d=>keys.includes(d.key)).map(d=>d.store));
+}
+function compareButton(i){
+ return competing(i).length>1?action('trips','Compare one-store trips →',i,'tripBtn'):'';
+}
+function trips(i){
+ const mixed=details(i),shops=competing(i);
+ const rankings=shops.map(name=>({name,r:details(i,name)}))
+  .sort((a,b)=>(a.r.checkout??Infinity)-(b.r.checkout??Infinity)||b.r.deals.length-a.r.deals.length);
+ const row=(name,r)=>{
+  const d=r.deals[0]?.d;
+  const km=name&&d?.km!=null?' · '+dist(d):'';
+  return '<div class="place"><div class="pair"><b>'+esc(name||'All stores')+km+'</b><strong>'+money(r.checkout)+' at checkout</strong></div>'+
+   '<p>'+money(r.used==null?null:r.used/people)+' / serving · '+r.deals.length+' of '+r.lines.length+' ingredients on offer</p>'+
+   '<small>'+r.deals.map(l=>esc(l.name)).join(', ')+'</small><div class="actions">'+
+   action('tripPick',name?'Use this store':'Use all stores',name,'linkbtn')+(name?door(d):'')+'</div></div>';
+ };
+ current=i;
+ show('<div class="pad browse"><h2 id="dtitle">Compare one-store trips</h2><p><b>'+esc(mixed.name)+'</b> · '+countLabel(people,'serving')+' · '+market.currency+'</p>'+
+  '<p class="fine">Estimates include full packages from an empty pantry. Unadvertised items use the same planning prices everywhere. Check each store before travelling.</p>'+
+  '<div class="mixed">'+row('',mixed)+'</div><h3>One stop</h3><p class="fine">Sorted by estimated checkout cost. Choosing a store updates your recipes and list.</p>'+
+  rankings.map(x=>row(x.name,x.r)).join('')+action('recipe','Back to recipe',i)+'</div>');
+}
+
 function render(){
  const filter=$('store').value, diet=$('diet').value, sort=$('sort').value;
  all=recipes.map((_,i)=>details(i,filter));
@@ -325,7 +352,7 @@ function render(){
  rows.sort((a,b)=>score(a)-score(b));
  $('count').textContent=plan.length;
  if(!$('checked').textContent){
- const expiries=offers.filter(d=>!d.mine).map(d=>d.to).sort();
+ const expiries=offers.map(d=>d.to).sort();
  $('checked').textContent=expiries.length?expiries.length+(expiries.length===1?' offer':' offers')+' · Next expiry '+when(expiries[0]).replace(' ','\u00a0'):city==='custom'?'Your local flyer prices':'No dated offers available';
  }
  $('notice').innerHTML=(loadFailed?'Could not load the advertised prices. '+action('retry','Try again')+' ':'')+
@@ -333,7 +360,7 @@ function render(){
  $('sectionName').textContent=has?'This week’s recipes':'Recipe ideas';
  $('status').textContent=rows.length+(rows.length===1?' match · ':' matches · ')+market.currency+' · '+(has?'Savings for '+people+(people===1?' person':' people'):'No active flyer');
  const top=(sort==='low'&&rows.find(r=>r.i===1))||rows[0];
- $('featured').innerHTML=top&&has?'<article class="hero">'+drawPic(top.i)+'<div class="pitch"><span class="pick">✦ &nbsp; '+(top.time<=25?'Quick pick':'Dinner pick')+'</span><h2>'+esc(top.name)+'</h2>'+meta(top)+'<p class="deal">'+storeLine(top)+' · '+esc(top.deals[0].name)+condition(top)+'</p><div class="cost">'+price(top)+badge(top)+'</div><p class="fine">'+summary(top)+(top.checkout==null?'':' · '+money(top.checkout)+' at checkout')+'</p><div class="actions">'+action('recipe','View recipe &nbsp; →',top.i,'aj-button')+listAction(top.i)+'</div></div></article>':'';
+ $('featured').innerHTML=top&&has?'<article class="hero">'+drawPic(top.i)+'<div class="pitch"><span class="pick">✦ &nbsp; '+(top.time<=25?'Quick pick':'Dinner pick')+'</span><h2>'+esc(top.name)+'</h2>'+meta(top)+'<p class="deal">'+storeLine(top)+' · '+esc(top.deals[0].name)+condition(top)+'</p><div class="cost">'+price(top)+badge(top)+'</div><p class="fine">'+summary(top)+(top.checkout==null?'':' · '+money(top.checkout)+' at checkout')+'</p><div class="actions">'+action('recipe','View recipe &nbsp; →',top.i,'aj-button')+listAction(top.i)+'</div>'+compareButton(top.i)+'</div></article>':'';
  $('cards').innerHTML=rows.map(r=>'<article class="card"><div class="photo" style="--x:'+(r.i%3)*50+'%;--y:'+Math.floor(r.i/3)*50+'%">'+badge(r)+'</div><button class="plus" aria-pressed="'+selected(r.i)+'" aria-label="'+(selected(r.i)?'Remove ':'Add ')+esc(r.name)+(selected(r.i)?' from list':' to list')+'" data-act="toggle" data-i="'+r.i+'">'+(selected(r.i)?'✓':'+')+'</button><div class="desc"><div class="dealbar">'+storeLine(r)+'</div><h3>'+action('recipe',esc(r.name),r.i)+'</h3>'+meta(r)+'<div class="cost"><div>'+price(r)+'<p class="fine">'+summary(r)+'</p></div><span class="arrow">→</span></div></div></article>').join('')||'<div class="empty"><h3>No matching meal yet</h3><p>Choose another store or try a different meal type.</p>'+action('reset','Show all recipes')+'</div>';
  $('sources').innerHTML='<details><summary>Current offers & store addresses ('+offers.length+')</summary><p class="fine">Dates use local store time. These are selected offers, not an inventory feed. Confirm stock and eligibility at the store.</p>'+offers.map((d,i)=>'<div class="source"><b>'+esc(d.product)+'</b> · '+money(d.sale)+' / '+esc(d.qty+' '+d.unit)+(d.regular!=null?' · '+(d.benchmark?'reference ':'regular ')+money(d.regular):'')+'<p>'+esc(d.store)+' · '+when(d.from)+' – '+when(d.to)+'</p>'+address(d)+'<p class="fine">'+esc(d.note)+'</p>'+(d.mine?action('remove','Remove my price',i):ext(d.source,'View source'))+'</div>').join('')+action('edit','+ Add a flyer deal')+'</details>';
 }
@@ -351,7 +378,7 @@ function figures(t){
 }
 function recipe(i){
  current=i;const r=all[i];
- show(drawPic(i,'wide')+'<div class="pad"><h2 id="dtitle">'+esc(r.name)+'</h2>'+meta(r)+'<p class="fine">Nutrition per serving · '+market.currency+' · '+r.type+'</p><div class="actions">'+listAction(i)+action('list','View shopping list')+action('print','Print')+'</div>'+figures(r)+'<p class="fine">'+note(r)+' Grocery bill starts with an empty pantry. Set aside items you have in My list.</p>'+
+ show(drawPic(i,'wide')+'<div class="pad"><h2 id="dtitle">'+esc(r.name)+'</h2>'+meta(r)+'<p class="fine">Nutrition per serving · '+market.currency+' · '+r.type+'</p><div class="actions">'+listAction(i)+action('list','View shopping list')+action('print','Print')+'</div>'+figures(r)+compareButton(i)+'<p class="fine">'+note(r)+' Grocery bill starts with an empty pantry. Set aside items you have in My list.</p>'+
  '<h3>Ingredients for '+people+'</h3>'+r.lines.map(l=>'<div class="line"><div><b>'+esc(l.name)+'</b> · '+qty(l)+'<small>'+(l.d?esc(l.d.store):'Planning estimate')+' · '+money(l.sale)+' / '+unitText(l)+'</small></div><div class="right"><strong>'+money(l.used)+'</strong><small>'+action('price','Edit price',l.key)+'</small></div></div>').join('')+
  '<p class="fine">Amounts are for the food used. Water, salt and pepper are pantry staples and excluded from costs.</p><h3>Method</h3><ol>'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
  (r.deals.length?'<h3>Where to shop</h3>'+r.deals.map(({d})=>'<div class="source"><b>'+esc(d.store)+'</b>'+address(d)+'<p>'+esc(d.product)+' · '+money(d.sale)+' / '+d.qty+' '+d.unit+'</p><p class="fine">'+when(d.from)+' – '+when(d.to)+' · '+(d.regular==null?'Regular price unavailable':(d.benchmark?'Reference ':'Regular ')+money(d.regular))+' '+esc(d.note)+'</p>'+(d.mine?'Your entry':ext(d.source,'Check offer'))+'</div>').join(''):'')+
@@ -393,7 +420,7 @@ function edit(key,back=null,where=null){
  '<label><input type="checkbox" id="loose" '+(old?.loose?'checked':'')+'> Sold by weight, buy only what I need</label>'+
  '<div class="choices"><label>Price now<input type="number" step="any" min="0.01" max="10000000" required id="sale" value="'+(old?.sale??'')+'" placeholder="0.00"></label><label>Regular (optional)<input type="number" step="any" min=".01" max="10000000" id="regular" value="'+(old?.regular??'')+'" placeholder="0.00"></label></div>'+
  '<label>Last day of offer<input type="date" id="end" required min="'+today+'" value="'+(old?.to||last.toISOString().slice(0,10))+'"></label><p class="fine">For a pantry price with no discount, enter the same amount twice. We choose the lowest active unit price across selected stores.</p><p id="err" class="error" role="alert"></p>'+
- '<div class="actions"><button type="submit" class="aj-button">Find meals</button>'+action('cancel','Cancel')+'</div></form></div>');
+ '<div class="actions"><button type="submit" class="aj-button">Find meals</button>'+'<button type="button" data-act="cancel">Cancel</button>'+'</div></form></div>');
  const units=(u)=>{$('unit').innerHTML=(ingredients[$('item').value][1]==='ml'?['ml','L']:['g','kg','lb','oz']).map(v=>opt(v,v,u)).join('')};
  units(old?.unit);$('item').onchange=()=>{units();$('qty').value=ingredients[$('item').value][2]};
  $('entry').onsubmit=e=>{
@@ -416,7 +443,7 @@ function about(){
  '<h3>Two kinds of savings</h3><p>Serving cost counts the amount you eat. Multiplying that by your servings gives the meal cost. The full grocery bill rounds up to whole packs, except where a product is priced by weight. A shared list combines ingredients before rounding.</p>'+
  '<p>We compare the same quantities at the regular or published reference price and the sale price. References are benchmarks, not necessarily that store’s previous price. Missing comparisons display a dash. Totals use unrounded amounts before local currency rounding.</p>'+
  '<h3>How current are prices?</h3><p>Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Refresh flyers reloads the published list and checks selected sources for Montréal, New York and Paris. London and Sydney use the latest published list only. Source results can be cached for one hour. If no matching price is confirmed, the app keeps unexpired published deals. Other locations use manually entered prices. Where a start date is unknown, the date first observed is used. In Montréal, prices are regional. We show a sample address or the closest listed branch of a chain when you choose a location. Other cities have sample branches. A directory listing does not confirm a local price. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.</p>'+
- '<p>Other ingredients use editable package estimates for five currencies. They are planning assumptions, not quotes from the featured retailer. Add your own prices to refine them. We do not convert currencies. No tax, travel, cookware, salt, pepper or water is included.</p>'+
+ '<p>Compare shows cost per 100 g or 100 ml. Lowest checkout and My list compare the full packs needed across qualifying offers. A one-store trip uses that chain’s deals and estimates the rest. Other ingredients use editable package estimates for five currencies. They are planning assumptions, not quotes from the featured retailer. Add your own prices to refine them. We do not convert currencies. No tax, travel, cookware, salt, pepper or water is included.</p>'+
  '<h3>Nutrition and cooking</h3><p>Calories and protein are rough estimates per serving based on typical ingredient values. Brands, trimming and cooking affect the result. Check labels for allergens and dietary restrictions. See '+ext('https://fdc.nal.usda.gov/','USDA FoodData Central')+' and '+ext('https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html','Health Canada cooking temperatures')+'.</p>'+
  '<p>Device location is optional. The location and postal prefix stay in memory until cleared or you leave. External maps and flyers open only when clicked. Lists and entered prices stay in this browser. Refresh sends only the selected market code and a timestamp to this site. Recipe links share the city, recipe and servings only. No account required.</p>'+action('close','Back to recipes','','aj-button')+'</div>');
 }
@@ -444,11 +471,15 @@ document.addEventListener('click',e=>{
  if(a==='cartAt'){foodFilter='';
   pinned=null;$('store').value=v;$('diet').value='';refreshDeals();render();shopping();
  }
- if(a==='bulk')importFlyer();
+ if(a==='bulk'){e.preventDefault();importFlyer()}
  if(a==='edit')edit();
  if(a==='price')edit(v,current);
  if(a==='list')shopping();
  if(a==='recipe')recipe(i);
+ if(a==='trips')trips(i);
+ if(a==='tripPick'){
+  foodFilter='';pinned=null;refreshDeals();$('store').value=v;$('diet').value='';render();recipe(current);
+ }
  if(a==='print')window.print();
  if(a==='share')copy(location.origin+location.pathname+'?city='+city+'&recipe='+i+'&servings='+people);
  if(a==='reset'){foodFilter='';radius=0;pinned=null;$('store').value='';$('diet').value='';refreshDeals();render()}
@@ -456,7 +487,7 @@ document.addEventListener('click',e=>{
   plan=selected(i)?plan.filter(x=>x!==i):[...plan,i];storeCache();render();
   if(a==='delete')shopping();else if(panel.open)recipe(i);else{notify(selected(i)?'Added to My list':'Removed from My list');document.querySelector('.card button[data-act="toggle"][data-i="'+i+'"]')?.focus({preventScroll:true})}
  }
- if(a==='remove'){mine=mine.filter(m=>m!==offers[i]);refreshDeals();storeCache();render();document.querySelector('#sources details').open=true}
+ if(a==='remove'){foodFilter='';mine=mine.filter(m=>m!==offers[i]);refreshDeals();storeCache();render();document.querySelector('#sources details').open=true}
 });
 $('inside').addEventListener('change',e=>{
  const k=e.target.dataset.pantry;
@@ -523,7 +554,7 @@ async function init(){
  applyCity(params.get('city')||cache.city||'mtl');
  if(params.has('recipe')&&recipes[Number(params.get('recipe'))])recipe(Number(params.get('recipe')));
  document.body.dataset.ready='yes';$('reload').disabled=false;
- setInterval(()=>{if(localDate(market.zone)!==today){panel.close();refreshDeals();render()}},60000);
+ setInterval(()=>{if(localDate(market.zone)!==today){panel.close();foodFilter='';refreshDeals();render()}},60000);
 }
 init();
 }

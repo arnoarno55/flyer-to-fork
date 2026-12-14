@@ -141,3 +141,8 @@ dialog .compareCart small{margin-left:auto}
 @media(max-width:390px){#tools button:not(:first-child) svg{display:none}}
 #matches span{flex:1;overflow-wrap:anywhere}
 #matches button{margin:12px 10px 0 0}#bulk textarea{padding:14px;margin-top:5px;resize:vertical}
+.tripBtn{margin-top:4px;text-decoration:underline;text-underline-offset:4px;text-align:left;font-size:15px}
+.pitch:has(.tripBtn){padding-bottom:clamp(16px,2vw,24px)}
+.mixed .place{background:var(--sky);border:none;border-radius:20px;padding:18px 18px 8px}
+.mixed button.linkbtn{background:var(--blue);color:var(--milk)}
+@media(max-width:600px){.pitch:has(.tripBtn){padding-bottom:12px}.tripBtn{margin-top:2px}}

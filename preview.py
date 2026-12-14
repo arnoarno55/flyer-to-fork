@@ -84,6 +84,12 @@ def check(release, get, base):
             by('gps').click();
             test(by('results').textContent.includes('Sainte-Catherine')&&by('resultCount').textContent.includes('Closest'),'device origin');
             test(!w.localStorage.getItem('flyer-fork-v1').includes('45.516319'),'GPS stored');
+            change('radius','5');
+            if(d.querySelector('[data-act=useRadius]')){
+             tap('useRadius');
+             test(by('scope').textContent.includes('5 km')&&d.querySelector('.card'),'radius filter');
+             tap('near');
+            }
             tap('forget');tap('flyers');fits('flyers');
             test(by('resultCount').textContent.includes('flyers'),'flyer directory');
             by('term').value='costco';by('term').dispatchEvent(new w.Event('input'));
@@ -100,6 +106,15 @@ def check(release, get, base):
             change('byFood','pasta');test(by('results').textContent.includes('Budget Mart'),'comparison');
             by('panel').close();
             by('sources').querySelector('[data-act=remove]').click();
+            if(d.querySelector('#featured [data-act=trips]')){
+             by('featured').querySelector('[data-act=trips]').click();
+             fits('trip comparison');
+             test(by('dtitle').textContent.includes('one-store'),'trip comparison title');
+             const first=d.querySelector('.place:not(.mixed .place) [data-act=tripPick]');
+             test(first&&first.dataset.i,'store option missing');first.click();
+             test(by('store').value===first.dataset.i&&by('panel').open,'single-store choice');
+             by('panel').close();tap('clearScope');
+            }
             const pick=d.querySelector('.card button[data-act=recipe]');
             pick.click();
             test(by('panel').open && by('panel').scrollWidth<=by('panel').clientWidth+1,'recipe layout');
@@ -151,5 +166,11 @@ def check(release, get, base):
                 if width in (390,1280):
                     file.write_text(markup.split('<script>')[0])
                     run('--screenshot='+str(out/('preview-'+str(width)+'.png')))
+                    if width==390:
+                        for page_name,steps in [
+                            ('near', "d.querySelector('[data-act=near]').click();by('fsa').value='H2J';by('postal').requestSubmit();"),
+                            ('compare', "d.querySelector('#featured [data-act=trips]')?.click();")]:
+                            file.write_text(markup.split('            test(d.body.dataset')[0]+steps+"}catch(e){} };</script>")
+                            run('--screenshot='+str(out/('preview-'+page_name+'.png')))
         finally:
             server.shutdown()
