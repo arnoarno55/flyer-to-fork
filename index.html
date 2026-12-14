@@ -99,7 +99,16 @@
       apply();
     };
     render();
-    bar.appendChild(button);
+    const policy = document.createElement('a');
+    policy.style.cssText = 'display:inline-block;font:600 14px/1.4 "AJ DM Sans",sans-serif;color:#1645B5;text-decoration:underline;padding:8px;vertical-align:middle';
+    function languageLink() {
+      const french = document.documentElement.lang.startsWith('fr');
+      policy.href = french ? '/#confidentialite' : '/#privacy';
+      policy.textContent = french ? 'Confidentialité' : 'Privacy policy';
+    }
+    languageLink();
+    new MutationObserver(languageLink).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    bar.append(policy, button);
     document.body.appendChild(bar);
     new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   }, {once:true});
