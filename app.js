@@ -406,7 +406,7 @@ function shopping(){
  '<p class="fine">Prices include estimated groceries outside flyers. Check pack sizes, loyalty rules, store stock and reference prices before shopping. Tax and travel excluded.</p><div class="actions">'+action('copy','Copy shopping list','','aj-button')+action('print','Print')+action('close','More meals')+'</div><p id="copied" role="status"></p>')+'</div>');
  if(plan.length)$('inside').querySelector('[data-act=copy]').onclick=()=>copy([market.city+' · '+market.currency, ...buy.map(l=>l.name+' — '+cartLine(l)+' · '+(l.d?.store||'Estimate')+' '+(l.d?.address||'')),'Estimated total '+money(t.checkout)+' · Save '+money(t.billSaved)].join('\n'));
 }
-async function copy(text){try{await navigator.clipboard.writeText(text);$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
+async function copy(text){try{await navigator.clipboard.writeText(text);window.ajUsage?.(text.startsWith(location.origin+'/')?'link_copy_success':'list_copy_success');$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
 function edit(key,back=null,where=null){
  const item=ingredients[key]?key:'chicken';
  const old=back===null?null:all[back].lines.find(l=>l.key===key).d;
@@ -484,7 +484,8 @@ document.addEventListener('click',e=>{
  if(a==='share')copy(location.origin+location.pathname+'?city='+city+'&recipe='+i+'&servings='+people);
  if(a==='reset'){foodFilter='';radius=0;pinned=null;$('store').value='';$('diet').value='';refreshDeals();render()}
  if(a==='toggle'||a==='delete'){
-  plan=selected(i)?plan.filter(x=>x!==i):[...plan,i];storeCache();render();
+  plan=selected(i)?plan.filter(x=>x!==i):[...plan,i];storeCache();
+  window.ajUsage?.(selected(i)?'item_add':'item_remove');render();
   if(a==='delete')shopping();else if(panel.open)recipe(i);else{notify(selected(i)?'Added to My list':'Removed from My list');document.querySelector('.card button[data-act="toggle"][data-i="'+i+'"]')?.focus({preventScroll:true})}
  }
  if(a==='remove'){foodFilter='';mine=mine.filter(m=>m!==offers[i]);refreshDeals();storeCache();render();document.querySelector('#sources details').open=true}
