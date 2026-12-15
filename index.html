@@ -70,6 +70,7 @@
     document.addEventListener(type, e => {
       if (!e.isTrusted || !(e.target instanceof Element)) return;
       const el = e.target;
+      if(el.closest('#meal-guide')) return usage('meal_guide_open');
       if (el.closest('#aj-end')) {
         const id = el.closest('a[data-foot]')?.dataset.foot;
         if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
@@ -218,7 +219,7 @@
 <div id="cards"></div>
 </section>
 <section id="sources"></section>
-<footer><p>Estimates include food used, before taxes and fees. Check local stock and conditions. Food images are AI illustrations.</p><div><button data-act="about">Pricing & sources</button><a href="../#tools">More tools ↗</a><a href="https://github.com/arnoarno55/flyer-to-fork">GitHub ↗</a></div></footer>
+<aside class="wrap" style="margin:36px auto"><a id="meal-guide" href="/blog/grocery-flyer-meal-planning/" style="display:block;background:#c5e6ff;color:#0b1833;padding:22px;border-radius:16px;font-weight:750">Read the guide · How to plan family dinners with grocery flyers →</a></aside><footer><p>Estimates include food used, before taxes and fees. Check local stock and conditions. Food images are AI illustrations.</p><div><button data-act="about">Pricing & sources</button><a href="../#tools">More tools ↗</a><a href="https://github.com/arnoarno55/flyer-to-fork">GitHub ↗</a></div></footer>
 </main>
 <dialog id="panel" aria-labelledby="dtitle"><button data-act="close" aria-label="Close" class="close">×</button><div id="inside"></div></dialog>
 <div id="toast" role="status"></div>
