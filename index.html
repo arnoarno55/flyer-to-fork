@@ -127,6 +127,25 @@
     render();
   }
   apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
   addEventListener('storage', e => {
     if (e.key !== key) return;
     allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
