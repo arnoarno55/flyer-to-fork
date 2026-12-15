@@ -70,6 +70,11 @@
     document.addEventListener(type, e => {
       if (!e.isTrusted || !(e.target instanceof Element)) return;
       const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
       if (el.closest('a.aj-sign')) return usage('return_home');
       for (const [selector, action] of Object.entries(bindings[group])) {
         if (el.closest(selector)) return usage(action);
@@ -148,34 +153,41 @@
     apply();
   });
   document.addEventListener('DOMContentLoaded', () => {
-    const bar = document.createElement('div');
-    bar.id = 'aj-analytics';
-    bar.style.cssText = 'background:#FFFAF2;text-align:center;padding:4px 20px';
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
     button = document.createElement('button');
     button.type = 'button';
-    button.style.cssText = 'font:600 14px/1.4 var(--aj-text,sans-serif);text-decoration:underline;text-underline-offset:3px;color:#1645B5;background:transparent;border:0;min-height:44px;padding:8px;cursor:pointer;white-space:normal';
     button.onclick = () => {
       allowed = !allowed;
       try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
       apply();
     };
     render();
-    const policy = document.createElement('a');
-    policy.style.cssText = 'display:inline-block;font:600 14px/1.4 "AJ DM Sans",sans-serif;color:#1645B5;text-decoration:underline;padding:8px;vertical-align:middle';
-    function languageLink() {
-      const french = document.documentElement.lang.startsWith('fr');
-      policy.href = french ? '/#confidentialite' : '/#privacy';
-      policy.textContent = french ? 'Confidentialité' : 'Privacy policy';
-    }
-    languageLink();
-    new MutationObserver(languageLink).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-    bar.appendChild(policy);
-    if (navigator.globalPrivacyControl !== true) bar.appendChild(button);
-    document.body.appendChild(bar);
+    bar.appendChild(button);
     new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   }, {once:true});
 })();
 </script>
+<style>
+#aj-end{display:block;clear:both;position:relative;isolation:isolate;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#0b1833;color:#fffaf2;text-align:left;font:500 16px/1.5 "AJ DM Sans",sans-serif;letter-spacing:0;border:none;flex:none;grid-column:1/-1}
+#aj-end *{box-sizing:border-box}
+#aj-end .aj-base{width:min(1160px,90%);margin:auto;padding:42px 0 16px}
+#aj-end .aj-row,#aj-end .aj-group{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+#aj-end .aj-group{justify-content:flex-start}
+#aj-end a,#aj-end button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;border:0;padding:0;background:none;box-shadow:none;letter-spacing:0;text-transform:none;text-decoration:none;font:650 16px/1.35 "AJ DM Sans",sans-serif;color:#fffaf2;cursor:pointer;width:auto;height:auto;border-radius:0}
+#aj-end .aj-name{font:735 24px/1 "AJ Outfit",sans-serif;letter-spacing:-1px;gap:10px}
+#aj-end img{height:39px;width:39px;background:#fffaf2;border-radius:11px;padding:3px}
+#aj-end .aj-message{background:#ffc068;color:#0b1833;padding:12px 21px;border-radius:50px;font-weight:750}
+#aj-end .aj-tag{color:#c5e6ff;font-size:15px;margin:6px 0 0}
+#aj-end .aj-bottom{border-top:1px solid #40516e;margin-top:30px;padding-top:13px}
+#aj-end .aj-bottom,#aj-end .aj-bottom :is(a,button){color:#c5e6ff;font-size:14px}
+#aj-end :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+#aj-end :is(a,button):focus-visible{outline:3px solid #ffc068;outline-offset:5px}
+#aj-end .aj-message:hover{background:#c5e6ff;text-decoration:none}
+#aj-end [hidden],html:lang(fr) #aj-end [lang=en],html:not(:lang(fr)) #aj-end [lang=fr]{display:none!important}
+@media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
+@media print{#aj-end{display:none}}
+</style>
 </head>
 <body class="aj-app">
 <a class="skip" href="#meals">Skip to recipes</a>
@@ -210,4 +222,43 @@
 </main>
 <dialog id="panel" aria-labelledby="dtitle"><button data-act="close" aria-label="Close" class="close">×</button><div id="inside"></div></dialog>
 <div id="toast" role="status"></div>
+<div id="aj-end" role="contentinfo">
+  <div class="aj-base">
+    <div class="aj-row">
+      <div><a class="aj-name" href="/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
+      <div class="aj-tag"><span lang="en">Applied AI &amp; automation · Montréal</span><span lang="fr">IA appliquée et automatisation · Montréal</span></div></div>
+      <div class="aj-group">
+        <a href="/#tools" data-foot="tools"><span lang="en">Tools</span><span lang="fr">Outils</span></a>
+        <a href="/#profile" data-foot="profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="aj-message" href="/contact/" data-foot="contact"><span lang="en">Contact me</span><span lang="fr">Me joindre</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aj-row aj-bottom"><span>© 2026 Arnaud Joakim</span>
+      <div class="aj-group">
+        <a href="/privacy/" class="aj-privacy"><span lang="en">Privacy policy</span><span lang="fr">Confidentialité</span></a>
+        <span id="aj-analytics"></span>
+        <a href="#top" data-foot="top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, end = document.getElementById('aj-end');
+  function sync() {
+    const lang = root.lang.startsWith('fr') ? '#fr' : '';
+    end.querySelector('.aj-message').href = '/contact/' + lang;
+    end.querySelector('.aj-privacy').href = '/privacy/' + lang;
+  }
+  sync();
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+  end.querySelector('[data-foot="top"]').addEventListener('click',e=>{
+    e.preventDefault();
+    const first = document.querySelector('a.aj-sign') || document.body;
+    first.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+})();
+</script>
 </body></html>
