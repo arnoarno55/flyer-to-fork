@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css?v=becfc362">
 <link rel="preload" as="image" href="meals.webp">
 <script src="recipes.js?v=a3779095" defer></script>
-<script src="app.js?v=916e46c3" defer></script>
+<script src="app.js?v=usage-20261214" defer></script>
 <!-- Pilot Light analytics via Tag Manager -->
 <script>
 (() => {
@@ -34,6 +34,52 @@
   let button;
   const layer = window.dataLayer = window.dataLayer || [];
   function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'flyer-to-fork';
+  const bindings = [
+    {
+      "[data-act=\"about\"]": "pricing_notes_open",
+      "[data-act=\"list\"]": "list_open",
+      "[data-act=\"edit\"]": "editor_open",
+      "[data-act=\"price\"]": "editor_open",
+      "[data-act=\"recipe\"]": "recipe_open",
+      "[data-act=\"trips\"]": "trip_compare",
+      "[data-act=\"tripPick\"]": "trip_select",
+      "[data-act=\"print\"]": "print_request",
+      "[data-act=\"reset\"]": "reset",
+      "[data-act=\"shopMeals\"]": "filter_change",
+      "[data-act=\"clearScope\"]": "reset",
+      "[data-act=\"share\"]": "share_request",
+      "[data-act=\"cartAt\"]": "filter_change",
+      "[data-act=\"retry\"]": "retry",
+      "#reload": "manual_refresh"
+    },
+    {
+      "#city,#store,#diet": "filter_change",
+      "#sort": "sort_change",
+      "#servings": "servings_change"
+    }
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  const localActions = new Set(["item_add","item_remove","list_copy_success","link_copy_success"]);
+  window.ajUsage = action => { if (localActions.has(action)) usage(action); };
+
 
   function render() {
     if (!button) return;
@@ -57,7 +103,7 @@
         let referrer = '';
         try {
           const from = new URL(document.referrer);
-          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin + from.pathname;
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
         } catch {}
         tag('set', {
           page_referrer: referrer,
