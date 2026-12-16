@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bifteck à l’ail et pommes de terre croustillantes | Flyer to Fork</title>
+<meta name="description" content="Bifteck à l’ail et pommes de terre croustillantes · 35 min · 4 portions. Suivez les étapes, ajustez les quantités et comparez les prix des circulaires.">
+<link rel="canonical" href="https://arnaudjoakim.com/flyer-to-fork/recettes/bifteck-ail-pommes-de-terre/"><meta property="og:url" content="https://arnaudjoakim.com/flyer-to-fork/recettes/bifteck-ail-pommes-de-terre/"><link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/flyer-to-fork/recipes/garlic-steak-crispy-potatoes/"><link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/flyer-to-fork/recettes/bifteck-ail-pommes-de-terre/"><link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/flyer-to-fork/recipes/garlic-steak-crispy-potatoes/">
+<meta property="og:title" content="Bifteck à l’ail et pommes de terre croustillantes | Flyer to Fork">
+<meta property="og:description" content="Bifteck à l’ail et pommes de terre croustillantes · 35 min · 4 portions. Suivez les étapes, ajustez les quantités et comparez les prix des circulaires.">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png">
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" sizes="32x32" href="/brand/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="/brand/icons/app-192.png">
+<link rel="icon" sizes="512x512" href="/brand/icons/app-512.png">
+<link rel="stylesheet" href="/brand/brand.css">
+<link rel="stylesheet" href="/brand/site.css">
+<link rel="stylesheet" href="/flyer-to-fork/style.css?v=becfc362">
+<link rel="preload" as="image" href="/flyer-to-fork/meals.webp">
+<script src="/flyer-to-fork/recipes.js?v=a3779095" defer></script>
+<script src="/flyer-to-fork/app.js?v=folders-161226b" defer></script>
+<!-- Pilot Light analytics via Tag Manager -->
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'flyer-to-fork';
+  const bindings = [
+    {"#aj-locale":"language_change",
+      "[data-act=\"about\"]": "pricing_notes_open",
+      "[data-act=\"list\"]": "list_open",
+      "[data-act=\"edit\"]": "editor_open",
+      "[data-act=\"price\"]": "editor_open",
+      "[data-act=\"recipe\"]": "recipe_open",
+      "[data-act=\"trips\"]": "trip_compare",
+      "[data-act=\"tripPick\"]": "trip_select",
+      "[data-act=\"print\"]": "print_request",
+      "[data-act=\"reset\"]": "reset",
+      "[data-act=\"shopMeals\"]": "filter_change",
+      "[data-act=\"clearScope\"]": "reset",
+      "[data-act=\"share\"]": "share_request",
+      "[data-act=\"cartAt\"]": "filter_change",
+      "[data-act=\"retry\"]": "retry",
+      "#reload": "manual_refresh"
+    },
+    {
+      "#city,#store,#diet": "filter_change",
+      "#sort": "sort_change",
+      "#servings": "servings_change"
+    }
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if(el.closest('#meal-guide')) return usage('meal_guide_open');
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  const localActions = new Set(["item_add","item_remove","list_copy_success","link_copy_success"]);
+  window.ajUsage = action => { if (localActions.has(action)) usage(action); };
+
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+<style>
+#aj-end{display:block;clear:both;position:relative;isolation:isolate;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#0b1833;color:#fffaf2;text-align:left;font:500 16px/1.5 "AJ DM Sans",sans-serif;letter-spacing:0;border:none;flex:none;grid-column:1/-1}
+#aj-end *{box-sizing:border-box}
+#aj-end .aj-base{width:min(1160px,90%);margin:auto;padding:42px 0 16px}
+#aj-end .aj-row,#aj-end .aj-group{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+#aj-end .aj-group{justify-content:flex-start}
+#aj-end a,#aj-end button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;border:0;padding:0;background:none;box-shadow:none;letter-spacing:0;text-transform:none;text-decoration:none;font:650 16px/1.35 "AJ DM Sans",sans-serif;color:#fffaf2;cursor:pointer;width:auto;height:auto;border-radius:0}
+#aj-end .aj-name{font:735 24px/1 "AJ Outfit",sans-serif;letter-spacing:-1px;gap:10px}
+#aj-end img{height:39px;width:39px;background:#fffaf2;border-radius:11px;padding:3px}
+#aj-end .aj-message{background:#ffc068;color:#0b1833;padding:12px 21px;border-radius:50px;font-weight:750}
+#aj-end .aj-tag{color:#c5e6ff;font-size:15px;margin:6px 0 0}
+#aj-end .aj-bottom{border-top:1px solid #40516e;margin-top:30px;padding-top:13px}
+#aj-end .aj-bottom,#aj-end .aj-bottom :is(a,button){color:#c5e6ff;font-size:14px}
+#aj-end :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+#aj-end :is(a,button):focus-visible{outline:3px solid #ffc068;outline-offset:5px}
+#aj-end .aj-message:hover{background:#c5e6ff;text-decoration:none}
+#aj-end [hidden],html:lang(fr) #aj-end [lang=en],html:not(:lang(fr)) #aj-end [lang=fr]{display:none!important}
+@media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
+@media print{#aj-end{display:none}}
+</style>
+<style>#aj-locale{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;min-width:46px;width:auto;height:42px;min-height:42px;max-height:none;box-sizing:border-box;padding:0 11px;border-radius:25px;border:1px solid #204cba;color:#143d9d;background:#fffcf7;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;box-shadow:none;margin:0;z-index:5}#aj-locale:hover{background:#d6eaff}#aj-locale:focus-visible{outline:3px solid #ec952a;outline-offset:2px}@media(max-width:600px){.aj-in,.mast:has(#aj-locale),.top:has(#aj-locale){flex-wrap:wrap!important;height:auto!important;gap:8px!important}.aj-in .aj-credit{white-space:normal;line-height:1.2}.aj-in .aj-strap{display:none!important}.aj-in .open-app{font-size:13px;padding:9px}.aj-in .aj-sign,.mast .aj-sign,.wrap.top .aj-sign{font-size:15px}html:lang(fr) h1,html:lang(fr) h2,html:lang(fr) h3{overflow-wrap:anywhere}}.wrap.top nav{margin-left:auto;flex-wrap:wrap}html:lang(fr) .wrap.top,html:lang(fr) .actions,html:lang(fr) .cost{flex-wrap:wrap}html:lang(fr) .pitch h2{font-size:clamp(26px,3vw,44px)}html:lang(fr) .card h3{height:auto;overflow-wrap:anywhere}html:lang(fr) button{white-space:normal} html:lang(fr) .aj-result{overflow-wrap:anywhere}</style>
+<script>(()=>{
+'use strict';
+const {source,strings,more,kind,id}={"id": 7, "kind": "app", "source": "en", "strings": {"Plan dinner from your local grocery deals. Compare meal costs and how much you could save.": "Prévoyez le dîner de vos affaires d'épicerie locales. Comparez les frais de repas et combien vous pourriez économiser.", "M3 5h7l2 2 2-2h7v15h-7l-2 1-2-1H3ZM12 7v14M6 10h3m-3 4h3m6-4h3m-3 4h3": "M3 5h7l2 2-2h7v15h-7l-2 1-2-1H3ZM12 7v14M6 10h3m-3 4h3m6-4h3m-3 4h3", "No listed branch within 50 km. Use Maps to find a local grocer or add a deal for another location.": "Aucune succursale inscrite dans les 50 km. Utilisez Maps pour trouver un épicerie local ou ajouter une offre pour un autre emplacement.", "Your location stays on this page. Distances are straight-line estimates": "Votre emplacement reste sur cette page. Les distances sont des estimations linéaires", "Open a weekly flyer, select your local branch and check the dates. Add a deal to use it in recipes.": "Ouvrez un circulaires hebdomadaire, sélectionnez votre succursale locale et vérifiez les dates. Ajoutez une offre pour l'utiliser dans les recettes.", "Compare advertised prices for the same quantity. Check the full pack cost before choosing a store.": "Comparez les prix annoncés pour la même quantité. Vérifiez le coût du pack complet avant de choisir un magasin.", "No listed stores here. Try Maps or change your search area.": "Pas de magasins listés ici. Essayez Cartes ou changez votre zone de recherche.", "Paste one offer per line in English or French. Include a single size and a price in": "Coller une offre par ligne en anglais ou en français. Inclure une taille unique et un prix en", "Use only current offers without loyalty or multi-buy conditions. Unsupported items stay out of your list. Pasted text stays here.": "Utilisez uniquement les offres actuelles sans conditions de fidélité ou d'achat multiples. Les articles non pris en charge restent hors de votre liste.", "lines matched. One price per ingredient. Select only correct matches. Saved deals replace your prices for this store.": "Les offres sauvegardées remplacent vos prix pour ce magasin.", "Estimates include full packages from an empty pantry. Unadvertised items use the same planning prices everywhere. Check each store before travelling.": "Les estimations comprennent des paquets complets d'un garde-manger vide. Les articles non annoncés utilisent les mêmes prix de planification partout.", "Dates use local store time. These are selected offers, not an inventory feed. Confirm stock and eligibility at the store.": "Les dates utilisent l'heure locale du magasin. Ce sont des offres sélectionnées, pas un aliment d'inventaire. Confirmer le stock et l'admissibilité au magasin.", "Full packages for your entire list, excluding pantry items. Prices outside each store’s flyer are estimates. Confirm local stock.": "Les prix hors de chaque magasin sont des estimations. Confirmer le stock local.", "Tick what you already have to take it off the bill. Your store filter and servings apply to every recipe.": "Cochez ce que vous devez déjà retirer de la facture. Votre filtre de magasin et les portions s'appliquent à chaque recette.", "Prices include estimated groceries outside flyers. Check pack sizes, loyalty rules, store stock and reference prices before shopping. Tax and travel excluded.": "Les prix comprennent les prix estimés des produits d'épicerie en dehors des circulaires. Vérifiez les tailles des paquets, les règles de fidélité, les stocks de magasin et les prix de référence avant les achats.", "Use the sale and regular price for the same pack. Your entries stay in this browser.": "Utilisez la vente et le prix régulier pour le même pack. Vos entrées restent dans ce navigateur.", "For a pantry price with no discount, enter the same amount twice. We choose the lowest active unit price across selected stores.": "Pour un prix de cellier sans aucune remise, inscrivez le même montant deux fois. Nous choisissons le prix unitaire actif le plus bas dans les magasins sélectionnés.", "Remove your active custom prices before switching currency.": "Supprimer vos prix personnalisés actifs avant de changer de devise.", "Pick your city and servings. Each match uses at least one active offer. Select a single shop to avoid extra stops, or add prices from any flyer.": "Choisissez votre ville et vos portions. Chaque match utilise au moins une offre active. Sélectionnez une boutique unique pour éviter les arrêts supplémentaires, ou ajoutez des prix à partir de n'importe quel circulaires.", "Serving cost counts the amount you eat. Multiplying that by your servings gives the meal cost. The full grocery bill rounds up to whole packs, except where a product is priced by weight. A shared list combines ingredients before rounding.": "Le coût de la portion compte le montant que vous mangez. Multiplier par vos portions donne le coût de la repas. La facture d'épicerie complète se monte à des emballages entiers, sauf si un produit est prix par poids. Une liste partagée combine les ingrédients avant l'arrondi.", "We compare the same quantities at the regular or published reference price and the sale price. References are benchmarks, not necessarily that store’s previous price. Missing comparisons display a dash. Totals use unrounded amounts before local currency rounding.": "Nous comparons les mêmes quantités au prix de référence régulier ou publié et au prix de vente. Les références sont des repères, pas nécessairement que le magasin , le prix précédent.", "Selected flyer and retailer promotions have local expiry dates. We hide expired offers. Refresh flyers reloads the published list and checks selected sources for Montréal, New York and Paris. London and Sydney use the latest published list only. Source results can be cached for one hour. If no matching price is confirmed, the app keeps unexpired published deals. Other locations use manually entered prices. Where a start date is unknown, the date first observed is used. In Montréal, prices are regional. We show a sample address or the closest listed branch of a chain when you choose a location. Other cities have sample branches. A directory listing does not confirm a local price. Confirm participating branches, stock and loyalty rules. Source links may roll to the next week.": "Nous cachons les offres expirées. Rafraîchir les circulaires recharge la liste publiée et vérifie les sources sélectionnées pour Montréal, New York et Paris. Londres et Sydney utilisent la dernière liste publiée seulement. Les résultats de la source peuvent être mis en cache pendant une heure. Si aucun prix correspondant n'est confirmé, l'application conserve les offres publiées non expirées. D'autres emplacements utilisent des prix saisis manuellement. Lorsqu'une date de début est inconnue, la date de début est utilisée. À Montréal, les prix sont régionaux. Nous montrons une adresse d'échantillon ou la succursale la plus proche d'une chaîne lorsque vous choisissez un emplacement. D'autres villes ont des succursales échantillonnées. Une liste d'annuaire ne confirme pas un prix local. Confirmez les règles de vente et de fidélité des succursales participantes.", "Compare shows cost per 100 g or 100 ml. Lowest checkout and My list compare the full packs needed across qualifying offers. A one-store trip uses that chain’s deals and estimates the rest. Other ingredients use editable package estimates for five currencies. They are planning assumptions, not quotes from the featured retailer. Add your own prices to refine them. We do not convert currencies. No tax, travel, cookware, salt, pepper or water is included.": "Comparez les prix par 100 g ou 100 ml. Achat le plus bas et Ma liste compare les packs complets nécessaires pour toutes les offres admissibles. Un voyage en magasin utilise cette chaîne de offres et d'estimations du reste. D'autres ingrédients utilisent des estimations de pack modifiables pour cinq devises. Ce sont des hypothèses de planification, pas des devis du détaillant en vedette.", "Calories and protein are rough estimates per serving based on typical ingredient values. Brands, trimming and cooking affect the result. Check labels for allergens and dietary restrictions. See": "Les calories et les protéines sont des estimations brutes par portion basées sur les valeurs des ingrédients typiques.", "Device location is optional. The location and postal prefix stay in memory until cleared or you leave. External maps and flyers open only when clicked. Lists and entered prices stay in this browser. Refresh sends only the selected market code and a timestamp to this site. Recipe links share the city, recipe and servings only. No account required.": "L'emplacement de l'appareil est facultatif. L'emplacement et le préfixe postal restent en mémoire jusqu'à ce que clair ou que vous partiez. Cartes externes et circulaires ouverts seulement quand cliqué. Listes et prix entrés restent dans ce navigateur. Refresh envoie seulement le code de marché sélectionné et un horodatage à ce site.", "Store": "Magasin", "Near": "Près de", "Filter by store": "Filtrer par magasin", "Store name": "Nom du magasin"}, "more": {"Skip to recipes": "Passer aux recettes", "Arnaud Joakim home": "Accueil d’Arnaud Joakim", "How it works": "Comment ça marche", "My list": "Ma liste", "Cook what’s on sale. See what you’ll save.": "Cuisinez avec les spéciaux. Voyez combien vous économisez.", "Shopping in": "Épicerie à", "Shopping location": "Lieu des achats", "Loading…": "Chargement...", "Servings": "Portions", "Store tools": "Outils d’épicerie", "Refresh flyers": "Actualiser les circulaires", "Recipe pick": "Recette vedette", "This week’s recipes": "Recettes de la semaine", "Checking flyer dates…": "Vérification des dates des circulaires…", "All stores": "Tous les magasins", "Meal type": "Type de plat", "All meals": "Tous les repas", "Vegetarian": "Végétarien", "Vegan": "Végétalien", "Chicken": "Poulet", "Seafood": "Fruits de mer", "Beef": "Bœuf", "25 min or less": "25 min ou moins", "Sort by": "Trier par", "Sort recipes": "Trier les recettes", "Lowest cost": "Coût par portion", "Lowest checkout": "Total à la caisse", "Most savings": "Économies maximales", "Quickest": "Temps de préparation", "Most protein": "Teneur en protéines", "Read the guide · How to plan family dinners with grocery flyers →": "Lire le guide · Planifier les soupers de famille avec les circulaires →", "Estimates include food used, before taxes and fees. Check local stock and conditions. Food images are AI illustrations.": "Les estimations portent sur les quantités utilisées, avant taxes et frais. Vérifiez les stocks et conditions en magasin. Images des plats générées par IA.", "Pricing & sources": "Prix et sources", "More tools ↗": "Autres outils ↗", "Close": "Fermer", "Find nearby grocery stores and compare weekly flyer deals. See recipe costs per serving, calories, savings and what you could spend at checkout.": "Repérez les épiceries du quartier et comparez les circulaires de la semaine. Consultez le coût par portion, les calories, les économies et le total estimé à la caisse.", "chicken breasts?|poitrines? de poulet": "poitrines de poulet?", "greek yogurt|yogourt grec": "yogourt grec ,yogourt grec", "cherry tomatoes|tomates cerises": "tomates cerises", "Price needed": "Prix à saisir", "/ serving": "/ portion", "Storage unavailable. Changes apply only to this visit.": "Stockage indisponible. Les modifications s'appliquent uniquement à cette visite.", "g protein": "g de protéines", "More grocery stores on Maps": "Autres épiceries sur Maps", "Near me": "Près de moi", "Flyers": "Circulaires", "Within": "Dans un rayon de", "Clear filters ×": "Effacer les filtres ×", "Showing": "Affichage", "Search by store or street, or use Maps below.": "Recherchez par magasin ou rue, ou utilisez les cartes ci-dessous.", "Location unavailable.": "Emplacement non disponible.", "Waiting for your device…": "En attendant votre appareil...", "Location permission declined.": "La permission de localisation a été refusée.", "Try a postal prefix.": "Essayez un préfixe postal.", "your location": "votre emplacement", "Closest available city ·": "Ville la plus proche disponible ·", "Show these stores": "Afficher ces magasins", "Find stores worldwide with Maps": "Trouver des magasins dans le monde entier avec des cartes", "listed branches in": "succursales à", "Use my location": "Utilisez mon emplacement", "H2J or postal code": "H2J ou code postal", "Postal code or prefix": "Code postal ou préfixe", "Find": "Rechercher", "from your device or postal area centre": "depuis votre appareil ou votre centre postal", "· GPS accuracy ±": "· Précision GPS ±", "Store or street": "Magasin ou rue", "Search store or street": "Chercher un magasin ou une rue", "Search radius": "Rayon de recherche", "All distances": "Toutes les distances", "Paste flyer deals →": "Coller des rabais →", "Search flyers": "Chercher une circulaire", "Search flyers by store": "Chercher par magasin", "Ingredient": "Ingrédient", "Stores near me": "Magasins près de moi", "Weekly flyers": "Circulaires de la semaine", "Compare prices": "Comparer les prix", "Stores": "Magasins", "Prices": "Prix", "Search more Canadian and US flyers on Flipp": "Trouver plus de circulaires canadiens et américains sur Flipp", "Branch locations adapted from": "Emplacements des succursales adaptés à", "(Dec 7, 2026 ·": "(déc 7, 2026 ·", "). Postal centres adapted from": ") Centres postaux adaptés à", "Recipes ·": "Recettes", "All recipes within": "Toutes les recettes dans un rayon de", "No priced recipes in this view. Try a wider radius.": "Pas de recettes à prix dans cette vue. Essayez un rayon plus large.", "· Closest first": "· Par proximité", "and Québec": "et Québec", "· Lowest unit price first": "· Prix unitaire le plus bas en premier", "Ends": "Fin le", "Find meals": "Trouver des repas", "Your deal": "Votre rabais", "Check price": "Vérifier le prix", "Open flyer": "Ouvrir la circulaire", "No match. Try a shorter search.": "Aucun résultat. Essayez un terme plus court.", "Use a local flyer and add its prices below.": "Ajoutez ci-dessous les prix d’une circulaire locale.", "No active prices. Add a deal to compare.": "Aucun prix en vigueur. Ajoutez un rabais à comparer.", "No Montréal area found. Try a local prefix like H2J.": "Pas de région de Montréal trouvée. Essayez un préfixe local comme H2J.", "Paste flyer deals": "Coller les rabais d’une circulaire", "Last day of these deals": "Date de fin des rabais", "Broccoli $1.44/lb&#10;Pâtes 500 g 1,99 $": "Brocoli 1,44 $/lb&#10;Pâtes 500 g 1,99 $", "Flyer text": "Texte de la circulaire", "Review matches": "Correspondance de révision", "Enter a store name.": "Entrez un nom de magasin.", "Save selected deals": "Enregistrer les rabais sélectionnés", "Check prices": "Vérifiez les prix", "See costs": "Voir les coûts", "known savings": "d’économies confirmées", "Flyer price": "Prix en circulaire", "Estimate": "Montant estimatif", "✓ On my list": "✓ Sur ma liste", "Reference": "Prix de référence", "Regular": "Prix courant", "Clubcard": "Carte de club", "· Clubcard required": "· Carte Club requise", "· Ends": "· Fin le", "Pantry estimate": "Prix estimé", "Compare one-store trips →": "Comparer les magasins →", "at checkout": "à la caisse", "/ serving ·": "/ portion ·", "ingredients on offer": "ingrédients en spécial", "Use this store": "Utilisez ce magasin", "Use all stores": "Utiliser tous les magasins", "Compare one-store trips": "Comparer les magasins", "· Next expiry": "· Prochaine échéance", "Your local flyer prices": "Vos prix locaux", "No dated offers available": "Aucun rabais daté disponible", "Could not load the advertised prices.": "Impossible de charger les prix annoncés.", "Try again": "Essaie encore", "No current offers here. Browse flyers and add a price or choose another city.": "Aucun rabais en cours ici. Ajoutez un prix de circulaire ou choisissez une autre ville.", "The recipes below use planning estimates.": "Les recettes ci-dessous utilisent les estimations de planification.", "Enter local prices to see totals.": "Entrez les prix locaux pour voir les totaux.", "Recipe ideas": "Idées de recettes", "match ·": "résultat ·", "matches ·": "résultats ·", "Savings for": "Économies pour", "No active flyer": "Aucune circulaire en vigueur", "Quick pick": "Recette express", "Dinner pick": "Idée pour le souper", "from list": "de la liste", "to list": "à la liste", "Current offers & store addresses (": "Rabais en vigueur et adresses (", "A quantity exceeds a flyer limit. Confirm the remaining price before shopping.": "Une quantité dépasse la limite de la circulaire. Vérifiez le prix des unités supplémentaires avant de faire vos achats.", "Some local prices are missing. Fill them in for a complete total.": "Il manque des prix locaux. Ajoutez-les pour obtenir le total.", "Some regular prices are missing. Known savings count only ingredients with a comparison.": "Certains prix courants manquent. Les économies confirmées portent uniquement sur les ingrédients dont les deux prix sont connus.", "Savings compare against published reference prices, which may differ from the store’s regular price.": "Les économies sont calculées par rapport aux prix de référence publiés, qui peuvent différer des prix courants en magasin.", "Savings compare the same amounts at sale and regular prices.": "Les économies comparent les mêmes quantités au prix réduit et au prix courant.", "Food used ·": "Ingrédients utilisés ·", "servings": "portions", "Without discounts": "Sans rabais", "Full grocery bill": "Total à la caisse", "Estimated checkout savings": "Économies estimées à la caisse", "Nutrition per serving ·": "Valeur nutritive par portion ·", "View shopping list": "Voir ma liste", "Print": "Imprimer", "Grocery bill starts with an empty pantry. Set aside items you have in My list.": "Le calcul suppose un garde-manger vide. Dans Ma liste, cochez ce que vous avez déjà.", "Ingredients for": "Ingrédients pour", "Planning estimate": "Prix estimé", "Edit price": "Modifier le prix", "Amounts are for the food used. Water, salt and pepper are pantry staples and excluded from costs.": "Les montants correspondent aux quantités utilisées. L’eau, le sel et le poivre sont exclus du calcul.", "Method": "Préparation", "Where to shop": "Où acheter", "Regular price unavailable": "Prix courant inconnu", "Your entry": "Votre entrée", "Check offer": "Vérifier le rabais", "Copy recipe link": "Copier le lien de la recette", "Pricing notes": "Calcul des prix", "Other ingredients": "Autres composants", "My shopping list": "Ma liste d’épicerie", "Add a recipe using the + on any card. We’ll combine ingredients before counting packages.": "Ajoutez une recette avec le bouton +. Les ingrédients sont regroupés avant de calculer le nombre d’emballages nécessaires.", "close": "fermer", "Find a recipe": "Trouver une recette", "meals ×": "repas ×", "servings ·": "portions ·", "Estimated checkout": "Total estimé à la caisse", "Without deals": "Sans rabais", "Known savings": "Économies confirmées", "Food used across": "Coût des ingrédients pour", "portions costs": "portions", "Shopping at": "Achats chez", "all selected stores": "tous les magasins sélectionnés", "Copy shopping list": "Copier la liste", "Copied.": "Liste copiée.", "Add a flyer deal": "Ajouter un rabais", "Edit local price": "Modifier le prix local", "Paste several deals →": "Coller plusieurs rabais →", "Currency": "Monnaie", "Pack size": "Format", "Unit": "Unité", "Price now": "Prix actuel", "Last day of offer": "Fin du rabais", "Cancel": "Annuler", "Enter the store name.": "Entrez le nom du magasin.", "Regular price must be at least the sale price.": "Le prix régulier doit être au moins le prix de vente.", "Saved · showing": "Enregistré · affichage", "Two kinds of savings": "Deux types d'épargne", "How current are prices?": "Les prix sont-ils à jour ?", "Nutrition and cooking": "Nutrition et cuisson", "USDA FoodData Central": "USDA Données alimentaires Central", "Health Canada cooking temperatures": "Températures de cuisson de Santé Canada", "Back to recipes": "Retour aux recettes", "Added to My list": "Ajouté à ma liste", "Removed from My list": "Retiré de ma liste", "No response": "Pas de réponse", "Checking current offers…": "Vérification des rabais…", "Published list checked.": "Liste publiée vérifiée.", "Could not reload the list. Keeping current prices.": "Actualisation impossible. Les prix actuels sont conservés.", "Local dates checked. Add prices from your flyer.": "Dates vérifiées. Ajoutez les prix de votre circulaire.", "Verify local offers at the store.": "Vérifier les offres locales au magasin.", "flyer prices confirmed ·": "prix de circulaire confirmés ·", "No changes": "Pas de changement", "List updated": "Liste mise à jour", "No live matches confirmed.": "Aucun match en direct confirmé.", "Unavailable": "Indisponible", "Other location": "Autre lieu", "Add deals": "Ajouter des rabais", "Sirloin steak": "Bifteck de surlonge", "Potatoes": "Pommes de terre", "Olive oil": "Huile d'olive", "Garlic": "Ail", "Chicken breast": "Poitrine de poulet", "Broccoli": "Brocoli", "Dry white rice": "Riz blanc sec", "Lemon juice": "Jus de citron", "Leeks": "Poireaux", "Milk": "Lait", "Sourdough": "Pain au levain", "Dry short pasta": "Pâtes courtes sèches", "Basil pesto": "Pesto au basilic", "Cherry tomatoes": "Tomates cerises", "Cooked peeled shrimp": "Crevettes cuites décortiquées", "Green kale": "Chou frisé", "Chickpeas, drained": "Pois chiches égouttés", "Salmon fillets": "Filets de saumon", "Blackberries": "Mûres", "Plain Greek yogurt": "Yogourt grec nature", "Rolled oats": "Flocons d’avoine", "Honey": "Miel", "Garlic steak & crispy potatoes": "Bifteck à l’ail et pommes de terre croustillantes", "Chop the parsley and garlic finely. Mix with the remaining oil and a pinch of salt.": "Hachez finement le persil et l’ail. Mélangez-les avec le reste de l’huile et une pincée de sel.", "Lemon chicken & broccoli rice": "Poulet au citron et riz au brocoli", "Cook the rice according to the package. Cut the broccoli into small florets and slice the chicken into even strips on a separate board.": "Faites cuire le riz selon les indications sur l’emballage. Coupez le brocoli en petits bouquets. Sur une autre planche, coupez le poulet en lanières de même taille.", "Heat half the oil in a skillet. Brown the broccoli, add a splash of water and cover for 3 minutes. Transfer to a clean bowl.": "Chauffez la moitié de l’huile dans une poêle. Faites dorer le brocoli, ajoutez un peu d’eau et couvrez 3 minutes. Transférez dans un bol propre.", "Silky leek & potato soup": "Potage aux poireaux et aux pommes de terre", "Rinse the sliced leeks well. Soften them in the oil over medium heat for 5 minutes. Set aside a spoonful for the top.": "Rincez bien les poireaux émincés. Faites-les revenir 5 minutes dans l’huile à feu moyen. Réservez une cuillerée pour la garniture.", "Add minced garlic, diced potatoes and just enough water to cover. Simmer for 15–18 minutes until tender.": "Ajoutez l’ail haché, les pommes de terre en dés et juste assez d’eau pour couvrir. Laissez mijoter de 15 à 18 minutes, jusqu’à tendreté.", "Remove from the heat. Blend carefully with an immersion blender, then stir in the milk. Warm gently, season and top with the reserved leeks and toasted sourdough.": "Retirez du feu. Réduisez délicatement en purée au mélangeur à main et incorporez le lait. Réchauffez doucement, assaisonnez et garnissez avec les poireaux réservés et le pain au levain grillé.", "Pesto penne with blistered tomatoes": "Pennes au pesto et aux tomates poêlées", "Meatless": "Sans viande", "Boil the pasta in salted water until just tender. Save a cup of the cooking water before draining.": "Faites cuire les pâtes dans l’eau salée jusqu’à ce qu’elles soient à peine tendres. Réservez une tasse d’eau de cuisson et égouttez.", "Halve the tomatoes. Place cut side down in a hot non-stick skillet and cook until lightly charred and juicy.": "Coupez les tomates en deux. Posez-les côté coupé dans une poêle antiadhésive chaude et faites-les griller légèrement pour libérer leur jus.", "Off the heat, toss pasta and tomatoes with the pesto. Loosen with a splash of cooking water and finish with shaved Parmesan. For a vegetarian version, check the rennet in both pesto and cheese.": "Hors du feu, mélangez les pâtes, les tomates et le pesto. Ajoutez un peu d’eau de cuisson et des copeaux de parmesan. Pour une version végétarienne, vérifiez le type de présure du pesto et du fromage.", "Garlic shrimp & leek rice bowls": "Bol de riz aux crevettes à l’ail et aux poireaux", "Cook the rice as directed. Rinse and thinly slice the leeks. Pat the thawed, cooked shrimp dry.": "Faites cuire le riz selon les indications. Rincez et émincez les poireaux. Épongez les crevettes cuites décongelées.", "Soften the leeks in olive oil over medium heat for 6 minutes. Stir in the chopped garlic for 30 seconds.": "Faites revenir les poireaux dans l’huile d’olive à feu moyen pendant 6 minutes. Ajoutez l’ail haché et remuez 30 secondes.", "Crispy chickpea & kale bowls": "Bol de pois chiches croustillants et de chou frisé", "Toss potatoes and chickpeas with half the oil and a pinch of salt. Roast for 25–30 minutes, turning halfway, until crisp.": "Mélangez les pommes de terre et les pois chiches avec la moitié de l’huile et une pincée de sel. Faites rôtir de 25 à 30 minutes en retournant à mi-cuisson, jusqu’à ce que le tout soit croustillant.", "Strip the stems from the kale. Rub the leaves with lemon juice, crushed garlic and remaining oil until tender. Toss with the hot potatoes and chickpeas.": "Retirez les tiges du chou frisé. Massez les feuilles avec le jus de citron, l’ail écrasé et le reste de l’huile pour les attendrir. Mélangez avec les pommes de terre et les pois chiches chauds.", "Seared salmon & broccoli mash": "Saumon poêlé, brocoli et purée", "Cover cubed potatoes with water. Boil for 12–15 minutes until soft. Steam the broccoli in a basket above the potatoes for the last 5 minutes.": "Couvrez d’eau les pommes de terre en cubes. Faites bouillir de 12 à 15 minutes, jusqu’à tendreté. Les 5 dernières minutes, faites cuire le brocoli à la vapeur dans un panier au-dessus des pommes de terre.", "Drain the potatoes and mash with the milk. Season to taste. Serve with the salmon and broccoli, finished with lemon juice.": "Égouttez les pommes de terre et écrasez-les avec le lait. Assaisonnez au goût. Servez avec le saumon, le brocoli et un filet de jus de citron.", "Blackberry & honey oats": "Gruau aux mûres et au miel", "Combine the oats and milk with a splash of water and a pinch of salt in a saucepan.": "Dans une casserole, mélangez les flocons d’avoine, le lait, un peu d’eau et une pincée de sel.", "Simmer gently, stirring for 5–7 minutes until creamy. Add water if needed.": "Laissez mijoter à feu doux en remuant de 5 à 7 minutes, jusqu’à consistance crémeuse. Ajoutez de l’eau au besoin.", "Rinse the blackberries. Crush a few into the oats, spoon over the yogurt and top with the remaining berries and a drizzle of honey.": "Rincez les mûres. Écrasez-en quelques-unes dans le gruau. Ajoutez le yogourt, le reste des mûres et un filet de miel.", "Tomato chicken penne": "Pennes au poulet et aux tomates", "Cook the pasta until al dente. Save a cup of cooking water, then drain.": "Faites cuire les pâtes al dente. Réservez une tasse d’eau de cuisson et égouttez.", "Soften halved tomatoes in the same pan until jammy. Stir in minced garlic for 30 seconds. Add the pasta, chicken and a splash of cooking water. Toss with grated Parmesan.": "Dans la même poêle, faites compoter les tomates coupées en deux. Ajoutez l’ail haché et remuez 30 secondes. Ajoutez les pâtes, le poulet et un peu d’eau de cuisson. Mélangez avec le parmesan râpé.", "+ Add deal": "+ Ajouter un rabais", "Directions": "Itinéraire", "+ Deal": "+ Rabais", "+ My list": "+ Ma liste", "View recipe →": "Voir la recette →", "View recipe": "Voir la recette", "Flat-leaf parsley": "Persil plat", "Compare all stores together": "Comparer tous les magasins", "Complete prices below": "Complétez les prix ci-dessous", "for": "pour", "people": "personnes", "person": "personne", "of": "sur", "priced": "avec prix", "locations": "adresses", "offer": "offre", "offers": "offres", "store": "magasin", "stores": "magasins", "meals": "repas", "serving": "portion", "flyers": "circulaires", "flyer": "circulaire", "Jan": "janv.", "Feb": "févr.", "Mar": "mars", "Apr": "avr.", "May": "mai", "Jun": "juin", "Jul": "juill.", "Aug": "août", "Sep": "sept.", "Oct": "oct.", "Nov": "nov.", "Dec": "déc.", "Heat the oven to 220°C (425°F). Cut potatoes into small wedges, toss with half the oil and spread out on a tray. Roast for 25–30 minutes, turning once.": "Préchauffez le four à 220 °C (425 °F). Coupez les pommes de terre en quartiers fins, mélangez-les avec la moitié de l’huile et étalez-les sur une plaque. Faites rôtir de 25 à 30 minutes en les retournant une fois.", "Sear the steak in a hot skillet, turning as it browns, until the centre reaches at least 63°C (145°F). Rest for 3 minutes. Slice across the grain and spoon the herb oil over the steak and potatoes.": "Saisissez le bifteck à la poêle en le retournant à mesure qu’il dore, jusqu’à ce que le centre atteigne au moins 63 °C (145 °F). Laissez reposer 3 minutes. Tranchez dans le sens contraire des fibres et arrosez la viande et les pommes de terre d’huile aux herbes.", "Fry the chicken in the remaining oil until the thickest piece reaches 74°C (165°F). Add minced garlic for 30 seconds, fold in the broccoli and lemon juice, and serve over the rice.": "Faites cuire le poulet dans le reste de l’huile jusqu’à ce que le morceau le plus épais atteigne 74 °C (165 °F). Ajoutez l’ail haché et remuez 30 secondes. Incorporez le brocoli et le jus de citron. Servez sur le riz.", "Stir in the shrimp and heat through to 74°C (165°F). Finish with lemon juice and chopped parsley. Spoon over hot rice.": "Ajoutez les crevettes et réchauffez-les jusqu’à 74 °C (165 °F). Ajoutez le jus de citron et le persil haché. Servez sur le riz chaud.", "Heat the oven to 220°C (425°F). Drain the chickpeas and pat dry. Chop potatoes into 2 cm cubes.": "Préchauffez le four à 220 °C (425 °F). Égouttez et épongez les pois chiches. Coupez les pommes de terre en cubes de 2 cm.", "Heat oil in a skillet. Cook the salmon skin side down until crisp. Turn and cook until the thickest part reaches 70°C (158°F).": "Chauffez l’huile dans une poêle. Faites dorer le saumon côté peau jusqu’à ce qu’il soit croustillant. Retournez-le et poursuivez la cuisson jusqu’à ce que la partie la plus épaisse atteigne 70 °C (158 °F).", "Dice the chicken. Brown in olive oil until it reaches 74°C (165°F) at the centre. Transfer to a clean plate.": "Coupez le poulet en dés. Faites-le dorer dans l’huile d’olive jusqu’à 74 °C (165 °F) à cœur. Transférez-le dans une assiette propre.", "Recipe prices cover selected products only.": "Les prix couvrent seulement certains produits.", "Compare": "Comparer", "Save": "Économisez", "Add": "Ajouter", "Remove": "Retirer", "Estimated total": "Total estimé", "Add a price from a flyer near you to find matching meals.": "Ajoutez un prix d’une circulaire locale pour trouver des recettes."}};
+const key="aj.language.v1",root=document.documentElement,host="https://arnaudjoakim.com",embedded=kind==="site"&&parent!==window;
+const explicit=/^\/flyer-to-fork\/(recettes|outils)\//.test(location.pathname)?'fr':/^\/flyer-to-fork\/(recipes|tools)\//.test(location.pathname)?'en':new URLSearchParams(location.search).get("lang")||new URLSearchParams(location.hash.slice(1)).get("lang")||location.hash.slice(1);
+let lang='en';
+try{if(localStorage.getItem(key)==='fr')lang='fr'}catch{}
+if(['fr','en'].includes(explicit))lang=explicit;
+const seen=new WeakMap(),atts=new WeakMap(),skip='script,style,template,textarea,pre,code,noscript,iframe,[contenteditable=true],#aj-locale,#aj-end,[translate=no],.notranslate,.comment-content,#comments,#wpadminbar,.aj-no-i18n';
+const norm=s=>s.trim().replace(/\s+/g,' '),has=(d,k)=>Object.prototype.hasOwnProperty.call(d,k);
+const phrases=Object.keys(more).sort((a,b)=>b.length-a.length);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const pattern=phrases.length?new RegExp('(?<![\\p{L}])(?:'+phrases.map(esc).join('|')+')(?![\\p{L}])','gu'):null;
+function lookup(s){
+ if(lang===source)return s;
+ if(has(strings,s))return strings[s];
+ if(has(more,s))return more[s];
+ if(pattern)s=s.replace(pattern,m=>more[m]);
+ if(lang==='fr'){
+   if(id===7)s=s.replace(/\b(janv\.|févr\.|mars|avr\.|mai|juin|juill\.|août|sept\.|oct\.|nov\.|déc\.) (\d{1,2})\b/g,'$2 $1');
+   if(id===3||id===7)s=s.replace(/\$([\d,]+(?:\.\d{1,2})?)/g,(_,a)=>a.replaceAll(',',' ').replace('.',',')+' $');
+   if(id===3)s=s.replace(/(\d)\.(\d+)(?=×)/g,'$1,$2');
+   s=s.replace(/(\d) (servings|portions|items|stores|meals|offers|recipes|deals)\b/g,(_,v,k)=>v+' '+({servings:'portions',items:'articles',stores:'magasins',meals:'repas',offers:'offres',recipes:'recettes',deals:'rabais'}[k]||k));
+ }else{
+   if(id===8)s=s.replace(/(\d) moutons? sur 3/g,'$1 of 3 sheep').replace(/^« (.+) »$/,'“$1”');
+   if(id===9)s=s.replace(/MISSION (\d) SUR (\d)/g,'MISSION $1 OF $2');
+ }
+ return s;
+}
+function translate(s){
+ if(!s||!s.trim())return s;
+ const k=norm(s);
+ if(k.length>20000)return s;
+ let v=lookup(k);
+ if(v===k&&lang!==source&&k.length>60)v=k.split(/(?<=[.!?]) +/).map(lookup).join(' ');
+ if(v===k)return s;
+ return s.slice(0,s.length-s.trimStart().length)+v+s.slice(s.trimEnd().length);
+}
+function text(n){
+ const el=n.parentElement;if(!el||!n.data.trim()||el.closest(skip))return;
+ if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.value);
+ const item=seen.get(n),before=n.data,original=item?.out===before?item.src:before;
+ const out=translate(original);seen.set(n,{src:original,out});if(out!==before)n.data=out;
+}
+const attrNames=['aria-label','title','placeholder','alt','aria-description'];
+function attr(el){
+ if(el.closest(skip))return;
+ let memory=atts.get(el)||{};
+ for(const name of attrNames){
+  let before=el.getAttribute(name);if(!before)continue;
+  const original=memory[name]?.out===before?memory[name].src:before;
+  let out=translate(original);memory[name]={src:original,out};
+  if(before!==out)el.setAttribute(name,out);
+ }
+ atts.set(el,memory);
+}
+function walk(el){
+ if(el.nodeType===3){text(el);return}
+ if(el.nodeType!==1||el.matches(skip))return;
+ if(el.hasAttributes())attr(el);
+ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ let n;while((n=tw.nextNode()))text(n);
+ for(const p of el.querySelectorAll('[title],[aria-label],[placeholder],[alt],[aria-description]'))attr(p);
+}
+const observer=new MutationObserver(rows=>{
+ for(const row of rows){
+  if(row.type==='childList'){for(const x of row.addedNodes)if(x.isConnected)walk(x)}
+  else if(row.type==='attributes')attr(row.target);
+  else text(row.target);
+ }
+});
+window.ajL10n=translate;window.ajLocale=()=>lang;
+root.lang=lang+'-CA';
+const mediaOrigin=document.querySelector('iframe[src*=".chatgpt.site/"]');
+function notify(){
+ const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
+ if(frame){let u=new URL(frame.src);if(['https://market-turn-watch-aj.deepember.chatgpt.site','https://market-observatory-aj.deepember.chatgpt.site'].includes(u.origin))frame.contentWindow?.postMessage({type:'aj-language',lang},u.origin)}
+}
+let btn;
+function set(l,save=false){
+ if(l!=='en'&&l!=='fr')return;
+ lang=l;root.lang=lang+'-CA';
+ if(save){
+  try{localStorage.setItem(key,l)}catch{}
+  if(explicit==='fr'||explicit==='en')try{let u=new URL(location.href);if(u.searchParams.has('lang'))u.searchParams.set('lang',l);if(/^#(en|fr)$/.test(u.hash))u.hash=l;else if(/lang=/.test(u.hash))u.hash=u.hash.replace(/lang=(en|fr)/,'lang='+l);history.replaceState(history.state,'',u)}catch{}
+ }
+ if(!btn)return;
+ btn.textContent=lang==='en'?'FR':'EN';btn.lang=lang==='en'?'fr':'en';
+ btn.setAttribute('aria-label',lang==='en'?'Afficher en français':'View in English');
+ observer.disconnect();
+ walk(document.body);walk(document.querySelector('title')||document.head);
+ for(const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[property="og:title"]')){
+  if(!meta.dataset.ajSrc)meta.dataset.ajSrc=meta.content;
+  meta.content=translate(meta.dataset.ajSrc)
+ }
+ const guide=document.getElementById('meal-guide');
+ if(guide)guide.href=lang==='fr'?'/fr/blog/planifier-repas-circulaires/':'/blog/grocery-flyer-meal-planning/';
+ document.querySelectorAll('a[href*=".deepember.chatgpt.site/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href});
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrNames});
+ notify();window.dispatchEvent(new CustomEvent('aj-locale-change',{detail:l}));
+}
+function init(){
+ btn=document.createElement('button');btn.id='aj-locale';btn.type='button';
+ const top=document.querySelector('.aj-in')||document.querySelector('header.mast,header.wrap.top');
+ if(kind==='site'){if(!embedded)document.body.prepend(btn)}
+ else if(top){const sign=top.querySelector('.aj-sign');if(sign)sign.after(btn);else top.append(btn)}
+ else document.body.prepend(btn);
+ if(embedded)parent.postMessage({type:'aj-language-ready'},host);
+ btn.onclick=()=>set(lang==='fr'?'en':'fr',true);set(lang);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+window.addEventListener('message',e=>{
+ if(embedded&&e.source===parent&&e.origin===host&&e.data?.type==='aj-language')set(e.data.lang,true);
+ const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
+ if(frame&&e.source===frame.contentWindow&&e.origin===new URL(frame.src).origin&&e.data?.type==='aj-language-ready')notify()
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!['en','fr'].includes(explicit))try{set(localStorage.getItem(key)==='fr'?'fr':'en')}catch{}});
+})();
+</script>
+</head>
+<body class="aj-app">
+<a class="skip" href="#meals">Skip to recipes</a>
+<header class="wrap top">
+<a class="aj-sign" href="/" aria-label="Arnaud Joakim home"><img src="/brand/pilot-light.svg" width="42" height="42" alt="">Arnaud Joakim</a>
+<nav><button data-act="about" class="how">How it works</button><button data-act="list" class="listbtn"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5L3 9Zm3 0 4-6m8 6-4-6M10 13v3m4-3v3"/></svg>My list <span id="count">0</span></button></nav>
+</header>
+<article class="wrap recipe-copy" translate="no" id="recipe-copy"><h1>Bifteck à l’ail et pommes de terre croustillantes</h1><p>35 min · 4 portions</p><div role="img" class="photo" style="--x:0%;--y:0%" aria-label="Bifteck à l’ail et pommes de terre croustillantes"></div><h2>Ingrédients</h2><ul><li>Bifteck de surlonge · 600 g</li><li>Pommes de terre · 920 g</li><li>Huile d&#x27;olive · 48 ml</li><li>Persil plat · 32 g</li><li>Ail · 16 g</li></ul><h2>Préparation</h2><ol><li>Préchauffez le four à 220 °C (425 °F). Coupez les pommes de terre en quartiers fins, mélangez-les avec la moitié de l’huile et étalez-les sur une plaque. Faites rôtir de 25 à 30 minutes en les retournant une fois.</li><li>Hachez finement le persil et l’ail. Mélangez-les avec le reste de l’huile et une pincée de sel.</li><li>Saisissez le bifteck à la poêle en le retournant à mesure qu’il dore, jusqu’à ce que le centre atteigne au moins 63 °C (145 °F). Laissez reposer 3 minutes. Tranchez dans le sens contraire des fibres et arrosez la viande et les pommes de terre d’huile aux herbes.</li></ol></article><main class="wrap">
+<section class="intro">
+<div><h1>Flyer to <em>Fork<svg aria-hidden="true" viewBox="0 0 25 27"><path d="m4 11 4-8m4 12 9-7m-7 14 8-1"/></svg></em></h1>
+<p>Cook what’s on sale. See what you’ll save.</p></div>
+<div class="controls">
+<label class="city"><span>Shopping in</span><select id="city" aria-label="Shopping location"><option>Loading…</option></select></label>
+<label><span>Servings</span><select id="servings"></select></label>
+<button data-act="edit" class="add">+ Add deal</button>
+</div>
+</section>
+<noscript>Enable JavaScript to compare local prices and scale your shopping list.</noscript>
+<div class="update"><div id="tools" aria-label="Store tools"></div><button id="reload" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>Refresh flyers</button><span id="checked" role="status" aria-live="polite"></span></div>
+<div id="scope"></div>
+<p id="notice" role="status"></p>
+<section id="featured" aria-label="Recipe pick"></section>
+<section id="meals">
+<div class="sectiontop"><div><h2 id="sectionName">This week’s recipes</h2><p id="status" role="status">Checking flyer dates…</p></div>
+<div class="filters"><label><span class="sr">Store</span><select id="store" aria-label="Filter by store"><option>All stores</option></select></label>
+<label><span class="sr">Meal type</span><select id="diet" aria-label="Meal type"><option value="">All meals</option><option value="veg">Vegetarian</option><option>Vegan</option><option>Chicken</option><option>Seafood</option><option>Beef</option><option value="fast">25 min or less</option></select></label>
+<label><span class="sr">Sort by</span><select id="sort" aria-label="Sort recipes"><option value="low">Lowest cost</option><option value="bill">Lowest checkout</option><option value="save">Most savings</option><option value="quick">Quickest</option><option value="protein">Most protein</option></select></label></div></div>
+<div id="cards"></div>
+</section>
+<section id="sources"></section>
+<aside class="wrap" style="margin:36px auto"><a id="meal-guide" href="/blog/grocery-flyer-meal-planning/" style="display:block;background:#c5e6ff;color:#0b1833;padding:22px;border-radius:16px;font-weight:750">Read the guide · How to plan family dinners with grocery flyers →</a></aside><footer><p>Estimates include food used, before taxes and fees. Check local stock and conditions. Food images are AI illustrations.</p><div><button data-act="about">Pricing & sources</button><a href="/#tools">More tools ↗</a><a href="https://github.com/arnoarno55/flyer-to-fork">GitHub ↗</a></div></footer>
+</main><style>html:lang(fr) .en-menu,html:not(:lang(fr)) .fr-menu{display:none}.meal-index,.recipe-copy{margin:32px auto;padding:22px;border-radius:18px;background:white}.meal-index summary{font-weight:700;cursor:pointer}.meal-index a{display:inline-flex;padding:10px 18px 10px 0;color:#1645b5}.recipe-copy{max-width:700px}.recipe-copy li{margin:8px 0}</style><details class="wrap meal-index en-menu" translate="no"><summary>All recipes</summary><a href="/flyer-to-fork/recipes/garlic-steak-crispy-potatoes/">Garlic steak &amp; crispy potatoes</a><a href="/flyer-to-fork/recipes/lemon-chicken-broccoli-rice/">Lemon chicken &amp; broccoli rice</a><a href="/flyer-to-fork/recipes/leek-potato-soup/">Silky leek &amp; potato soup</a><a href="/flyer-to-fork/recipes/pesto-penne-blistered-tomatoes/">Pesto penne with blistered tomatoes</a><a href="/flyer-to-fork/recipes/garlic-shrimp-leek-rice/">Garlic shrimp &amp; leek rice bowls</a><a href="/flyer-to-fork/recipes/crispy-chickpea-kale-bowls/">Crispy chickpea &amp; kale bowls</a><a href="/flyer-to-fork/recipes/seared-salmon-broccoli-mash/">Seared salmon &amp; broccoli mash</a><a href="/flyer-to-fork/recipes/blackberry-honey-oats/">Blackberry &amp; honey oats</a><a href="/flyer-to-fork/recipes/tomato-chicken-penne/">Tomato chicken penne</a></details><details class="wrap meal-index fr-menu" translate="no"><summary>Toutes les recettes</summary><a href="/flyer-to-fork/recettes/bifteck-ail-pommes-de-terre/">Bifteck à l’ail et pommes de terre croustillantes</a><a href="/flyer-to-fork/recettes/poulet-au-citron-et-riz-au-brocoli/">Poulet au citron et riz au brocoli</a><a href="/flyer-to-fork/recettes/potage-poireaux-pommes-de-terre/">Potage aux poireaux et aux pommes de terre</a><a href="/flyer-to-fork/recettes/pennes-pesto-tomates-poelees/">Pennes au pesto et aux tomates poêlées</a><a href="/flyer-to-fork/recettes/riz-crevettes-ail-poireaux/">Bol de riz aux crevettes à l’ail et aux poireaux</a><a href="/flyer-to-fork/recettes/pois-chiches-croustillants-chou-frise/">Bol de pois chiches croustillants et de chou frisé</a><a href="/flyer-to-fork/recettes/saumon-poele-brocoli-puree/">Saumon poêlé, brocoli et purée</a><a href="/flyer-to-fork/recettes/gruau-mures-miel/">Gruau aux mûres et au miel</a><a href="/flyer-to-fork/recettes/pennes-poulet-tomates/">Pennes au poulet et aux tomates</a></details>
+<dialog id="panel" aria-labelledby="dtitle"><button data-act="close" aria-label="Close" class="close">×</button><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="aj-end" role="contentinfo">
+  <div class="aj-base">
+    <div class="aj-row">
+      <div><a class="aj-name" href="/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
+      <div class="aj-tag"><span lang="en">Applied AI &amp; automation · Montréal</span><span lang="fr">IA appliquée et automatisation · Montréal</span></div></div>
+      <div class="aj-group">
+        <a href="/#tools" data-foot="tools"><span lang="en">Tools</span><span lang="fr">Outils</span></a>
+        <a href="/#profile" data-foot="profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="aj-message" href="/contact/" data-foot="contact"><span lang="en">Contact me</span><span lang="fr">Me joindre</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aj-row aj-bottom"><span>© 2026 Arnaud Joakim</span>
+      <div class="aj-group">
+        <a href="/privacy/" class="aj-privacy"><span lang="en">Privacy policy</span><span lang="fr">Confidentialité</span></a>
+        <span id="aj-analytics"></span>
+        <a href="#top" data-foot="top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, end = document.getElementById('aj-end');
+  function sync() {
+    const lang = root.lang.startsWith('fr') ? '#fr' : '';
+    end.querySelector('.aj-message').href = '/contact/' + lang;
+    end.querySelector('.aj-privacy').href = '/privacy/' + lang;
+  }
+  sync();
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+  end.querySelector('[data-foot="top"]').addEventListener('click',e=>{
+    e.preventDefault();
+    const first = document.querySelector('a.aj-sign') || document.body;
+    first.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+</body></html>
