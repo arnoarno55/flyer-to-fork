@@ -165,6 +165,7 @@ function locate(){
  },unavailable,{enableHighAccuracy:false,timeout:10000,maximumAge:120000})}catch{unavailable()}
 }
 function directory(view){
+ updateRoute(view);
  const near=view==='near',fly=view==='flyers';
  const region=city==='mtl';
  const options=unique(offers.map(d=>d.key)).sort((a,b)=>ingredients[a][0].localeCompare(ingredients[b][0]));
@@ -235,6 +236,7 @@ function directory(view){
  list();
 }
 function importFlyer(){
+ updateRoute('bulk');
  const choices=unique([...activeNames(),...Object.keys(market.flyers||{})]);
  show('<div class="pad"><h2 id="dtitle">Paste flyer deals</h2>'+
  '<p>Paste one offer per line in English or French. Include a single size and a price in '+market.currency+'. Check each match before saving.</p>'+
@@ -325,6 +327,7 @@ function compareButton(i){
  return competing(i).length>1?action('trips','Compare one-store trips →',i,'tripBtn'):'';
 }
 function trips(i){
+ updateRoute('trips',i);
  const mixed=details(i),shops=competing(i);
  const rankings=shops.map(name=>({name,r:details(i,name)}))
   .sort((a,b)=>(a.r.checkout??Infinity)-(b.r.checkout??Infinity)||b.r.deals.length-a.r.deals.length);
@@ -367,7 +370,7 @@ function render(){
 function address(d){return d.address?'<p>'+placeLink(d,d.address)+(d.km!=null?' · '+dist(d):'')+'</p>':''}
 function show(html){
  $('inside').innerHTML=html;
- if(!panel.open)panel.showModal();panel.scrollTop=0;
+ if(!panel.open)panel.showModal();panel.scrollTop=0;deepAnchor($('inside'));
  const title=$('dtitle');title.tabIndex=-1;title.focus({preventScroll:true});
 }
 function note(r){
@@ -377,6 +380,7 @@ function figures(t){
  return '<div class="aj-result"><div class="cost">'+price(t)+badge(t)+'</div><div class="row"><span>Food used · '+people+' servings<small>Without discounts '+money(t.usual)+'</small></span><strong>'+money(t.used)+'</strong></div><div class="row"><span>Full grocery bill<small>Without discounts '+money(t.before)+'</small></span><strong>'+money(t.checkout)+'</strong></div><div class="row"><span>Estimated checkout savings</span><strong>'+money(t.billSaved)+'</strong></div></div>';
 }
 function recipe(i){
+ updateRoute('recipe',i);
  current=i;const r=all[i];
  show(drawPic(i,'wide')+'<div class="pad"><h2 id="dtitle">'+esc(r.name)+'</h2>'+meta(r)+'<p class="fine">Nutrition per serving · '+market.currency+' · '+r.type+'</p><div class="actions">'+listAction(i)+action('list','View shopping list')+action('print','Print')+'</div>'+figures(r)+compareButton(i)+'<p class="fine">'+note(r)+' Grocery bill starts with an empty pantry. Set aside items you have in My list.</p>'+
  '<h3>Ingredients for '+people+'</h3>'+r.lines.map(l=>'<div class="line"><div><b>'+esc(l.name)+'</b> · '+qty(l)+'<small>'+(l.d?esc(l.d.store):'Planning estimate')+' · '+money(l.sale)+' / '+unitText(l)+'</small></div><div class="right"><strong>'+money(l.used)+'</strong><small>'+action('price','Edit price',l.key)+'</small></div></div>').join('')+
@@ -385,6 +389,7 @@ function recipe(i){
  '<div class="actions">'+listAction(i)+action('share','Copy recipe link',i)+action('about','Pricing notes')+'</div><p role="status" id="copied"></p></div>');
 }
 function shopping(){
+ updateRoute('list');
  const merged={};
  for(const i of plan)for(const l of all[i].lines)merged[l.key]=(merged[l.key]||0)+l.amount;
  const basket=filter=>Object.entries(merged).map(([key,q])=>bestLine(key,q,scoped(filter),market,ingredients,true));
@@ -406,8 +411,9 @@ function shopping(){
  '<p class="fine">Prices include estimated groceries outside flyers. Check pack sizes, loyalty rules, store stock and reference prices before shopping. Tax and travel excluded.</p><div class="actions">'+action('copy','Copy shopping list','','aj-button')+action('print','Print')+action('close','More meals')+'</div><p id="copied" role="status"></p>')+'</div>');
  if(plan.length)$('inside').querySelector('[data-act=copy]').onclick=()=>copy([market.city+' · '+market.currency, ...buy.map(l=>l.name+' — '+cartLine(l)+' · '+(l.d?.store||'Estimate')+' '+(l.d?.address||'')),'Estimated total '+money(t.checkout)+' · Save '+money(t.billSaved)].join('\n'));
 }
-async function copy(text){try{await navigator.clipboard.writeText(text.startsWith(location.origin+'/')?text+(window.ajLocale?.()==='fr'?'&lang=fr':''):text.split('\n').map(x=>window.ajL10n?.(x)??x).join('\n'));window.ajUsage?.(text.startsWith(location.origin+'/')?'link_copy_success':'list_copy_success');$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
+async function copy(text){try{await navigator.clipboard.writeText(text.startsWith(location.origin+'/')?text:text.split('\n').map(x=>window.ajL10n?.(x)??x).join('\n'));window.ajUsage?.(text.startsWith(location.origin+'/')?'link_copy_success':'list_copy_success');$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
 function edit(key,back=null,where=null){
+ if(!key)updateRoute('edit');
  const item=ingredients[key]?key:'chicken';
  const old=back===null?null:all[back].lines.find(l=>l.key===key).d;
  const last=new Date(today+'T12:00:00Z');last.setUTCDate(last.getUTCDate()+6);
@@ -439,6 +445,7 @@ function edit(key,back=null,where=null){
  };
 }
 function about(){
+ updateRoute('about');
  show('<div class="pad"><h2 id="dtitle">How it works</h2><p>Pick your city and servings. Each match uses at least one active offer. Select a single shop to avoid extra stops, or add prices from any flyer.</p>'+
  '<h3>Two kinds of savings</h3><p>Serving cost counts the amount you eat. Multiplying that by your servings gives the meal cost. The full grocery bill rounds up to whole packs, except where a product is priced by weight. A shared list combines ingredients before rounding.</p>'+
  '<p>We compare the same quantities at the regular or published reference price and the sale price. References are benchmarks, not necessarily that store’s previous price. Missing comparisons display a dash. Totals use unrounded amounts before local currency rounding.</p>'+
@@ -481,7 +488,7 @@ document.addEventListener('click',e=>{
   foodFilter='';pinned=null;refreshDeals();$('store').value=v;$('diet').value='';render();recipe(current);
  }
  if(a==='print')window.print();
- if(a==='share')copy(location.origin+location.pathname+'?city='+city+'&recipe='+i+'&servings='+people);
+ if(a==='share')copy(location.origin+pagePath('recipe',i));
  if(a==='reset'){foodFilter='';radius=0;pinned=null;$('store').value='';$('diet').value='';refreshDeals();render()}
  if(a==='toggle'||a==='delete'){
   plan=selected(i)?plan.filter(x=>x!==i):[...plan,i];storeCache();
@@ -497,11 +504,73 @@ $('inside').addEventListener('change',e=>{
  const pos=panel.scrollTop;shopping();panel.scrollTop=pos;panel.querySelector('[data-pantry="'+k+'"]').focus({preventScroll:true});
 });
 panel.onclick=e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close()}};
-$('city').onchange=()=>applyCity($('city').value);
-$('servings').onchange=()=>{people=+$('servings').value;storeCache();render();};
+$('city').onchange=()=>{applyCity($('city').value);updateRoute('home',-1,true)};
+$('servings').onchange=()=>{people=+$('servings').value;storeCache();render();updateRoute('home',-1,true);};
 for(const id of ['diet','sort'])$(id).onchange=render;
 $('store').onchange=()=>{foodFilter='';pinned=null;refreshDeals();render()};
-const params=new URLSearchParams(location.search);
+// Canonical recipe pages are the default Montréal plan for four. Other city and serving choices stay shareable.
+const linkRoot='/flyer-to-fork/',pages={"en": ["garlic-steak-crispy-potatoes", "lemon-chicken-broccoli-rice", "leek-potato-soup", "pesto-penne-blistered-tomatoes", "garlic-shrimp-leek-rice", "crispy-chickpea-kale-bowls", "seared-salmon-broccoli-mash", "blackberry-honey-oats", "tomato-chicken-penne"], "fr": ["bifteck-ail-pommes-de-terre", "poulet-au-citron-et-riz-au-brocoli", "potage-poireaux-pommes-de-terre", "pennes-pesto-tomates-poelees", "riz-crevettes-ail-poireaux", "pois-chiches-croustillants-chou-frise", "saumon-poele-brocoli-puree", "gruau-mures-miel", "pennes-poulet-tomates"]},cities={mtl:'montreal',nyc:'new-york',lon:'london',par:'paris',syd:'sydney',custom:'other-location'};
+const cityFrom=x=>Object.keys(cities).find(k=>cities[k]===x);
+const sections={near:'nearby-stores',flyers:'flyers',compare:'compare-prices',list:'shopping-list',about:'how-it-works',bulk:'import-deals',edit:'add-deal',home:'meals'};
+let currentView='home',recipeId=-1,restoring=false,started=false;
+const locale=()=>window.ajLocale?.()==='fr'?'fr':'en';
+function readPage(){
+ const legacy=new URLSearchParams(location.search),parts=location.pathname.slice(linkRoot.length).split('/').filter(Boolean);
+ let [group,name,loc,num,extra]=parts,view='home',idx=-1;
+ let lang=group==='recettes'||group==='outils'?'fr':'en';
+ if(group==='recipes'||group==='recettes'){idx=pages[lang].indexOf(name);if(idx>=0)view=extra==='compare'?'trips':'recipe'}
+ if(group==='tools'||group==='outils')view=Object.keys(sections).find(k=>sections[k]===name)||'home';
+ if(legacy.has('recipe')&&/^[0-8]$/.test(legacy.get('recipe'))){idx=+legacy.get('recipe');view='recipe'}
+ const nc=Number(legacy.get('servings')||num?.split('-').pop()||(group||legacy.has('recipe')?4:cache.people)||4);
+ const lc=legacy.get('city');
+ return {view,idx,lang,group,city:cityFrom(loc)||(Object.hasOwn(cities,lc)?lc:group||legacy.has('recipe')?'mtl':cache.city||'mtl'),count:Number.isInteger(nc)&&nc>=1&&nc<=12?nc:4}
+}
+function pagePath(view=currentView,i=recipeId,lang=locale(),place=city,count=people){
+ const recipeView=['recipe','trips'].includes(view),fr=lang==='fr';
+ if(view==='home'&&place==='mtl'&&count===4&&lang==='en')return linkRoot;
+ let part=recipeView?(fr?'recettes/':'recipes/')+pages[lang][i]:(fr?'outils/':'tools/')+sections[view];
+ const values=(place==='mtl'&&count===4&&view!=='trips')?'':'/'+(cities[place]||'montreal')+'/'+(fr?'portions-':'serves-')+count;
+ return linkRoot+part+values+(view==='trips'?'/compare':'')+'/';
+}
+function updateRoute(view,i=-1,replace=false){
+ if(!started||restoring||location.protocol==='file:')return;
+ currentView=view;recipeId=i;
+ const target=pagePath(),recipeView=['recipe','trips'].includes(view);
+ if(target!==location.pathname||location.search){
+  history[replace?'replaceState':'pushState']({fwk:false,flyer:true},'',target)
+ }
+ const text=recipeView?(window.ajL10n||String)(recipes[i][0]):view==='home'?'':$('dtitle')?.textContent;
+ document.title=(text?text+' | ':'')+'Flyer to Fork | Arnaud Joakim';
+ const canonical=recipeView?pagePath('recipe',i,locale(),'mtl',4):linkRoot;
+ document.querySelector('link[rel=canonical]').href=location.origin+canonical;
+ const reader=$('recipe-copy');if(reader)reader.hidden=true;
+ document.querySelectorAll('link[hreflang]').forEach(e=>{if(!recipeView)e.remove();else e.href=location.origin+pagePath('recipe',i,e.hreflang==='fr-CA'?'fr':'en','mtl',4)});
+}
+function restorePage(first=false){
+ const next=readPage();restoring=true;
+ try{
+  if(!first&&next.group&&next.lang!==locale())$('aj-locale')?.click();
+  people=next.count;$('servings').value=people;
+  if(first||next.city!==city)applyCity(next.city);else{storeCache();render()}
+  if(panel.open)panel.close();
+  switch(next.view){
+   case 'recipe':recipe(next.idx);break;
+   case 'trips':trips(next.idx);break;
+   case 'near':case 'flyers':case 'compare':directory(next.view);break;
+   case 'list':shopping();break;
+   case 'about':about();break;
+   case 'edit':edit();break;
+   case 'bulk':importFlyer();break;
+  }
+ }finally{restoring=false;started=true}
+ if(first&&!next.group&&!location.search){currentView='home';return}
+ updateRoute(next.view,next.idx,true);
+}
+panel.addEventListener('close',()=>{if(!panel.open&&!restoring&&currentView!=='home')updateRoute('home',-1,true)});
+addEventListener('popstate',()=>{if(started)restorePage()});
+addEventListener('aj-locale-change',()=>{if(started&&!restoring)updateRoute(currentView,recipeId,true)});
+function deepAnchor(a){if(!a||!a.closest('dialog'))return;const old=a.querySelector('[data-act="share"]');if(old&&$('aj-locale')&&!a.querySelector('[data-act="translate"]')){const l=document.createElement('button');l.type='button';l.dataset.act='translate';l.className='ghost';l.textContent=locale()==='fr'?'English':'Français';l.onclick=()=>{$('aj-locale').click();l.textContent=locale()==='fr'?'English':'Français'};old.after(l)}}
+
 function mergeQuotes(m,quotes){
  let count=0;
  for(const q of quotes){
@@ -521,7 +590,7 @@ $('reload').onclick=async()=>{
  const btn=$('reload'),status=$('checked'),before=JSON.stringify(offers),startCity=city;
  btn.disabled=true;$('city').disabled=true;status.textContent='Checking current offers…';
  try{
-  const [file,feed]=await Promise.allSettled([fetchJSON('offers.json?check='+Date.now(),10000),city==='custom'?Promise.resolve(null):fetchJSON('refresh.php?city='+encodeURIComponent(city)+'&check='+Date.now())]);
+  const [file,feed]=await Promise.allSettled([fetchJSON('/flyer-to-fork/offers.json?check='+Date.now(),10000),city==='custom'?Promise.resolve(null):fetchJSON('/flyer-to-fork/refresh.php?city='+encodeURIComponent(city)+'&check='+Date.now())]);
   if(startCity!==city)return;
   if(file.status==='fulfilled'&&Array.isArray(file.value.markets)){
     const fresh=file.value.markets.find(m=>m.id===city);
@@ -544,16 +613,14 @@ $('reload').onclick=async()=>{
 };
 async function init(){
  try{
-  const res=await fetch('offers.json?v=directory1',{cache:'no-store'});
+  const res=await fetch('/flyer-to-fork/offers.json?v=directory1',{cache:'no-store'});
   if(!res.ok&&res.status!==0)throw Error('Unavailable');
   markets=(await res.json()).markets;for(const m of markets)mergeQuotes(m,cache['latest-'+m.id]||[]);
  }catch{loadFailed=true;markets=[]}
  markets.push({id:'custom',city:'Other location',country:'Add deals',currency:cache.customCurrency||'USD',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,stores:[]});
  $('city').innerHTML=markets.map(m=>opt(m.id,m.city)).join('');
- let p=Number(params.get('servings')||cache.people||4);people=Number.isInteger(p)&&p>=1&&p<=12?p:4;
  $('servings').innerHTML=Array.from({length:12},(_,i)=>opt(i+1,i+1,people)).join('');
- applyCity(params.get('city')||cache.city||'mtl');
- if(params.has('recipe')&&recipes[Number(params.get('recipe'))])recipe(Number(params.get('recipe')));
+ restorePage(true);
  document.body.dataset.ready='yes';$('reload').disabled=false;
  setInterval(()=>{if(localDate(market.zone)!==today){panel.close();foodFilter='';refreshDeals();render()}},60000);
 }

@@ -1,0 +1,84 @@
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+flyer-to-fork/(?:[a-z0-9-]+/)*index\.html[?\s] [NC]
+RewriteRule ^((?:[a-z0-9-]+/)*)index\.html$ /flyer-to-fork/$1 [R=301,L]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:montreal,E=FTFSIZE:4,E=FTFSUFFIX:serves,E=FTFTOOL:tools]
+RewriteCond %{QUERY_STRING} (^|&)city=mtl(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:montreal]
+RewriteCond %{QUERY_STRING} (^|&)city=nyc(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:new-york]
+RewriteCond %{QUERY_STRING} (^|&)city=lon(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:london]
+RewriteCond %{QUERY_STRING} (^|&)city=par(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:paris]
+RewriteCond %{QUERY_STRING} (^|&)city=syd(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:sydney]
+RewriteCond %{QUERY_STRING} (^|&)city=custom(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFCITY:other-location]
+RewriteCond %{QUERY_STRING} (?:^|&)servings=([1-9]|1[0-2])(?:&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFSIZE:%1]
+RewriteCond %{QUERY_STRING} (^|&)lang=fr(&|$) [NC]
+RewriteRule ^(?:index\.html)?$ - [E=FTFSUFFIX:portions,E=FTFTOOL:outils]
+RewriteCond %{QUERY_STRING} (^|&)recipe=0(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/bifteck-ail-pommes-de-terre]
+RewriteCond %{QUERY_STRING} (^|&)recipe=0(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/garlic-steak-crispy-potatoes]
+RewriteCond %{QUERY_STRING} (^|&)recipe=1(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/poulet-au-citron-et-riz-au-brocoli]
+RewriteCond %{QUERY_STRING} (^|&)recipe=1(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/lemon-chicken-broccoli-rice]
+RewriteCond %{QUERY_STRING} (^|&)recipe=2(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/potage-poireaux-pommes-de-terre]
+RewriteCond %{QUERY_STRING} (^|&)recipe=2(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/leek-potato-soup]
+RewriteCond %{QUERY_STRING} (^|&)recipe=3(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/pennes-pesto-tomates-poelees]
+RewriteCond %{QUERY_STRING} (^|&)recipe=3(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/pesto-penne-blistered-tomatoes]
+RewriteCond %{QUERY_STRING} (^|&)recipe=4(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/riz-crevettes-ail-poireaux]
+RewriteCond %{QUERY_STRING} (^|&)recipe=4(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/garlic-shrimp-leek-rice]
+RewriteCond %{QUERY_STRING} (^|&)recipe=5(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/pois-chiches-croustillants-chou-frise]
+RewriteCond %{QUERY_STRING} (^|&)recipe=5(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/crispy-chickpea-kale-bowls]
+RewriteCond %{QUERY_STRING} (^|&)recipe=6(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/saumon-poele-brocoli-puree]
+RewriteCond %{QUERY_STRING} (^|&)recipe=6(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/seared-salmon-broccoli-mash]
+RewriteCond %{QUERY_STRING} (^|&)recipe=7(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/gruau-mures-miel]
+RewriteCond %{QUERY_STRING} (^|&)recipe=7(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/blackberry-honey-oats]
+RewriteCond %{QUERY_STRING} (^|&)recipe=8(&|$)
+RewriteCond %{ENV:FTFTOOL} ^outils$
+RewriteRule ^(?:index\.html)?$ - [E=FTFFRENCH:recettes/pennes-poulet-tomates]
+RewriteCond %{QUERY_STRING} (^|&)recipe=8(&|$)
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:recipes/tomato-chicken-penne]
+RewriteCond %{ENV:FTFFRENCH} !^$
+RewriteRule ^(?:index\.html)?$ - [E=FTFMEAL:%{ENV:FTFFRENCH}]
+RewriteCond %{ENV:FTFMEAL} !^$
+RewriteCond %{ENV:FTFCITY} ^montreal$
+RewriteCond %{ENV:FTFSIZE} ^4$
+RewriteRule ^(?:index\.html)?$ /flyer-to-fork/%{ENV:FTFMEAL}/ [R=301,L,QSD]
+RewriteCond %{ENV:FTFMEAL} !^$
+RewriteRule ^(?:index\.html)?$ /flyer-to-fork/%{ENV:FTFMEAL}/%{ENV:FTFCITY}/%{ENV:FTFSUFFIX}-%{ENV:FTFSIZE}/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(city|servings|recipe|lang)= [NC]
+RewriteRule ^(?:index\.html)?$ /flyer-to-fork/%{ENV:FTFTOOL}/meals/%{ENV:FTFCITY}/%{ENV:FTFSUFFIX}-%{ENV:FTFSIZE}/ [R=301,L,QSD]
+RewriteRule ^((recipes/(?:garlic-steak-crispy-potatoes|lemon-chicken-broccoli-rice|leek-potato-soup|pesto-penne-blistered-tomatoes|garlic-shrimp-leek-rice|crispy-chickpea-kale-bowls|seared-salmon-broccoli-mash|blackberry-honey-oats|tomato-chicken-penne))/(?:montreal|new-york|london|paris|sydney|other-location)/serves-(?:[1-9]|1[0-2])(?:/compare)?)$ /flyer-to-fork/$1/ [R=301,L]
+RewriteRule ^(recipes/(?:garlic-steak-crispy-potatoes|lemon-chicken-broccoli-rice|leek-potato-soup|pesto-penne-blistered-tomatoes|garlic-shrimp-leek-rice|crispy-chickpea-kale-bowls|seared-salmon-broccoli-mash|blackberry-honey-oats|tomato-chicken-penne))/(?:montreal|new-york|london|paris|sydney|other-location)/serves-(?:[1-9]|1[0-2])(?:/compare)?/$ $1/index.html [END]
+RewriteRule ^(tools/(?:nearby-stores|flyers|compare-prices|shopping-list|how-it-works|import-deals|add-deal|meals)(?:/(?:montreal|new-york|london|paris|sydney|other-location)/serves-(?:[1-9]|1[0-2]))?)$ /flyer-to-fork/$1/ [R=301,L]
+RewriteRule ^tools/(?:nearby-stores|flyers|compare-prices|shopping-list|how-it-works|import-deals|add-deal|meals)(?:/(?:montreal|new-york|london|paris|sydney|other-location)/serves-(?:[1-9]|1[0-2]))?/$ index.html [END]
+RewriteRule ^((recettes/(?:bifteck-ail-pommes-de-terre|poulet-au-citron-et-riz-au-brocoli|potage-poireaux-pommes-de-terre|pennes-pesto-tomates-poelees|riz-crevettes-ail-poireaux|pois-chiches-croustillants-chou-frise|saumon-poele-brocoli-puree|gruau-mures-miel|pennes-poulet-tomates))/(?:montreal|new-york|london|paris|sydney|other-location)/portions-(?:[1-9]|1[0-2])(?:/compare)?)$ /flyer-to-fork/$1/ [R=301,L]
+RewriteRule ^(recettes/(?:bifteck-ail-pommes-de-terre|poulet-au-citron-et-riz-au-brocoli|potage-poireaux-pommes-de-terre|pennes-pesto-tomates-poelees|riz-crevettes-ail-poireaux|pois-chiches-croustillants-chou-frise|saumon-poele-brocoli-puree|gruau-mures-miel|pennes-poulet-tomates))/(?:montreal|new-york|london|paris|sydney|other-location)/portions-(?:[1-9]|1[0-2])(?:/compare)?/$ $1/index.html [END]
+RewriteRule ^(outils/(?:nearby-stores|flyers|compare-prices|shopping-list|how-it-works|import-deals|add-deal|meals)(?:/(?:montreal|new-york|london|paris|sydney|other-location)/portions-(?:[1-9]|1[0-2]))?)$ /flyer-to-fork/$1/ [R=301,L]
+RewriteRule ^outils/(?:nearby-stores|flyers|compare-prices|shopping-list|how-it-works|import-deals|add-deal|meals)(?:/(?:montreal|new-york|london|paris|sydney|other-location)/portions-(?:[1-9]|1[0-2]))?/$ index.html [END]
