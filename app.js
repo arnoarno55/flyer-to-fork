@@ -406,7 +406,7 @@ function shopping(){
  '<p class="fine">Prices include estimated groceries outside flyers. Check pack sizes, loyalty rules, store stock and reference prices before shopping. Tax and travel excluded.</p><div class="actions">'+action('copy','Copy shopping list','','aj-button')+action('print','Print')+action('close','More meals')+'</div><p id="copied" role="status"></p>')+'</div>');
  if(plan.length)$('inside').querySelector('[data-act=copy]').onclick=()=>copy([market.city+' · '+market.currency, ...buy.map(l=>l.name+' — '+cartLine(l)+' · '+(l.d?.store||'Estimate')+' '+(l.d?.address||'')),'Estimated total '+money(t.checkout)+' · Save '+money(t.billSaved)].join('\n'));
 }
-async function copy(text){try{await navigator.clipboard.writeText(text);window.ajUsage?.(text.startsWith(location.origin+'/')?'link_copy_success':'list_copy_success');$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
+async function copy(text){try{await navigator.clipboard.writeText(text.startsWith(location.origin+'/')?text+(window.ajLocale?.()==='fr'?'&lang=fr':''):text.split('\n').map(x=>window.ajL10n?.(x)??x).join('\n'));window.ajUsage?.(text.startsWith(location.origin+'/')?'link_copy_success':'list_copy_success');$('copied').textContent='Copied.'}catch{$('copied').textContent=text}}
 function edit(key,back=null,where=null){
  const item=ingredients[key]?key:'chicken';
  const old=back===null?null:all[back].lines.find(l=>l.key===key).d;
