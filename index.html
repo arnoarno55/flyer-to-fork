@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flyer to Fork | Arnaud Joakim</title>
+<title>Flyer to Fork · Grocery deals and meal costs | Arnaud Joakim</title>
 <meta name="description" content="Find nearby grocery stores and compare weekly flyer deals. See recipe costs per serving, calories, savings and what you could spend at checkout.">
 <link rel="canonical" href="https://arnaudjoakim.com/flyer-to-fork/">
 <meta property="og:title" content="Flyer to Fork | Arnaud Joakim">
@@ -204,6 +204,7 @@ const phrases=Object.keys(more).sort((a,b)=>b.length-a.length);
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const pattern=phrases.length?new RegExp('(?<![\\p{L}])(?:'+phrases.map(esc).join('|')+')(?![\\p{L}])','gu'):null;
 function lookup(s){
+ if(s==="Flyer to Fork · Grocery deals and meal costs | Arnaud Joakim")return lang==="fr"?"Flyer to Fork · Circulaires et coût des repas | Arnaud Joakim":"Flyer to Fork · Grocery deals and meal costs | Arnaud Joakim";
  if(lang===source)return s;
  if(has(strings,s))return strings[s];
  if(has(more,s))return more[s];
@@ -309,6 +310,7 @@ window.addEventListener('message',e=>{
 window.addEventListener('pageshow',e=>{if(e.persisted&&!['en','fr'].includes(explicit))try{set(localStorage.getItem(key)==='fr'?'fr':'en')}catch{}});
 })();
 </script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Flyer to Fork · Grocery deals and meal costs","url":"https://arnaudjoakim.com/flyer-to-fork/","inLanguage":["en-CA","fr-CA"],"operatingSystem":"Web"}]</script>
 </head>
 <body class="aj-app">
 <a class="skip" href="#meals">Skip to recipes</a>

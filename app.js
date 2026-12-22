@@ -540,7 +540,7 @@ function updateRoute(view,i=-1,replace=false){
   history[replace?'replaceState':'pushState']({fwk:false,flyer:true},'',target)
  }
  const text=recipeView?(window.ajL10n||String)(recipes[i][0]):view==='home'?'':$('dtitle')?.textContent;
- document.title=(text?text+' | ':'')+'Flyer to Fork | Arnaud Joakim';
+ document.title=text?text+' | Flyer to Fork | Arnaud Joakim':locale()==='fr'?'Flyer to Fork · Circulaires et coût des repas | Arnaud Joakim':'Flyer to Fork · Grocery deals and meal costs | Arnaud Joakim';
  const canonical=recipeView?pagePath('recipe',i,locale(),'mtl',4):linkRoot;
  document.querySelector('link[rel=canonical]').href=location.origin+canonical;
  const reader=$('recipe-copy');if(reader)reader.hidden=true;
