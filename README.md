@@ -32,3 +32,9 @@ The store finder and the pricing engine have different coverage. Each market in 
 - For missing prices, paste simple English or French flyer lines into the review screen. Enter the expiry date, verify units and select correct matches. Personal deals apply to that browser only. Do not import conditional prices as unconditional deals.
 - Serving costs use the lowest eligible cost for the amount used. Lowest checkout and the combined list compare pack costs after summing quantities. A result labelled known savings totals comparable items only. One-store comparisons use common estimates for products without a listed price, so the totals are indicative. Home delivery, transport and time are excluded.
 - Preview changes on a branch named with the preview- prefix. The preview job has read-only access, runs tests and renders the screens without deploying. Promote reviewed changes to main. Never publish the raw establishment directory or location searches.
+
+## 2026-12-27 · Bilingual URLs
+
+English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
+
+For recovery, compare against e4bd649631a947110d7f8a00430b57201bf809da before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.
