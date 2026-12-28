@@ -48,3 +48,20 @@ The store finder and the pricing engine have different coverage. Each market in 
 English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
 
 For recovery, compare against e4bd649631a947110d7f8a00430b57201bf809da before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.
+
+## Public feature pages · 2026-12-28
+
+Linked the task pages from both app entry pages.
+
+- [/flyer-to-fork/nearby-grocery-stores/](https://arnaudjoakim.com/flyer-to-fork/nearby-grocery-stores/)
+- [/fr/flyer-to-fork/epiceries-a-proximite/](https://arnaudjoakim.com/fr/flyer-to-fork/epiceries-a-proximite/)
+- [/flyer-to-fork/weekly-grocery-flyers/](https://arnaudjoakim.com/flyer-to-fork/weekly-grocery-flyers/)
+- [/fr/flyer-to-fork/circulaires-epicerie/](https://arnaudjoakim.com/fr/flyer-to-fork/circulaires-epicerie/)
+- [/flyer-to-fork/compare-grocery-prices/](https://arnaudjoakim.com/flyer-to-fork/compare-grocery-prices/)
+- [/fr/flyer-to-fork/comparateur-prix-epicerie/](https://arnaudjoakim.com/fr/flyer-to-fork/comparateur-prix-epicerie/)
+- [/flyer-to-fork/import-grocery-flyer-deals/](https://arnaudjoakim.com/flyer-to-fork/import-grocery-flyer-deals/)
+- [/fr/flyer-to-fork/importer-rabais-circulaires/](https://arnaudjoakim.com/fr/flyer-to-fork/importer-rabais-circulaires/)
+
+The feature-pages folder mirrors the site root. Release only these static files through the separate site procedure before publishing the entry links. The existing app workflow keeps its fixed payload. Verify the French entry separately. Test the direct feature, language switch, reload, Back and Forward, analytics opt-out and both sitemap links. Keep feature-tools.js aligned with the app’s store and flyer logic. Check a postal prefix, price inputs, import preview and all serving links.
+
+Recovery from c843fdf. Revert the feature commit on a clean branch and run the same release checks. Restore the previous navigation and sitemap before retiring any new pages. Restore only affected files from the verified backup. Check the original English and French entry points, then repeat the primary action and compare live files to the previous revision.
