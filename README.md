@@ -1,5 +1,13 @@
 # Flyer to Fork
 
+## French serving links
+
+Install the exact contents of `routing/french-recipes.conf` as `/fr/flyer-to-fork/recettes/.htaccess` before releasing the script. This folder uses the nine French recipe documents already on the host. The main workflow publishes the six app assets only. Keep the legacy routing in place for bookmarks.
+
+Run `node routing/check-links.cjs` and `node test.cjs`. In both grocery guides choose 1, 4, 10 and 12 servings, open and reload the recipe, then switch languages. Verify the title, amount and city. A 13th serving and an unknown recipe should return 404.
+
+To recover, restore app.js and the navigation template from 2f197a7 through the main workflow. Keep the compatible French rules for existing links. If the rule itself failed, move only this new file outside the public folder after verifying its contents, and recheck the two default recipes, the old serving links and genuine 404s. Removing these rules restores the prior failure for non-default French guide links.
+
 [Open the app](https://arnaudjoakim.com/flyer-to-fork/)
 
 A browser-based recipe planner for weekly grocery deals. Compare estimated ingredient costs with the cash needed for full packages. Add recipes to one shopping list, combine quantities, exclude pantry stock and check local stores. No sign-in or uploads required. Device location is optional. Manual prices, servings and lists use browser storage. The food photography is AI-generated.

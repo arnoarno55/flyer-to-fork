@@ -530,7 +530,7 @@ function pagePath(view=currentView,i=recipeId,lang=locale(),place=city,count=peo
  if(view==='home'&&place==='mtl'&&count===4)return (fr?'/fr':'')+linkRoot;
  let part=recipeView?(fr?'recettes/':'recipes/')+pages[lang][i]:(fr?'outils/':'tools/')+sections[view];
  const values=(place==='mtl'&&count===4&&view!=='trips')?'':'/'+(cities[place]||'montreal')+'/'+(fr?'portions-':'serves-')+count;
- return (fr&&recipeView&&!values?'/fr':'')+linkRoot+part+values+(view==='trips'?'/compare':'')+'/';
+ return (fr&&recipeView?'/fr':'')+linkRoot+part+values+(view==='trips'?'/compare':'')+'/';
 }
 function updateRoute(view,i=-1,replace=false){
  if(!started||restoring||location.protocol==='file:')return;
