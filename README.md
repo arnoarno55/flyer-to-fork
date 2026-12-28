@@ -6,6 +6,8 @@ Install the exact contents of `routing/french-recipes.conf` as `/fr/flyer-to-for
 
 Run `node routing/check-links.cjs` and `node test.cjs`. In both grocery guides choose 1, 4, 10 and 12 servings, open and reload the recipe, then switch languages. Verify the title, amount and city. A 13th serving and an unknown recipe should return 404.
 
+The tool routes share the English entry document. Check that opening and reloading `/flyer-to-fork/outils/shopping-list/paris/portions-10/` shows the French list for Paris and 10 servings. Repeat in English at `/flyer-to-fork/tools/shopping-list/paris/serves-10/`. To undo just the language fix, restore the preceding index.html from e44ee1a and rerun the checks.
+
 To recover, restore app.js and the navigation template from 2f197a7 through the main workflow. Keep the compatible French rules for existing links. If the rule itself failed, move only this new file outside the public folder after verifying its contents, and recheck the two default recipes, the old serving links and genuine 404s. Removing these rules restores the prior failure for non-default French guide links.
 
 [Open the app](https://arnaudjoakim.com/flyer-to-fork/)

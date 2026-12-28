@@ -1,5 +1,9 @@
 # flyer-to-fork
 
+## 2026-12-28 · Shared tool links
+
+Open French tool links in French on the first visit and on reload. Preserve explicit language choices and the selected city and serving count.
+
 ## 2026-12-28 · French recipe links
 
 Keep French recipe URLs under /fr/ for every serving count and city. Support direct loads and store comparisons. Check the generated paths against both sets of routing rules.

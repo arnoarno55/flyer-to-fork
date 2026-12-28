@@ -9,7 +9,7 @@ const start = script.indexOf('// Canonical recipe pages');
 const code = script.slice(start, script.indexOf('function updateRoute(', start));
 const template = read('navigation.js');
 assert.ok(script.includes(template.trim().replace('__FOLDER_NAMES__', code.match(/pages=(.+?),cities=/)[1])));
-const ctx = { URLSearchParams, location:{ search:'' } };
+const ctx = { URLSearchParams, location:{ search:'' }, cache:{} };
 vm.runInNewContext(code + '\nthis.slugs=pages;this.places=cities;', ctx);
 let count = 0;
 for (const lang of ['en','fr']) {
@@ -40,3 +40,32 @@ for (const lang of ['en','fr']) {
   }
 }
 console.log(count+' recipe routes verified');
+
+// Both tool languages are served by the same document. Test its entry language
+// before the app has a chance to rewrite the address on first load.
+const entry = read('../index.html').match(/window\.ajEntry=(.+?)<\/script>/)[1];
+const entryScript = new vm.Script(entry);
+const client = vm.createContext({ URL, URLSearchParams, location:ctx.location,
+  document:{documentElement:{lang:'en-CA'}} });
+function entryLanguage(p) {
+  ctx.location.href = 'https://arnaudjoakim.com' + p;
+  return entryScript.runInContext(client);
+}
+vm.runInNewContext('this.views=Object.keys(sections)',ctx);
+let tools = 0;
+for (const lang of ['en','fr']) for (const view of ctx.views) {
+  for (const city of Object.keys(ctx.places)) for(let n=1;n<=12;n++) {
+    const p = ctx.pagePath(view,-1,lang,city,n);
+    ctx.location.pathname=p;
+    const state=ctx.readPage();
+    assert.deepEqual([state.view,state.city,state.count],[view,city,n],p);
+    // The French homepage has its own translated document.
+    if (p==='/fr/flyer-to-fork/') assert.equal(lang,'fr');
+    else assert.equal(entryLanguage(p),lang,p);
+    tools++;
+  }
+}
+assert.equal(entryLanguage('/flyer-to-fork/outils/flyers/?lang=en'),'en');
+assert.equal(entryLanguage('/flyer-to-fork/outils/flyers/#en'),'en');
+assert.equal(entryLanguage('/flyer-to-fork/tools/flyers/#fr'),'fr');
+console.log(tools+' tool routes verified');
